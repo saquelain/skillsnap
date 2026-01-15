@@ -33,7 +33,6 @@ import {
   Youtube
 } from 'lucide-react';
 import Link from 'next/link';
-import { submitContactForm } from '@/lib/api';
 
 const LearningJourney = dynamic(() => import('@/components/LearningJourney'), {
   loading: () => (
@@ -71,135 +70,26 @@ const iconPaths: Record<string, string> = {
 };
 
 // ===========================================
-// ANIMATION 1: Character-by-Character Text Reveal
+// ✅ OPTIMIZED: Simplified Text Animation
 // ===========================================
-const AnimatedText = ({ 
+const AnimatedText = ({
   text, 
   className = "", 
-  delay = 0,
-  staggerDelay = 0.08,
-  once = true 
+  delay = 0 
 }: { 
   text: string; 
   className?: string; 
   delay?: number;
-  staggerDelay?: number;
-  once?: boolean;
 }) => {
-  const words = text.split(' ');
-  
   return (
     <motion.span 
       className={className}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once }}
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6, delay }}
     >
-      {words.map((word, wordIndex) => (
-        <span key={wordIndex}>
-          <motion.span
-            className="inline-block"
-            variants={{
-              hidden: { 
-                opacity: 0, 
-                y: 20,
-                filter: "blur(8px)"
-              },
-              visible: { 
-                opacity: 1, 
-                y: 0,
-                filter: "blur(0px)"
-              }
-            }}
-            transition={{
-              duration: 0.4,
-              delay: delay + wordIndex * staggerDelay,
-              ease: [0.2, 0.65, 0.3, 0.9]
-            }}
-          >
-            {word}
-          </motion.span>
-          {wordIndex < words.length - 1 && <span>&nbsp;</span>}
-        </span>
-      ))}
+      {text}
     </motion.span>
-  );
-};
-
-// particles animation
-const ParticleField = () => {
-  const [particles, setParticles] = useState<Array<{
-    id: number;
-    x: number;
-    y: number;
-    size: number;
-    duration: number;
-    delay: number;
-    opacity: number;
-  }>>([]);
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    // Check if mobile
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
-    
-    checkMobile();
-    
-    // Skip particles on mobile entirely
-    if (window.innerWidth < 768) {
-      setParticles([]);
-      return;
-    }
-    
-    // Reduced count: 18 particles instead of 40
-    setParticles(
-      Array.from({ length: 18 }, (_, i) => ({
-        id: i,
-        x: Math.random() * 100,
-        y: Math.random() * 100,
-        size: Math.random() * 3 + 2,
-        duration: Math.random() * 15 + 25,
-        delay: Math.random() * -15,
-        opacity: Math.random() * 0.3 + 0.1
-      }))
-    );
-
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
-  }, []);
-
-  // Don't render on mobile or if no particles
-  if (isMobile || particles.length === 0) return null;
-
-  return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none">
-      {particles.map((particle) => (
-        <motion.div
-          key={particle.id}
-          className="absolute rounded-full bg-blue-400"
-          style={{
-            width: particle.size,
-            height: particle.size,
-            left: `${particle.x}%`,
-            top: `${particle.y}%`,
-            opacity: particle.opacity,
-            willChange: 'transform'
-          }}
-          animate={{
-            y: [0, -20, 0, 15, 0],
-            x: [0, 10, -8, 4, 0],
-          }}
-          transition={{
-            duration: particle.duration,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: particle.delay
-          }}
-        />
-      ))}
-    </div>
   );
 };
 
@@ -236,7 +126,7 @@ const DrawingIcon = ({
   </svg>
 );
 
-// Gradient text with character animation
+// ✅ OPTIMIZED: Simplified gradient text animation
 const AnimatedGradientText = ({ 
   text, 
   className = "", 
@@ -246,48 +136,20 @@ const AnimatedGradientText = ({
   className?: string; 
   delay?: number;
 }) => {
-  const words = text.split(' ');
-  
   return (
     <motion.span 
-      className={className}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true }}
+      className={`${className} text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-amber-500`}
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6, delay }}
     >
-      {words.map((word, wordIndex) => (
-        <span key={wordIndex}>
-          <motion.span
-            className="inline-block text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-amber-500"
-            variants={{
-              hidden: { 
-                opacity: 0, 
-                y: 20,
-                filter: "blur(8px)"
-              },
-              visible: { 
-                opacity: 1, 
-                y: 0,
-                filter: "blur(0px)"
-              }
-            }}
-            transition={{
-              duration: 0.4,
-              delay: delay + wordIndex * 0.1,
-              ease: [0.2, 0.65, 0.3, 0.9]
-            }}
-          >
-            {word}
-          </motion.span>
-          {wordIndex < words.length - 1 && <span>&nbsp;</span>}
-        </span>
-      ))}
+      {text}
     </motion.span>
   );
 };
 
 // ===========================================
-// ANIMATION 3: Animated Hero Image (Tilt Animation)
+// ✅ OPTIMIZED: Desktop-only tilt (no device orientation)
 // ===========================================
 const TiltHeroImage = ({ 
   children, 
@@ -302,41 +164,25 @@ const TiltHeroImage = ({
   const rotateX = useTransform(y, [-0.5, 0.5], ["8deg", "-8deg"]);
   const rotateY = useTransform(x, [-0.5, 0.5], ["-8deg", "8deg"]);
 
-  React.useEffect(() => {
-  // Mouse movement for desktop
-  const handleMouseMove = (e: MouseEvent) => {
-    const xPct = e.clientX / window.innerWidth - 0.5;
-    const yPct = e.clientY / window.innerHeight - 0.5;
-    x.set(xPct);
-    y.set(yPct);
-  };
-
-  // Device orientation for mobile
-  const handleOrientation = (e: DeviceOrientationEvent) => {
-    if (e.gamma === null || e.beta === null) return;
+  useEffect(() => {
+    // Desktop only - no mobile overhead
+    if (typeof window === 'undefined' || window.innerWidth < 1024) return;
     
-    // gamma: left/right tilt (-90 to 90)
-    // beta: front/back tilt (-180 to 180)
-    const xPct = Math.max(-0.5, Math.min(0.5, e.gamma / 45));
-    const yPct = Math.max(-0.5, Math.min(0.5, (e.beta - 45) / 45));
-    
-    x.set(xPct);
-    y.set(yPct);
-  };
+    const handleMouseMove = (e: MouseEvent) => {
+      const xPct = e.clientX / window.innerWidth - 0.5;
+      const yPct = e.clientY / window.innerHeight - 0.5;
+      x.set(xPct);
+      y.set(yPct);
+    };
 
-  window.addEventListener('mousemove', handleMouseMove);
-  window.addEventListener('deviceorientation', handleOrientation);
-  
-  return () => {
-    window.removeEventListener('mousemove', handleMouseMove);
-    window.removeEventListener('deviceorientation', handleOrientation);
-  };
-}, [x, y]);
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    return () => window.removeEventListener('mousemove', handleMouseMove);
+  }, [x, y]);
 
   return (
     <motion.div
       style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-      className={className}
+      className={`will-change-transform ${className}`}
     >
       {children}
     </motion.div>
@@ -344,7 +190,7 @@ const TiltHeroImage = ({
 };
 
 // ===========================================
-// Supporting Components (FadeIn, FloatingBadge, etc.)
+// Supporting Components
 // ===========================================
 const FadeIn = ({ children, delay = 0 }: { children: React.ReactNode, delay?: number }) => (
   <motion.div
@@ -357,11 +203,12 @@ const FadeIn = ({ children, delay = 0 }: { children: React.ReactNode, delay?: nu
   </motion.div>
 );
 
+// ✅ OPTIMIZED: Added willChange for better animation performance
 const FloatingBadge = ({ icon: Icon, text, className }: { icon: any, text: string, className: string }) => (
   <motion.div 
     animate={{ y: [0, -10, 0] }}
     transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-    className={`absolute flex items-center gap-2 px-4 py-2 bg-white rounded-full shadow-lg z-10 ${className}`}
+    className={`absolute flex items-center gap-2 px-4 py-2 bg-white rounded-full shadow-lg z-10 ${className} will-change-transform`}
   >
     <div className="p-2 bg-orange-100 rounded-full">
       <Icon size={16} className="text-orange-600" />
@@ -377,72 +224,59 @@ export default function SkillsnapLanding() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [activeTab, setActiveTab] = useState("Class 6");
   const [expandedCard, setExpandedCard] = useState<number | string | null>(null);
-  const [highlightForm, setHighlightForm] = useState(false);
-  
-  
-  const [formData, setFormData] = useState({
-    name: '',
-    phone: '',
-    email: '',
-    class: ''
-  });
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitMessage, setSubmitMessage] = useState<{ type: string; text: string }>({ 
-    type: '', 
-    text: '' 
-  });
-  const [isMounted, setIsMounted] = useState(false);
-  
-  // ADD THIS EFFECT:
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+  const BLUR_DATA_URL = 
+  'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCAAKAAoDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAb/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAX/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwCwABmg//Z';
+
+  // ✅ OPTIMIZED: Consolidated form state
+  const [formState, setFormState] = useState({
+    data: { name: '', phone: '', email: '', class: '' },
+    isSubmitting: false,
+    message: { type: '', text: '' },
+    highlightForm: false
+  });
+
+  const handleInputChange = useCallback((e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
-  };
+    setFormState(prev => ({
+      ...prev,
+      data: { ...prev.data, [name]: value }
+    }));
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitting(true);
-    setSubmitMessage({ type: '', text: '' });
+    setFormState(prev => ({ ...prev, isSubmitting: true, message: { type: '', text: '' } }));
 
     try {
       const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/public/contact`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          name: formData.name,
-          phone: formData.phone,
-          email: formData.email || undefined,
-          message: `Class ${formData.class} inquiry`,
+          name: formState.data.name,
+          phone: formState.data.phone,
+          email: formState.data.email || undefined,
+          message: `Class ${formState.data.class} inquiry`,
           source: 'contact_form'
         }),
       });
 
       const data = await response.json();
 
-      if (!response.ok) {
-        throw new Error(data.message || 'Something went wrong');
-      }
+      if (!response.ok) throw new Error(data.message || 'Something went wrong');
 
-      setSubmitMessage({ 
-        type: 'success', 
-        text: data.message || 'Thank you! We will contact you soon.' 
+      setFormState({ 
+        data: { name: '', phone: '', email: '', class: '' },
+        isSubmitting: false,
+        message: { type: 'success', text: data.message || 'Thank you! We will contact you soon.' },
+        highlightForm: false
       });
-      
-      // Reset form
-      setFormData({ name: '', phone: '', email: '', class: '' });
     } catch (error: any) {
-      setSubmitMessage({ 
-        type: 'error', 
-        text: error.message || 'Failed to submit. Please try again.' 
-      });
-    } finally {
-      setIsSubmitting(false);
+      setFormState(prev => ({ 
+        ...prev, 
+        isSubmitting: false,
+        message: { type: 'error', text: error.message || 'Failed to submit. Please try again.' }
+      }));
     }
   };
 
@@ -456,14 +290,12 @@ export default function SkillsnapLanding() {
 
   const scrollToContact = () => {
     document.getElementById('contact-form')?.scrollIntoView({ behavior: 'smooth' });
-    // Trigger highlight after scroll completes
     setTimeout(() => {
-    setHighlightForm(true);
-    // Remove highlight after 1 second
-    setTimeout(() => {
-      setHighlightForm(false);
-    }, 1000);
-  }, 500); // Wait for scroll to complete
+      setFormState(prev => ({ ...prev, highlightForm: true }));
+      setTimeout(() => {
+        setFormState(prev => ({ ...prev, highlightForm: false }));
+      }, 1000);
+    }, 500);
   };
 
   const features = [
@@ -559,8 +391,9 @@ export default function SkillsnapLanding() {
       <section className="relative pt-40 pb-20 overflow-hidden">
         <div className="absolute top-0 right-0 -mr-20 -mt-20 w-[600px] h-[600px] bg-blue-50 rounded-full blur-3xl opacity-50 pointer-events-none" />
         <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-[500px] h-[500px] bg-orange-50 rounded-full blur-3xl opacity-50 pointer-events-none" />
-        {/* Floating Particles */}
-        <ParticleField />
+        
+        {/* ✅ OPTIMIZED: Replaced ParticleField with simple gradient */}
+        <div className="absolute inset-0 bg-gradient-to-br from-blue-50/30 via-transparent to-orange-50/20 pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center relative">
           
@@ -577,14 +410,13 @@ export default function SkillsnapLanding() {
               </div>
             </motion.div>
             
-            {/* ✨ ANIMATION 1: Character-by-character headline reveal */}
             <h1 className="text-4xl lg:text-5xl font-extrabold leading-tight text-blue-950 mb-6">
-            <AnimatedText text="Where Fun, Skill-Focused," delay={0.2} />
-            <br/>
-            <AnimatedText text="and Effective Learning" delay={0.6} />
-            <br/>
-            <AnimatedGradientText text="Builds Real-World Excellence" delay={1.0} />
-          </h1>
+              <AnimatedText text="Where Fun, Skill-Focused," delay={0.2} />
+              <br/>
+              <AnimatedText text="and Effective Learning" delay={0.6} />
+              <br/>
+              <AnimatedGradientText text="Builds Real-World Excellence" delay={1.0} />
+            </h1>
             
             <motion.p 
               initial={{ opacity: 0, y: 20 }}
@@ -604,7 +436,7 @@ export default function SkillsnapLanding() {
               <div 
                 id="contact-form" 
                 className={`bg-white p-6 rounded-2xl shadow-xl border max-w-md w-full mx-auto lg:mx-0 scroll-mt-24 text-left transition-all duration-500 ${
-                  highlightForm 
+                  formState.highlightForm 
                     ? 'border-orange-500 ring-4 ring-orange-300 ring-opacity-50 shadow-2xl shadow-orange-200' 
                     : 'border-gray-100'
                 }`}
@@ -614,47 +446,47 @@ export default function SkillsnapLanding() {
                   Get a Call Back
                 </h3>
                 <form className="space-y-3" onSubmit={handleSubmit}>
-                  {submitMessage.text && (
+                  {formState.message.text && (
                     <div className={`p-3 rounded-lg text-sm ${
-                      submitMessage.type === 'success' 
+                      formState.message.type === 'success' 
                         ? 'bg-green-100 text-green-700 border border-green-200' 
                         : 'bg-red-100 text-red-700 border border-red-200'
                     }`}>
-                      {submitMessage.text}
+                      {formState.message.text}
                     </div>
                   )}
                   
                   <input 
                     type="text" 
                     name="name"
-                    value={formData.name}
+                    value={formState.data.name}
                     onChange={handleInputChange}
                     placeholder="Student's/Parent's Name *"
                     required 
-                    disabled={isSubmitting}
+                    disabled={formState.isSubmitting}
                     className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 transition-all disabled:opacity-50" 
                   />
                   
                   <input 
                     type="tel" 
                     name="phone"
-                    value={formData.phone}
+                    value={formState.data.phone}
                     onChange={handleInputChange}
                     placeholder="Phone Number (WhatsApp preferred) *" 
                     required
                     pattern="[0-9]{10}"
                     title="Please enter a valid 10-digit mobile number"
-                    disabled={isSubmitting}
+                    disabled={formState.isSubmitting}
                     className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 transition-all disabled:opacity-50" 
                   />
                   
                   <input 
                     type="email" 
                     name="email"
-                    value={formData.email}
+                    value={formState.data.email}
                     onChange={handleInputChange}
                     placeholder="Email Address (optional)"
-                    disabled={isSubmitting}
+                    disabled={formState.isSubmitting}
                     className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 transition-all disabled:opacity-50" 
                   />
                   
@@ -664,10 +496,10 @@ export default function SkillsnapLanding() {
                   <select 
                     id="student-class"
                     name="class"
-                    value={formData.class}
+                    value={formState.data.class}
                     onChange={handleInputChange}
                     required
-                    disabled={isSubmitting}
+                    disabled={formState.isSubmitting}
                     className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 transition-all disabled:opacity-50"
                   >
                     <option value="">Select Student&apos;s Class *</option>
@@ -680,10 +512,10 @@ export default function SkillsnapLanding() {
                   
                   <button 
                     type="submit" 
-                    disabled={isSubmitting}
+                    disabled={formState.isSubmitting}
                     className="w-full bg-gradient-to-r from-orange-600 to-amber-500 text-white font-bold py-3.5 rounded-lg shadow-lg shadow-orange-200 hover:shadow-xl hover:scale-[1.02] transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                   >
-                    {isSubmitting ? 'Submitting...' : 'Request Call Back'}
+                    {formState.isSubmitting ? 'Submitting...' : 'Request Call Back'}
                   </button>
                   
                   <p className="text-xs text-center text-gray-400 mt-2">Our counselors will call you within 24 hours.</p>
@@ -693,52 +525,55 @@ export default function SkillsnapLanding() {
           </div>
 
           {/* Right: Visual */}
-        <div className="relative block h-[400px] lg:h-[600px] mt-12 lg:mt-0 w-full max-w-lg mx-auto lg:max-w-none" style={{ perspective: "1000px" }}>
-        <TiltHeroImage className="absolute inset-0">
-            <motion.div 
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className="absolute inset-0 rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-gray-100"
-            >
+          <div className="relative block h-[400px] lg:h-[600px] mt-12 lg:mt-0 w-full max-w-lg mx-auto lg:max-w-none" style={{ perspective: "1000px" }}>
+            <TiltHeroImage className="absolute inset-0">
+              <motion.div 
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.8, delay: 0.3 }}
+                className="absolute inset-0 rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-gray-100"
+              >
                 <Image 
-                  src="/final-hero-image.png" 
+                  src="/final-hero-image-cropped.png"
                   alt="Happy student holding tablet showing coding project" 
                   width={800}
-                  height={1000}
-                  className="w-full h-full object-cover object-[70%_center]"
+                  height={600}
+                  className="w-full h-full object-cover object-[60%_center]"
                   priority
-                  fetchPriority="high"
+                  placeholder="blur"
+                  blurDataURL={BLUR_DATA_URL}
+                  quality={85}
+                  sizes="(max-width: 768px) 100vw, 50vw"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent"></div>
-            </motion.div>
-        </TiltHeroImage>
-        
-        <FloatingBadge 
-            icon={Award} 
-            text="Top Scorer" 
-            className="top-6 -left-4 lg:top-12 lg:-left-8 scale-90 lg:scale-100" 
-        />
-        <FloatingBadge 
-            icon={Code} 
-            text="Tech Wizard" 
-            className="bottom-16 -right-2 lg:bottom-24 lg:-right-6 scale-90 lg:scale-100" 
-        />
-        
-        <motion.div 
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 1 }}
-            className="absolute bottom-4 left-4 lg:bottom-8 lg:left-8 p-3 lg:p-4 bg-white/95 backdrop-blur rounded-xl shadow-lg border border-teal-100 max-w-[160px] lg:max-w-[200px] z-10"
-        >
-            <div className="flex gap-2 items-center text-teal-600 mb-1">
+              </motion.div>
+            </TiltHeroImage>
+            
+            <FloatingBadge 
+              icon={Award} 
+              text="Top Scorer" 
+              className="top-6 -left-4 lg:top-12 lg:-left-8 scale-90 lg:scale-100" 
+            />
+            <FloatingBadge 
+              icon={Code} 
+              text="Tech Wizard" 
+              className="bottom-16 -right-2 lg:bottom-24 lg:-right-6 scale-90 lg:scale-100" 
+            />
+            
+            <motion.div 
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6, delay: 1 }}
+              className="absolute bottom-4 left-4 lg:bottom-8 lg:left-8 p-3 lg:p-4 bg-white/95 backdrop-blur rounded-xl shadow-lg border border-teal-100 max-w-[160px] lg:max-w-[200px] z-10"
+            >
+              <div className="flex gap-2 items-center text-teal-600 mb-1">
                 <MessageCircle size={16} fill="currentColor" />
                 <span className="text-[10px] lg:text-xs font-bold uppercase tracking-wide">Included</span>
-            </div>
-            <p className="text-xs lg:text-sm font-bold text-gray-800">Live Doubt Solving</p>
-            <p className="text-[10px] lg:text-xs text-gray-500">Every Weekend</p>
-        </motion.div>
-        </div>
+              </div>
+              <p className="text-xs lg:text-sm font-bold text-gray-800">Live Doubt Solving</p>
+              <p className="text-[10px] lg:text-xs text-gray-500">Every Weekend</p>
+            </motion.div>
+          </div>
         </div>
       </section>
 
@@ -757,64 +592,62 @@ export default function SkillsnapLanding() {
         </div>
       </section>
 
-      {/* --- Parent's Peace of Mind (MERGED WITH MENTOR) --- */}
+      {/* --- Parent's Peace of Mind --- */}
       <section id="parents" className="py-24 bg-white">
-  <div className="max-w-7xl mx-auto px-6">
-    <FadeIn>
-      <div className="text-center mb-16">
-        <h2 className="text-3xl lg:text-4xl font-bold text-blue-950 mb-4">Why Parents Trust SkillSnap</h2>
-        <p className="text-lg text-gray-600">We balance academic rigour with modern skills.</p>
-      </div>
-    </FadeIn>
-
-    {/* All 5 cards in a single grid with responsive layout */}
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-      {features.map((feature, idx) => (
-        <FadeIn delay={idx * 0.1} key={idx}>
-          <div className={`p-8 rounded-2xl bg-gray-50 border border-gray-100 hover:border-orange-200 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group h-full ${
-            idx === 3 ? 'md:col-start-1 lg:col-start-auto' : ''
-          } ${
-            idx === 4 ? 'md:col-start-2 lg:col-start-auto' : ''
-          } ${
-            idx >= 3 ? 'lg:col-span-1 lg:mx-0' : ''
-          }`}>
-            <div className={`w-14 h-14 ${feature.bg} rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform`}>
-                <motion.div
-                    whileHover={{ rotate: 360 }}
-                    transition={{
-                    duration: 0.5,
-                    ease: "easeInOut"
-                    }}
-                >
-                    <feature.icon size={28} className={feature.color} />
-                </motion.div>
+        <div className="max-w-7xl mx-auto px-6">
+          <FadeIn>
+            <div className="text-center mb-16">
+              <h2 className="text-3xl lg:text-4xl font-bold text-blue-950 mb-4">Why Parents Trust SkillSnap</h2>
+              <p className="text-lg text-gray-600">We balance academic rigour with modern skills.</p>
             </div>
-            <h3 className="text-xl font-bold text-gray-900 mb-3">{feature.title}</h3>
-            <p className="text-gray-600 leading-relaxed text-sm">{feature.desc}</p>
-          </div>
-        </FadeIn>
-      ))}
-    </div>
+          </FadeIn>
 
-    {/* Wrapper for centering last 2 cards on large screens */}
-    <style jsx>{`
-      @media (min-width: 1024px) {
-        .grid > *:nth-child(4) {
-          grid-column-start: 1;
-          margin-left: auto;
-          margin-right: 0;
-          max-width: calc(100% - 2rem);
-        }
-        .grid > *:nth-child(5) {
-          grid-column-start: 3;
-          margin-left: 0;
-          margin-right: auto;
-          max-width: calc(100% - 2rem);
-        }
-      }
-    `}</style>
-  </div>
-</section>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+            {features.map((feature, idx) => (
+              <FadeIn delay={idx * 0.1} key={idx}>
+                <div className={`p-8 rounded-2xl bg-gray-50 border border-gray-100 hover:border-orange-200 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group h-full ${
+                  idx === 3 ? 'md:col-start-1 lg:col-start-auto' : ''
+                } ${
+                  idx === 4 ? 'md:col-start-2 lg:col-start-auto' : ''
+                } ${
+                  idx >= 3 ? 'lg:col-span-1 lg:mx-0' : ''
+                }`}>
+                  <div className={`w-14 h-14 ${feature.bg} rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform`}>
+                    <motion.div
+                      whileHover={{ rotate: 360 }}
+                      transition={{
+                        duration: 0.5,
+                        ease: "easeInOut"
+                      }}
+                    >
+                      <feature.icon size={28} className={feature.color} />
+                    </motion.div>
+                  </div>
+                  <h3 className="text-xl font-bold text-gray-900 mb-3">{feature.title}</h3>
+                  <p className="text-gray-600 leading-relaxed text-sm">{feature.desc}</p>
+                </div>
+              </FadeIn>
+            ))}
+          </div>
+
+          <style jsx>{`
+            @media (min-width: 1024px) {
+              .grid > *:nth-child(4) {
+                grid-column-start: 1;
+                margin-left: auto;
+                margin-right: 0;
+                max-width: calc(100% - 2rem);
+              }
+              .grid > *:nth-child(5) {
+                grid-column-start: 3;
+                margin-left: 0;
+                margin-right: auto;
+                max-width: calc(100% - 2rem);
+              }
+            }
+          `}</style>
+        </div>
+      </section>
 
       {/* --- Curriculum Section --- */}
       <section id="curriculum" className="py-24 bg-blue-50/50">
@@ -824,7 +657,6 @@ export default function SkillsnapLanding() {
             <p className="text-lg text-gray-600">Select your child's class to see what they will learn.</p>
           </div>
 
-          {/* Horizontal Tabs */}
           <div className="flex justify-start md:justify-center mb-12 overflow-x-auto pb-4 no-scrollbar px-6 md:px-0">
             <div className="flex gap-2 p-1 bg-white rounded-full border border-gray-200 shadow-sm min-w-max">
               {Object.keys(CURRICULUM_DATA).map((tab) => (
@@ -846,7 +678,6 @@ export default function SkillsnapLanding() {
             </div>
           </div>
 
-          {/* Tab Content Cards */}
           <AnimatePresence mode="wait">
             <motion.div
               key={activeTab}
@@ -855,7 +686,6 @@ export default function SkillsnapLanding() {
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.3 }}
             >
-              {/* Academic Subjects - 2x2 Grid */}
               <div className="grid md:grid-cols-2 gap-6 items-start">
                 {CURRICULUM_DATA[activeTab]?.filter((card: any) => !card.isCoding).length > 0 ? (
                   CURRICULUM_DATA[activeTab].filter((card: any) => !card.isCoding).map((card: any, idx: number) => (
@@ -941,10 +771,8 @@ export default function SkillsnapLanding() {
                 )}
               </div>
 
-              {/* Coding Section - Full Width Featured Card */}
               {CURRICULUM_DATA[activeTab]?.find((card: any) => card.isCoding) && (
                 <div className="mt-8">
-                  {/* Section Header */}
                   <div className="flex items-center gap-3 mb-4">
                     <div className="h-px flex-1 bg-gradient-to-r from-transparent via-purple-200 to-transparent"></div>
                     <span className="inline-flex items-center gap-2 px-4 py-1.5 bg-purple-100 text-purple-700 rounded-full text-xs font-bold uppercase tracking-wide">
@@ -960,7 +788,6 @@ export default function SkillsnapLanding() {
                       <div className={`bg-gradient-to-br from-purple-50 to-white rounded-2xl shadow-sm border border-purple-100 hover:shadow-lg transition-all duration-300 overflow-hidden ${expandedCard === 'coding' ? 'ring-2 ring-purple-200' : ''}`}>
                         <div className="p-8">
                           <div className="flex flex-col md:flex-row md:items-start gap-6">
-                            {/* Left: Icon and Title */}
                             <div className="flex items-center gap-4 md:w-1/3">
                               <div className="w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center shrink-0">
                                 <Code size={28} className="text-purple-600" />
@@ -971,7 +798,6 @@ export default function SkillsnapLanding() {
                               </div>
                             </div>
 
-                            {/* Right: Summary Points */}
                             <div className="md:w-2/3">
                               <ul className="grid sm:grid-cols-2 gap-3">
                                 {codingCard.summary.map((topic: string, i: number) => (
@@ -984,7 +810,6 @@ export default function SkillsnapLanding() {
                             </div>
                           </div>
 
-                          {/* Outcomes Section - Orange Theme */}
                           {codingCard.outcomes && (
                             <div className="mt-6 p-4 bg-gradient-to-r from-yellow-50 to-rose-50 rounded-xl border border-yellow-200">
                               <h4 className="text-sm font-bold text-yellow-800 mb-3 flex items-center gap-2">
@@ -1186,7 +1011,6 @@ export default function SkillsnapLanding() {
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid md:grid-cols-4 gap-12 mb-16 text-center md:text-left">
             
-            {/* Brand Column */}
             <div className="col-span-1 md:col-span-2">
               <div className="flex items-center justify-center md:justify-start gap-2 mb-4">
                 <Image 
@@ -1201,7 +1025,6 @@ export default function SkillsnapLanding() {
                 We create unique learning paths for every student, ensuring the curriculum matches their abilities and inspires growth.
               </p>
               
-              {/* Social Icons */}
               <div className="flex items-center justify-center md:justify-start gap-3">
                 {socialLinks.map((social, idx) => {
                   const IconComponent = social.Icon;
@@ -1221,7 +1044,6 @@ export default function SkillsnapLanding() {
               </div>
             </div>
 
-            {/* Quick Links */}
             <div>
               <h4 className="font-bold text-white mb-6">Quick Links</h4>
               <ul className="space-y-4">
@@ -1252,7 +1074,6 @@ export default function SkillsnapLanding() {
               </ul>
             </div>
 
-            {/* Contact Info */}
             <div>
               <h4 className="font-bold text-white mb-6">Get in Touch</h4>
               <ul className="space-y-4">
@@ -1264,7 +1085,7 @@ export default function SkillsnapLanding() {
                 </li>
                 <li className="flex items-start justify-center md:justify-start gap-3">
                   <Phone size={18} className="text-orange-500 mt-0.5" />
-                  <a href="tel:+919999999999" className="hover:text-orange-400 transition-colors">
+                  <a href="tel:+919311933961" className="hover:text-orange-400 transition-colors">
                     +91 9311933961
                   </a>
                 </li>
@@ -1276,7 +1097,6 @@ export default function SkillsnapLanding() {
             </div>
           </div>
           
-          {/* Bottom Bar */}
           <div className="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
             <p>&copy; 2026 Skillsnap Learning Pvt. Ltd. All rights reserved.</p>
             <div className="flex gap-6 mt-4 md:mt-0">

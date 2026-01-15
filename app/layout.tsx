@@ -19,15 +19,22 @@ const poppins = Poppins({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700', '800'],
   variable: '--font-poppins',
+  display: 'swap',
+  preload: true,
+  fallback: ['system-ui', 'arial'],
 });
 
 const montserrat = Montserrat({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700', '800'],
   variable: '--font-montserrat',
+  display: 'swap',
+  preload: true,
+  fallback: ['system-ui', 'arial'],
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://www.skillsnaplearning.com'),
   title: {
     default: "SkillSnap Learning | Online Classes for Class 6-10 | Academics + Coding",
     template: "%s | SkillSnap Learning"
@@ -50,6 +57,21 @@ export const metadata: Metadata = {
   authors: [{ name: "SkillSnap Learning Pvt Ltd" }],
   creator: "SkillSnap Learning",
   publisher: "SkillSnap Learning Pvt Ltd",
+  
+  // ✅ FAVICON CONFIGURATION
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
+      { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+    ],
+    apple: [
+      { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
+    ],
+  },
+  
+  manifest: '/site.webmanifest',
+  
   robots: {
     index: true,
     follow: true,
@@ -70,7 +92,7 @@ export const metadata: Metadata = {
     description: 'Combine school academics with future tech skills. Live classes, AI-powered learning for Class 6-10 students.',
     images: [
       {
-        url: 'https://www.skillsnaplearning.com/og-image.png',
+        url: '/og-image.png',
         width: 1200,
         height: 630,
         alt: 'SkillSnap Learning - Online Education Platform',
@@ -81,12 +103,20 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'SkillSnap Learning | Online Classes for Class 6-10',
     description: 'Combine school academics with future tech skills. Live classes for Class 6-10.',
-    images: ['https://www.skillsnaplearning.com/og-image.png'],
+    images: ['/og-image.png'],
     creator: '@skillsnaplearn',
   },
   alternates: {
     canonical: 'https://www.skillsnaplearning.com',
   },
+  
+  // ✅ ADDITIONAL SEO
+  verification: {
+    google: 'your-google-verification-code', // Add your Google Search Console verification code(my website is verified, so no need)
+  },
+  
+  // Theme color for mobile browsers
+  themeColor: '#0c1e3d', // Your blue-950 color
 };
 
 export default function RootLayout({
@@ -100,6 +130,11 @@ export default function RootLayout({
         {/* Preconnect to Google services */}
         <link rel="preconnect" href="https://www.googletagmanager.com" />
         <link rel="preconnect" href="https://www.google-analytics.com" />
+        
+        {/* Additional favicons for older browsers */}
+        <meta name="msapplication-TileColor" content="#0c1e3d" />
+        <meta name="theme-color" content="#0c1e3d" />
+        
         <OrganizationSchema />
       </head>
       <body className={poppins.className}>
