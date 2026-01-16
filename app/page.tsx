@@ -378,6 +378,12 @@ export default function SkillsnapLanding() {
             <Link href="/parents" className="hover:text-orange-600 transition-colors">Parent's Corner</Link>
             <button onClick={scrollToContact} className="hover:text-orange-600 transition-colors">Contact Us</button>
           </div>
+          <Link 
+            href="/admission"
+            className="bg-gradient-to-r from-orange-600 to-amber-500 text-white px-6 py-2.5 rounded-full font-semibold hover:shadow-xl transition-all hover:scale-105 shadow-lg shadow-orange-200"
+          >
+            Enroll Now
+          </Link>
           <button 
             onClick={scrollToContact}
             className="bg-blue-950 text-white px-6 py-2.5 rounded-full font-semibold hover:bg-blue-900 transition-all hover:scale-105 shadow-lg shadow-blue-200"
@@ -1005,6 +1011,32 @@ export default function SkillsnapLanding() {
 
       {/* --- App Download Section --- */}
       <AppDownload />
+
+      {/* --- Enrollment CTA Section --- */}
+      <section className="py-20 bg-gradient-to-r from-orange-600 to-amber-500">
+        <div className="max-w-4xl mx-auto px-6 text-center text-white">
+          <h2 className="text-3xl lg:text-4xl font-bold mb-4">
+            Ready to Transform Your Child's Future?
+          </h2>
+          <p className="text-xl text-orange-100 mb-6">
+            Join thousands of students already learning with SkillSnap
+          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">
+            <div className="text-center">
+              <p className="text-orange-200 line-through text-lg">₹39,999/-</p>
+              <p className="text-4xl font-bold">₹19,999/-</p>
+              <p className="text-orange-200 text-sm">Limited Time Offer</p>
+            </div>
+          </div>
+          <Link 
+            href="/admission"
+            className="inline-flex items-center gap-2 bg-white text-orange-600 px-10 py-4 rounded-full font-bold text-lg shadow-xl hover:shadow-2xl hover:scale-105 transition-all"
+          >
+            <span>Enroll Now</span>
+            <Rocket size={20} />
+          </Link>
+        </div>
+      </section>
 
       {/* --- Footer --- */}
       <footer className="bg-gray-900 pt-20 pb-10 text-gray-400">

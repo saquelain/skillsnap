@@ -802,13 +802,21 @@ export default function ParentsCorner() {
             <p className="text-lg text-gray-600 mb-8">
               Join thousands of parents who trust Skillsnap Learning for their child's academic success.
             </p>
-            <Link 
-              href="/#contact-form"
-              className="inline-flex items-center gap-2 bg-gradient-to-r from-orange-600 to-amber-500 text-white px-8 py-4 rounded-full font-bold text-lg shadow-lg shadow-orange-200 hover:shadow-xl hover:scale-105 transition-all"
-            >
-              Get Started Today
-              <Sparkles size={20} />
-            </Link>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <Link 
+                href="/admission"
+                className="inline-flex items-center gap-2 bg-gradient-to-r from-orange-600 to-amber-500 text-white px-8 py-4 rounded-full font-bold text-lg shadow-lg shadow-orange-200 hover:shadow-xl hover:scale-105 transition-all"
+              >
+                Enroll Now - ₹19,999
+                <Sparkles size={20} />
+              </Link>
+              <Link 
+                href="/#contact-form"
+                className="inline-flex items-center gap-2 bg-white text-blue-950 border-2 border-blue-950 px-8 py-4 rounded-full font-bold text-lg hover:bg-blue-50 transition-all"
+              >
+                Talk to Expert First
+              </Link>
+            </div>
           </FadeIn>
         </div>
       </section>

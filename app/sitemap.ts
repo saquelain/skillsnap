@@ -9,6 +9,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
+      url: 'https://www.skillsnaplearning.com/admission',
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    },
+    {
       url: 'https://www.skillsnaplearning.com/students',
       lastModified: new Date(),
       changeFrequency: 'monthly',

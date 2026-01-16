@@ -724,6 +724,24 @@ export default function StudentsCorner() {
         </div>
       </section>
 
+      {/* Enrollment CTA */}
+      <section className="py-20 bg-gradient-to-r from-purple-600 to-blue-600">
+        <div className="max-w-4xl mx-auto px-6 text-center text-white">
+          <h2 className="text-3xl lg:text-4xl font-bold mb-4">
+            Start Your Learning Journey Today!
+          </h2>
+          <p className="text-xl text-purple-100 mb-8">
+            Join SkillSnap Learning and unlock your potential
+          </p>
+          <Link 
+            href="/admission"
+            className="inline-flex items-center gap-2 bg-white text-purple-600 px-10 py-4 rounded-full font-bold text-lg shadow-xl hover:shadow-2xl hover:scale-105 transition-all"
+          >
+            <span>Enroll Now - ₹19,999</span>
+          </Link>
+        </div>
+      </section>
+
       {/* Footer */}
       <footer className="bg-gray-50 py-10 border-t border-gray-200 text-gray-600">
         <div className="max-w-7xl mx-auto px-6">
