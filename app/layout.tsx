@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Montserrat, Poppins } from "next/font/google";
-import { GoogleAnalytics } from '@next/third-parties/google';
+import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google';
 import "./globals.css";
 import { OrganizationSchema } from '@/components/StructuredData';
 
@@ -126,6 +126,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      {/* ✅ Google Tag Manager - using Next.js official component */}
+      <GoogleTagManager gtmId="GTM-M6F3S6SV" />
       <head>
         {/* Preconnect to Google services */}
         <link rel="preconnect" href="https://www.googletagmanager.com" />
@@ -138,6 +140,15 @@ export default function RootLayout({
         <OrganizationSchema />
       </head>
       <body className={poppins.className}>
+        {/* ✅ GTM noscript fallback for users with JavaScript disabled */}
+        <noscript>
+          <iframe 
+            src="https://www.googletagmanager.com/ns.html?id=GTM-M6F3S6SV"
+            height="0" 
+            width="0" 
+            style={{ display: 'none', visibility: 'hidden' }}
+          />
+        </noscript>
         {children}
       </body>
       <GoogleAnalytics gaId="G-3Z5Y46Z7GJ" />
