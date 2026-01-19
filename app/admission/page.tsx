@@ -1,42 +1,38 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 import { 
   ArrowLeft,
   User,
-  Calendar,
-  School,
-  BookOpen,
   Users,
-  Phone,
-  Mail,
   MapPin,
   Laptop,
-  Wifi,
   CheckCircle,
   Sparkles,
   GraduationCap,
   Shield,
   Clock,
-  Award
+  Award,
+  Loader2
 } from 'lucide-react';
 
-// Reusable FadeIn component
-const FadeIn = ({ children, delay = 0 }: { children: React.ReactNode, delay?: number }) => (
-  <motion.div
-    initial={{ opacity: 0, y: 20 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true }}
-    transition={{ duration: 0.6, delay }}
-  >
-    {children}
-  </motion.div>
-);
+import {
+  AdmissionFormData,
+  AdmissionSubmitResponse,
+  PaymentVerifyResponse,
+  RazorpayPaymentResponse,
+  FormMessage,
+  SubmitStep
+} from './types';
 
-// Indian States list
+// =====================================
+// Constants
+// =====================================
+
 const INDIAN_STATES = [
   "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh",
   "Goa", "Gujarat", "Haryana", "Himachal Pradesh", "Jharkhand", "Karnataka",
@@ -47,87 +43,275 @@ const INDIAN_STATES = [
   "Delhi", "Jammu and Kashmir", "Ladakh", "Lakshadweep", "Puducherry"
 ];
 
-export default function AdmissionPage() {
-  const [formData, setFormData] = useState({
-    // Student Details
-    studentName: '',
+const INITIAL_FORM_DATA: AdmissionFormData = {
+  student: {
+    name: '',
     dateOfBirth: '',
     gender: '',
-    studentClass: '',
+    class: '',
     schoolName: '',
     board: '',
-    
-    // Parent/Guardian Details
-    parentName: '',
+  },
+  parent: {
+    name: '',
     relationship: '',
-    mobileNumber: '',
+    phone: '',
     email: '',
-    whatsappSame: true,
-    whatsappNumber: '',
-    
-    // Communication Details
-    address: '',
+    whatsappPhone: '',
+  },
+  address: {
+    street: '',
     city: '',
     state: '',
     pincode: '',
-    
-    // Technology Access
+  },
+  technology: {
     device: '',
     internetAvailability: '',
-    
-    // Declaration
-    declaration: false
-  });
+  },
+  declaration: false,
+};
 
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitMessage, setSubmitMessage] = useState({ type: '', text: '' });
+// =====================================
+// Helper Components
+// =====================================
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
-    const { name, value, type } = e.target;
-    
-    if (type === 'checkbox') {
-      const checked = (e.target as HTMLInputElement).checked;
-      setFormData(prev => ({ ...prev, [name]: checked }));
-    } else {
-      setFormData(prev => ({ ...prev, [name]: value }));
+const FadeIn = ({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) => (
+  <motion.div
+    initial={{ opacity: 0, y: 20 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true }}
+    transition={{ duration: 0.6, delay }}
+  >
+    {children}
+  </motion.div>
+);
+
+// =====================================
+// Main Component
+// =====================================
+
+export default function AdmissionPage() {
+  const router = useRouter();
+  
+  // Form State
+  const [formData, setFormData] = useState<AdmissionFormData>(INITIAL_FORM_DATA);
+  const [whatsappSame, setWhatsappSame] = useState(true);
+  
+  // UI State
+  const [submitStep, setSubmitStep] = useState<SubmitStep>('idle');
+  const [message, setMessage] = useState<FormMessage>({ type: '', text: '' });
+
+  // =====================================
+  // Form Handlers
+  // =====================================
+
+  const handleStudentChange = useCallback((e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      student: { ...prev.student, [name]: value }
+    }));
+  }, []);
+
+  const handleParentChange = useCallback((e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      parent: { ...prev.parent, [name]: value }
+    }));
+  }, []);
+
+  const handleAddressChange = useCallback((e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      address: { ...prev.address, [name]: value }
+    }));
+  }, []);
+
+  const handleTechnologyChange = useCallback((field: string, value: string) => {
+    setFormData(prev => ({
+      ...prev,
+      technology: { ...prev.technology, [field]: value }
+    }));
+  }, []);
+
+  const handleDeclarationChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
+    setFormData(prev => ({ ...prev, declaration: e.target.checked }));
+  }, []);
+
+  const handleWhatsappSameChange = useCallback((same: boolean) => {
+    setWhatsappSame(same);
+    if (same) {
+      setFormData(prev => ({
+        ...prev,
+        parent: { ...prev.parent, whatsappPhone: '' }
+      }));
     }
+  }, []);
+
+  // =====================================
+  // API Functions
+  // =====================================
+
+  const submitAdmissionForm = async (): Promise<AdmissionSubmitResponse> => {
+    // Prepare data - if whatsapp same, use parent phone
+    const submitData = {
+      ...formData,
+      parent: {
+        ...formData.parent,
+        whatsappPhone: whatsappSame ? formData.parent.phone : formData.parent.whatsappPhone,
+      }
+    };
+
+    const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/public/admission`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(submitData),
+    });
+
+    const data = await response.json();
+    console.log(data);
+
+    if (!response.ok) {
+      throw new Error(data.message || 'Failed to submit admission form');
+    }
+
+    return data;
   };
+
+  const verifyPayment = async (
+    admissionId: string,
+    paymentResponse: RazorpayPaymentResponse
+  ): Promise<PaymentVerifyResponse> => {
+    const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/public/admission/verify-payment`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        admissionId,
+        razorpay_order_id: paymentResponse.razorpay_order_id,
+        razorpay_payment_id: paymentResponse.razorpay_payment_id,
+        razorpay_signature: paymentResponse.razorpay_signature,
+      }),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.message || 'Payment verification failed');
+    }
+
+    return data;
+  };
+
+  // =====================================
+  // Razorpay Integration
+  // =====================================
+
+  const openRazorpayCheckout = (admissionData: AdmissionSubmitResponse['data']) => {
+    if (typeof window === 'undefined' || !window.Razorpay) {
+      setMessage({ type: 'error', text: 'Payment gateway not loaded. Please refresh and try again.' });
+      setSubmitStep('idle');
+      return;
+    }
+
+    const options = {
+      key: admissionData.razorpay.key,
+      amount: admissionData.razorpay.amount,
+      currency: admissionData.razorpay.currency,
+      order_id: admissionData.razorpay.orderId,
+      name: 'SkillSnap Learning',
+      description: `Admission for Class ${admissionData.student.class}`,
+      image: '/skillsnaplogotransparent.png',
+      prefill: {
+        name: admissionData.prefill.name,
+        email: admissionData.prefill.email,
+        contact: admissionData.prefill.contact,
+      },
+      theme: {
+        color: '#0c1e3d',
+      },
+      handler: async (response: RazorpayPaymentResponse) => {
+        // Payment successful, verify it
+        setSubmitStep('verifying');
+        setMessage({ type: '', text: '' });
+
+        try {
+          const verifyResponse = await verifyPayment(admissionData.admissionId, response);
+          
+          if (verifyResponse.success) {
+            // Redirect to success page with admission ID
+            router.push(`/admission/success?id=${admissionData.admissionId}`);
+          } else {
+            throw new Error('Payment verification failed');
+          }
+        } catch (error: any) {
+          setMessage({ 
+            type: 'error', 
+            text: error.message || 'Payment verification failed. Please contact support.' 
+          });
+          setSubmitStep('idle');
+        }
+      },
+      modal: {
+        ondismiss: () => {
+          setMessage({ type: 'error', text: 'Payment cancelled. You can try again.' });
+          setSubmitStep('idle');
+        },
+      },
+    };
+
+    const razorpay = new window.Razorpay(options);
+    razorpay.open();
+  };
+
+  // =====================================
+  // Form Submit Handler
+  // =====================================
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitting(true);
-    setSubmitMessage({ type: '', text: '' });
+    
+    setSubmitStep('submitting');
+    setMessage({ type: '', text: '' });
 
     try {
-      // Here you would integrate with your payment gateway and backend
-      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/public/admission`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
-      });
+      // Step 1: Submit form to backend
+      const response = await submitAdmissionForm();
 
-      const data = await response.json();
-
-      if (!response.ok) throw new Error(data.message || 'Something went wrong');
-
-      // Redirect to payment page or show success
-      setSubmitMessage({ 
-        type: 'success', 
-        text: 'Form submitted successfully! Redirecting to payment...' 
-      });
-      
-      // TODO: Integrate payment gateway redirect here
-      // window.location.href = data.paymentUrl;
-      
+      if (response.success) {
+        // Step 2: Open Razorpay checkout
+        setSubmitStep('payment');
+        openRazorpayCheckout(response.data);
+      } else {
+        throw new Error(response.message || 'Something went wrong');
+      }
     } catch (error: any) {
-      setSubmitMessage({ 
-        type: 'error', 
-        text: error.message || 'Failed to submit. Please try again.' 
-      });
-    } finally {
-      setIsSubmitting(false);
+      setMessage({ type: 'error', text: error.message || 'Failed to submit. Please try again.' });
+      setSubmitStep('idle');
     }
   };
+
+  // Get button text based on current step
+  const getButtonText = () => {
+    switch (submitStep) {
+      case 'submitting':
+        return 'Processing...';
+      case 'payment':
+        return 'Complete Payment...';
+      case 'verifying':
+        return 'Verifying Payment...';
+      default:
+        return 'Submit & Pay ₹19,999';
+    }
+  };
+
+  const isSubmitting = submitStep !== 'idle';
+
+  // =====================================
+  // RENDER - Continued in Part 2
+  // =====================================
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white font-poppins text-gray-800">
@@ -146,8 +330,8 @@ export default function AdmissionPage() {
             />
           </Link>
           <div className="hidden md:flex items-center gap-8 text-sm font-medium text-blue-900">
-            <Link href="/students" className="hover:text-orange-600 transition-colors">Student's Corner</Link>
-            <Link href="/parents" className="hover:text-orange-600 transition-colors">Parent's Corner</Link>
+            <Link href="/students" className="hover:text-orange-600 transition-colors">Student&apos;s Corner</Link>
+            <Link href="/parents" className="hover:text-orange-600 transition-colors">Parent&apos;s Corner</Link>
             <Link href="/#contact-form" className="hover:text-orange-600 transition-colors">Contact Us</Link>
           </div>
           <Link 
@@ -224,7 +408,7 @@ export default function AdmissionPage() {
             </div>
             <div className="flex items-center gap-2 text-gray-600">
               <Clock size={18} className="text-blue-600" />
-              <span>Instant Access After Payment</span>
+              <span>Instant Confirmation</span>
             </div>
             <div className="flex items-center gap-2 text-gray-600">
               <Award size={18} className="text-orange-600" />
@@ -239,7 +423,9 @@ export default function AdmissionPage() {
         <div className="max-w-4xl mx-auto px-6">
           <form onSubmit={handleSubmit} className="space-y-8">
             
-            {/* Student Details */}
+            {/* ============================== */}
+            {/* STUDENT DETAILS SECTION */}
+            {/* ============================== */}
             <FadeIn>
               <div className="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden">
                 <div className="bg-gradient-to-r from-blue-600 to-blue-700 px-6 py-4">
@@ -256,12 +442,13 @@ export default function AdmissionPage() {
                     </label>
                     <input
                       type="text"
-                      name="studentName"
-                      value={formData.studentName}
-                      onChange={handleInputChange}
+                      name="name"
+                      value={formData.student.name}
+                      onChange={handleStudentChange}
                       required
+                      disabled={isSubmitting}
                       placeholder="Enter student's full name"
-                      className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all"
+                      className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all disabled:opacity-50"
                     />
                   </div>
 
@@ -274,10 +461,11 @@ export default function AdmissionPage() {
                       <input
                         type="date"
                         name="dateOfBirth"
-                        value={formData.dateOfBirth}
-                        onChange={handleInputChange}
+                        value={formData.student.dateOfBirth}
+                        onChange={handleStudentChange}
                         required
-                        className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all"
+                        disabled={isSubmitting}
+                        className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all disabled:opacity-50"
                       />
                     </div>
                     <div>
@@ -291,9 +479,10 @@ export default function AdmissionPage() {
                               type="radio"
                               name="gender"
                               value={option}
-                              checked={formData.gender === option}
-                              onChange={handleInputChange}
+                              checked={formData.student.gender === option}
+                              onChange={handleStudentChange}
                               required
+                              disabled={isSubmitting}
                               className="w-4 h-4 text-blue-600 focus:ring-blue-500"
                             />
                             <span className="text-sm text-gray-700">{option}</span>
@@ -313,18 +502,19 @@ export default function AdmissionPage() {
                         <label 
                           key={cls} 
                           className={`flex items-center justify-center gap-2 p-4 rounded-xl border-2 cursor-pointer transition-all ${
-                            formData.studentClass === cls 
+                            formData.student.class === cls 
                               ? 'border-blue-600 bg-blue-50 text-blue-700' 
                               : 'border-gray-200 hover:border-blue-300 hover:bg-gray-50'
-                          }`}
+                          } ${isSubmitting ? 'opacity-50 cursor-not-allowed' : ''}`}
                         >
                           <input
                             type="radio"
-                            name="studentClass"
+                            name="class"
                             value={cls}
-                            checked={formData.studentClass === cls}
-                            onChange={handleInputChange}
+                            checked={formData.student.class === cls}
+                            onChange={handleStudentChange}
                             required
+                            disabled={isSubmitting}
                             className="sr-only"
                           />
                           <span className="font-bold">Class {cls}</span>
@@ -342,11 +532,12 @@ export default function AdmissionPage() {
                       <input
                         type="text"
                         name="schoolName"
-                        value={formData.schoolName}
-                        onChange={handleInputChange}
+                        value={formData.student.schoolName}
+                        onChange={handleStudentChange}
                         required
+                        disabled={isSubmitting}
                         placeholder="Enter school name"
-                        className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all"
+                        className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all disabled:opacity-50"
                       />
                     </div>
                     <div>
@@ -360,9 +551,10 @@ export default function AdmissionPage() {
                               type="radio"
                               name="board"
                               value={option}
-                              checked={formData.board === option}
-                              onChange={handleInputChange}
+                              checked={formData.student.board === option}
+                              onChange={handleStudentChange}
                               required
+                              disabled={isSubmitting}
                               className="w-4 h-4 text-blue-600 focus:ring-blue-500"
                             />
                             <span className="text-sm text-gray-700">{option}</span>
@@ -375,7 +567,9 @@ export default function AdmissionPage() {
               </div>
             </FadeIn>
 
-            {/* Parent/Guardian Details */}
+            {/* ============================== */}
+            {/* PARENT/GUARDIAN DETAILS SECTION */}
+            {/* ============================== */}
             <FadeIn delay={0.1}>
               <div className="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden">
                 <div className="bg-gradient-to-r from-purple-600 to-purple-700 px-6 py-4">
@@ -393,12 +587,13 @@ export default function AdmissionPage() {
                       </label>
                       <input
                         type="text"
-                        name="parentName"
-                        value={formData.parentName}
-                        onChange={handleInputChange}
+                        name="name"
+                        value={formData.parent.name}
+                        onChange={handleParentChange}
                         required
+                        disabled={isSubmitting}
                         placeholder="Enter parent/guardian name"
-                        className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 transition-all"
+                        className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 transition-all disabled:opacity-50"
                       />
                     </div>
                     <div>
@@ -412,9 +607,10 @@ export default function AdmissionPage() {
                               type="radio"
                               name="relationship"
                               value={option}
-                              checked={formData.relationship === option}
-                              onChange={handleInputChange}
+                              checked={formData.parent.relationship === option}
+                              onChange={handleParentChange}
                               required
+                              disabled={isSubmitting}
                               className="w-4 h-4 text-purple-600 focus:ring-purple-500"
                             />
                             <span className="text-sm text-gray-700">{option}</span>
@@ -432,14 +628,15 @@ export default function AdmissionPage() {
                       </label>
                       <input
                         type="tel"
-                        name="mobileNumber"
-                        value={formData.mobileNumber}
-                        onChange={handleInputChange}
+                        name="phone"
+                        value={formData.parent.phone}
+                        onChange={handleParentChange}
                         required
-                        pattern="[0-9]{10}"
-                        title="Please enter a valid 10-digit mobile number"
+                        disabled={isSubmitting}
+                        pattern="[6-9][0-9]{9}"
+                        title="Please enter a valid 10-digit Indian mobile number"
                         placeholder="Enter 10-digit mobile number"
-                        className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 transition-all"
+                        className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 transition-all disabled:opacity-50"
                       />
                     </div>
                     <div>
@@ -449,11 +646,12 @@ export default function AdmissionPage() {
                       <input
                         type="email"
                         name="email"
-                        value={formData.email}
-                        onChange={handleInputChange}
+                        value={formData.parent.email}
+                        onChange={handleParentChange}
                         required
+                        disabled={isSubmitting}
                         placeholder="Enter email address"
-                        className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 transition-all"
+                        className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 transition-all disabled:opacity-50"
                       />
                     </div>
                   </div>
@@ -469,8 +667,9 @@ export default function AdmissionPage() {
                           <input
                             type="radio"
                             name="whatsappSame"
-                            checked={formData.whatsappSame === true}
-                            onChange={() => setFormData(prev => ({ ...prev, whatsappSame: true, whatsappNumber: '' }))}
+                            checked={whatsappSame === true}
+                            onChange={() => handleWhatsappSameChange(true)}
+                            disabled={isSubmitting}
                             className="w-4 h-4 text-purple-600 focus:ring-purple-500"
                           />
                           <span className="text-sm text-gray-700">Same as Mobile</span>
@@ -479,24 +678,26 @@ export default function AdmissionPage() {
                           <input
                             type="radio"
                             name="whatsappSame"
-                            checked={formData.whatsappSame === false}
-                            onChange={() => setFormData(prev => ({ ...prev, whatsappSame: false }))}
+                            checked={whatsappSame === false}
+                            onChange={() => handleWhatsappSameChange(false)}
+                            disabled={isSubmitting}
                             className="w-4 h-4 text-purple-600 focus:ring-purple-500"
                           />
                           <span className="text-sm text-gray-700">Different</span>
                         </label>
                       </div>
-                      {!formData.whatsappSame && (
+                      {!whatsappSame && (
                         <input
                           type="tel"
-                          name="whatsappNumber"
-                          value={formData.whatsappNumber}
-                          onChange={handleInputChange}
+                          name="whatsappPhone"
+                          value={formData.parent.whatsappPhone}
+                          onChange={handleParentChange}
                           required
-                          pattern="[0-9]{10}"
-                          title="Please enter a valid 10-digit mobile number"
+                          disabled={isSubmitting}
+                          pattern="[6-9][0-9]{9}"
+                          title="Please enter a valid 10-digit Indian mobile number"
                           placeholder="Enter WhatsApp number"
-                          className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 transition-all"
+                          className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 transition-all disabled:opacity-50"
                         />
                       )}
                     </div>
@@ -505,7 +706,9 @@ export default function AdmissionPage() {
               </div>
             </FadeIn>
 
-            {/* Communication Details */}
+            {/* ============================== */}
+            {/* COMMUNICATION DETAILS SECTION */}
+            {/* ============================== */}
             <FadeIn delay={0.2}>
               <div className="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden">
                 <div className="bg-gradient-to-r from-teal-600 to-teal-700 px-6 py-4">
@@ -521,13 +724,14 @@ export default function AdmissionPage() {
                       Residential Address <span className="text-red-500">*</span>
                     </label>
                     <textarea
-                      name="address"
-                      value={formData.address}
-                      onChange={handleInputChange}
+                      name="street"
+                      value={formData.address.street}
+                      onChange={handleAddressChange}
                       required
+                      disabled={isSubmitting}
                       rows={3}
                       placeholder="Enter complete residential address"
-                      className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 transition-all resize-none"
+                      className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 transition-all resize-none disabled:opacity-50"
                     />
                   </div>
 
@@ -540,11 +744,12 @@ export default function AdmissionPage() {
                       <input
                         type="text"
                         name="city"
-                        value={formData.city}
-                        onChange={handleInputChange}
+                        value={formData.address.city}
+                        onChange={handleAddressChange}
                         required
+                        disabled={isSubmitting}
                         placeholder="Enter city"
-                        className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 transition-all"
+                        className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 transition-all disabled:opacity-50"
                       />
                     </div>
                     <div>
@@ -553,10 +758,11 @@ export default function AdmissionPage() {
                       </label>
                       <select
                         name="state"
-                        value={formData.state}
-                        onChange={handleInputChange}
+                        value={formData.address.state}
+                        onChange={handleAddressChange}
                         required
-                        className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 transition-all"
+                        disabled={isSubmitting}
+                        className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 transition-all disabled:opacity-50"
                       >
                         <option value="">Select State</option>
                         {INDIAN_STATES.map((state) => (
@@ -571,13 +777,14 @@ export default function AdmissionPage() {
                       <input
                         type="text"
                         name="pincode"
-                        value={formData.pincode}
-                        onChange={handleInputChange}
+                        value={formData.address.pincode}
+                        onChange={handleAddressChange}
                         required
+                        disabled={isSubmitting}
                         pattern="[0-9]{6}"
                         title="Please enter a valid 6-digit pincode"
                         placeholder="Enter pincode"
-                        className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 transition-all"
+                        className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 transition-all disabled:opacity-50"
                       />
                     </div>
                   </div>
@@ -585,7 +792,9 @@ export default function AdmissionPage() {
               </div>
             </FadeIn>
 
-            {/* Technology Access */}
+            {/* ============================== */}
+            {/* TECHNOLOGY ACCESS SECTION */}
+            {/* ============================== */}
             <FadeIn delay={0.3}>
               <div className="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden">
                 <div className="bg-gradient-to-r from-orange-600 to-orange-700 px-6 py-4">
@@ -605,21 +814,22 @@ export default function AdmissionPage() {
                         <label 
                           key={device} 
                           className={`flex items-center justify-center gap-2 p-4 rounded-xl border-2 cursor-pointer transition-all ${
-                            formData.device === device 
+                            formData.technology.device === device 
                               ? 'border-orange-600 bg-orange-50 text-orange-700' 
                               : 'border-gray-200 hover:border-orange-300 hover:bg-gray-50'
-                          }`}
+                          } ${isSubmitting ? 'opacity-50 cursor-not-allowed' : ''}`}
                         >
                           <input
                             type="radio"
                             name="device"
                             value={device}
-                            checked={formData.device === device}
-                            onChange={handleInputChange}
+                            checked={formData.technology.device === device}
+                            onChange={() => handleTechnologyChange('device', device)}
                             required
+                            disabled={isSubmitting}
                             className="sr-only"
                           />
-                          <Laptop size={20} className={formData.device === device ? 'text-orange-600' : 'text-gray-400'} />
+                          <Laptop size={20} className={formData.technology.device === device ? 'text-orange-600' : 'text-gray-400'} />
                           <span className="font-medium">{device}</span>
                         </label>
                       ))}
@@ -640,18 +850,19 @@ export default function AdmissionPage() {
                         <label 
                           key={option.value} 
                           className={`flex flex-col items-center gap-2 p-4 rounded-xl border-2 cursor-pointer transition-all ${
-                            formData.internetAvailability === option.value 
+                            formData.technology.internetAvailability === option.value 
                               ? 'border-orange-600 bg-orange-50' 
                               : 'border-gray-200 hover:border-orange-300 hover:bg-gray-50'
-                          }`}
+                          } ${isSubmitting ? 'opacity-50 cursor-not-allowed' : ''}`}
                         >
                           <input
                             type="radio"
                             name="internetAvailability"
                             value={option.value}
-                            checked={formData.internetAvailability === option.value}
-                            onChange={handleInputChange}
+                            checked={formData.technology.internetAvailability === option.value}
+                            onChange={() => handleTechnologyChange('internetAvailability', option.value)}
                             required
+                            disabled={isSubmitting}
                             className="sr-only"
                           />
                           <span className="text-2xl">{option.icon}</span>
@@ -665,7 +876,9 @@ export default function AdmissionPage() {
               </div>
             </FadeIn>
 
-            {/* Declaration & Consent */}
+            {/* ============================== */}
+            {/* DECLARATION & CONSENT SECTION */}
+            {/* ============================== */}
             <FadeIn delay={0.4}>
               <div className="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden">
                 <div className="bg-gradient-to-r from-rose-600 to-rose-700 px-6 py-4">
@@ -680,8 +893,9 @@ export default function AdmissionPage() {
                       type="checkbox"
                       name="declaration"
                       checked={formData.declaration}
-                      onChange={handleInputChange}
+                      onChange={handleDeclarationChange}
                       required
+                      disabled={isSubmitting}
                       className="w-5 h-5 mt-1 text-rose-600 focus:ring-rose-500 rounded"
                     />
                     <span className="text-sm text-gray-600 leading-relaxed">
@@ -692,20 +906,24 @@ export default function AdmissionPage() {
               </div>
             </FadeIn>
 
-            {/* Submit Message */}
-            {submitMessage.text && (
+            {/* ============================== */}
+            {/* ERROR/SUCCESS MESSAGE */}
+            {/* ============================== */}
+            {message.text && (
               <FadeIn>
                 <div className={`p-4 rounded-xl text-center ${
-                  submitMessage.type === 'success' 
+                  message.type === 'success' 
                     ? 'bg-green-100 text-green-700 border border-green-200' 
                     : 'bg-red-100 text-red-700 border border-red-200'
                 }`}>
-                  {submitMessage.text}
+                  {message.text}
                 </div>
               </FadeIn>
             )}
 
-            {/* Submit Button */}
+            {/* ============================== */}
+            {/* SUBMIT BUTTON */}
+            {/* ============================== */}
             <FadeIn delay={0.5}>
               <div className="text-center">
                 <button
@@ -715,13 +933,13 @@ export default function AdmissionPage() {
                 >
                   {isSubmitting ? (
                     <>
-                      <span className="animate-spin">⏳</span>
-                      Processing...
+                      <Loader2 size={24} className="animate-spin" />
+                      {getButtonText()}
                     </>
                   ) : (
                     <>
                       <Sparkles size={24} />
-                      Submit & Pay ₹19,999
+                      {getButtonText()}
                     </>
                   )}
                 </button>
