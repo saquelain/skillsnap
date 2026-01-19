@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, Suspense } from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -42,7 +42,7 @@ const FadeIn = ({ children, delay = 0 }: { children: React.ReactNode; delay?: nu
 // Main Component
 // =====================================
 
-export default function AdmissionSuccessPage() {
+function AdmissionSuccessContent() {
   const searchParams = useSearchParams();
   const admissionId = searchParams.get('id');
 
@@ -404,5 +404,20 @@ export default function AdmissionSuccessPage() {
         </FadeIn>
       </div>
     </div>
+  );
+}
+
+export default function AdmissionSuccessPage() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen bg-gradient-to-b from-green-50 to-white flex items-center justify-center">
+        <div className="text-center">
+          <div className="w-12 h-12 border-4 border-green-600 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+          <p className="text-gray-600">Loading...</p>
+        </div>
+      </div>
+    }>
+      <AdmissionSuccessContent />
+    </Suspense>
   );
 }
