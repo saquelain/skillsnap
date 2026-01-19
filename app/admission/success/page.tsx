@@ -50,6 +50,8 @@ function AdmissionSuccessContent() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [copiedField, setCopiedField] = useState<string | null>(null);
+  const [downloading, setDownloading] = useState(false);
+
 
   // Fetch admission details
   useEffect(() => {
@@ -105,6 +107,42 @@ function AdmissionSuccessContent() {
       hour: '2-digit',
       minute: '2-digit',
     });
+  };
+
+  // Download invoice
+  const downloadInvoice = async () => {
+    if (!admissionId) return;
+    
+    setDownloading(true);
+    try {
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_API_URL}/public/admission/${admissionId}/invoice`
+      );
+      
+      if (!response.ok) {
+        throw new Error('Failed to download invoice');
+      }
+      
+      // Get the blob from response
+      const blob = await response.blob();
+      
+      // Create download link
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `Invoice-${admissionData?.invoice?.number || admissionId}.pdf`;
+      document.body.appendChild(link);
+      link.click();
+      
+      // Cleanup
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(url);
+    } catch (err) {
+      console.error('Invoice download failed:', err);
+      alert('Failed to download invoice. Please try again.');
+    } finally {
+      setDownloading(false);
+    }
   };
 
   // Loading State
@@ -378,11 +416,21 @@ function AdmissionSuccessContent() {
               Back to Home
             </Link>
             <button
-              onClick={() => window.print()}
-              className="inline-flex items-center justify-center gap-2 border-2 border-gray-300 text-gray-700 px-8 py-4 rounded-full font-bold text-lg hover:bg-gray-50 transition-all"
+              onClick={downloadInvoice}
+              disabled={downloading}
+              className="inline-flex items-center justify-center gap-2 border-2 border-gray-300 text-gray-700 px-8 py-4 rounded-full font-bold text-lg hover:bg-gray-50 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              <Download size={20} />
-              Print / Save PDF
+              {downloading ? (
+                <>
+                  <Loader2 size={20} className="animate-spin" />
+                  Downloading...
+                </>
+              ) : (
+                <>
+                  <Download size={20} />
+                  Download Invoice
+                </>
+              )}
             </button>
           </div>
         </FadeIn>
