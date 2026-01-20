@@ -109,41 +109,28 @@ function AdmissionSuccessContent() {
     });
   };
 
-  // Download invoice
-  const downloadInvoice = async () => {
-    if (!admissionId) return;
-    
-    setDownloading(true);
+  // Frontend: app/admission/success/page.tsx
+  const downloadInvoice = () => {
+    if (!admissionData?.admissionId) return;
+
     try {
-      const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}/public/admission/${admissionId}/invoice`
+      setDownloading(true);
+
+      // Open invoice in a new tab
+      window.open(
+        `${process.env.NEXT_PUBLIC_API_URL}/public/admission/${admissionData.admissionId}/invoice`,
+        '_blank' // Open in new tab
       );
-      
-      if (!response.ok) {
-        throw new Error('Failed to download invoice');
-      }
-      
-      // Get the blob from response
-      const blob = await response.blob();
-      
-      // Create download link
-      const url = window.URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = `Invoice-${admissionData?.invoice?.number || admissionId}.pdf`;
-      document.body.appendChild(link);
-      link.click();
-      
-      // Cleanup
-      document.body.removeChild(link);
-      window.URL.revokeObjectURL(url);
+
+      // Optionally, keep the button loading state briefly
+      setTimeout(() => setDownloading(false), 1500); // 1.5s
     } catch (err) {
       console.error('Invoice download failed:', err);
       alert('Failed to download invoice. Please try again.');
-    } finally {
       setDownloading(false);
     }
   };
+
 
   // Loading State
   if (loading) {
