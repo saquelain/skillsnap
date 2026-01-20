@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
+import Navbar from '@/components/Navbar';
 import { 
   ArrowLeft,
   User,
@@ -317,31 +318,7 @@ export default function AdmissionPage() {
     <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white font-poppins text-gray-800">
       
       {/* Navbar */}
-      <nav className="fixed top-0 w-full bg-white/60 backdrop-blur-md z-50 border-b border-gray-100">
-        <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2">
-            <Image 
-              src="/skillsnaplogotransparent.png" 
-              alt="SkillSnap Logo" 
-              width={300}
-              height={150}
-              className="h-[150px] w-auto object-contain mt-4"
-              priority
-            />
-          </Link>
-          <div className="hidden md:flex items-center gap-8 text-sm font-medium text-blue-900">
-            <Link href="/students" className="hover:text-orange-600 transition-colors">Student&apos;s Corner</Link>
-            <Link href="/parents" className="hover:text-orange-600 transition-colors">Parent&apos;s Corner</Link>
-            <Link href="/#contact-form" className="hover:text-orange-600 transition-colors">Contact Us</Link>
-          </div>
-          <Link 
-            href="/#contact-form"
-            className="bg-blue-950 text-white px-6 py-2.5 rounded-full font-semibold hover:bg-blue-900 transition-all hover:scale-105 shadow-lg shadow-blue-200"
-          >
-            Talk to an Expert
-          </Link>
-        </div>
-      </nav>
+      <Navbar activePage="home" showEnrollButton={false} />
 
       {/* Hero Section */}
       <section className="relative pt-32 pb-12 overflow-hidden">
@@ -383,15 +360,41 @@ export default function AdmissionPage() {
 
           {/* Pricing Banner */}
           <FadeIn delay={0.4}>
-            <div className="inline-flex items-center gap-4 bg-gradient-to-r from-blue-950 to-blue-800 text-white px-8 py-4 rounded-2xl shadow-xl">
-              <div className="text-left">
-                <p className="text-blue-200 text-sm line-through">₹39,999/-</p>
-                <p className="text-3xl font-bold">₹23,999/-</p>
+            <div className="bg-gradient-to-r from-blue-950 to-blue-800 text-white px-8 py-6 rounded-2xl shadow-xl max-w-3xl mx-auto">
+              {/* Pricing Row */}
+              <div className="flex items-center justify-center gap-4 mb-4">
+                <div className="text-left">
+                  <p className="text-blue-200 text-sm line-through">₹39,999/-</p>
+                  <p className="text-3xl font-bold">₹23,999/-</p>
+                </div>
+                <div className="h-12 w-px bg-blue-700"></div>
+                <div className="text-left">
+                  <p className="text-orange-300 font-bold text-sm">LIMITED TIME OFFER</p>
+                  <p className="text-blue-200 text-xs">40% OFF on Early Enrollment</p>
+                </div>
               </div>
-              <div className="h-12 w-px bg-blue-700"></div>
-              <div className="text-left">
-                <p className="text-orange-300 font-bold text-sm">LIMITED TIME OFFER</p>
-                <p className="text-blue-200 text-xs">40% OFF on Early Enrollment</p>
+              
+              {/* EMI Options */}
+              <div className="border-t border-blue-700 pt-4 text-center">
+                <p className="text-sm text-blue-200 mb-2">Flexible EMI Options Available</p>
+                <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+                  <div className="text-green-300">
+                    <span className="font-bold">3 Months</span>
+                    <span className="text-xs ml-1.5">(No Cost EMI)</span>
+                  </div>
+                  <div className="text-blue-200">
+                    <span className="font-bold">6 Months</span>
+                    <span className="text-xs ml-1.5">(Low Cost EMI)</span>
+                  </div>
+                  <div className="text-blue-200">
+                    <span className="font-bold">9 Months</span>
+                    <span className="text-xs ml-1.5">(Low Cost EMI)</span>
+                  </div>
+                  <div className="text-blue-200">
+                    <span className="font-bold">12 Months</span>
+                    <span className="text-xs ml-1.5">(Low Cost EMI)</span>
+                  </div>
+                </div>
               </div>
             </div>
           </FadeIn>
@@ -493,35 +496,35 @@ export default function AdmissionPage() {
                   </div>
 
                   {/* Class Selection */}
-                  <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-2">
-                      Class (Select One) <span className="text-red-500">*</span>
-                    </label>
-                    <div className="grid grid-cols-5 gap-3">
-                      {['6', '7', '8', '9', '10'].map((cls) => (
-                        <label 
-                          key={cls} 
-                          className={`flex items-center justify-center gap-2 p-4 rounded-xl border-2 cursor-pointer transition-all ${
-                            formData.student.class === cls 
-                              ? 'border-blue-600 bg-blue-50 text-blue-700' 
-                              : 'border-gray-200 hover:border-blue-300 hover:bg-gray-50'
-                          } ${isSubmitting ? 'opacity-50 cursor-not-allowed' : ''}`}
-                        >
-                          <input
-                            type="radio"
-                            name="class"
-                            value={cls}
-                            checked={formData.student.class === cls}
-                            onChange={handleStudentChange}
-                            required
-                            disabled={isSubmitting}
-                            className="sr-only"
-                          />
-                          <span className="font-bold">Class {cls}</span>
-                        </label>
-                      ))}
-                    </div>
-                  </div>
+<div>
+  <label className="block text-sm font-semibold text-gray-700 mb-2">
+    Class (Select One) <span className="text-red-500">*</span>
+  </label>
+  <div className="grid grid-cols-3 sm:grid-cols-5 gap-2 sm:gap-3">
+    {['6', '7', '8', '9', '10'].map((cls) => (
+      <label 
+        key={cls} 
+        className={`flex items-center justify-center p-3 sm:p-4 rounded-xl border-2 cursor-pointer transition-all ${
+          formData.student.class === cls 
+            ? 'border-blue-600 bg-blue-50 text-blue-700' 
+            : 'border-gray-200 hover:border-blue-300 hover:bg-gray-50'
+        } ${isSubmitting ? 'opacity-50 cursor-not-allowed' : ''}`}
+      >
+        <input
+          type="radio"
+          name="class"
+          value={cls}
+          checked={formData.student.class === cls}
+          onChange={handleStudentChange}
+          required
+          disabled={isSubmitting}
+          className="sr-only"
+        />
+        <span className="font-bold text-sm sm:text-base">Class {cls}</span>
+      </label>
+    ))}
+  </div>
+</div>
 
                   {/* School Name & Board */}
                   <div className="grid md:grid-cols-2 gap-6">

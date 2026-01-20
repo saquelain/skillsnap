@@ -5,6 +5,8 @@ import { motion } from 'framer-motion';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useSearchParams } from 'next/navigation';
+import Navbar from '@/components/Navbar';
+
 import { 
   CheckCircle2, 
   Download, 
@@ -181,26 +183,14 @@ function AdmissionSuccessContent() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-green-50 to-white font-poppins">
       {/* Navbar */}
-      <nav className="bg-white/60 backdrop-blur-md border-b border-gray-100">
-        <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2">
-            <Image 
-              src="/skillsnaplogotransparent.png" 
-              alt="SkillSnap Logo" 
-              width={300}
-              height={150}
-              className="h-[150px] w-auto object-contain mt-4"
-              priority
-            />
-          </Link>
-          <Link 
-            href="/"
-            className="bg-blue-950 text-white px-6 py-2.5 rounded-full font-semibold hover:bg-blue-900 transition-all hover:scale-105 shadow-lg shadow-blue-200"
-          >
-            Back to Home
-          </Link>
-        </div>
-      </nav>
+      <Navbar 
+        customCta={{
+          type: 'link',
+          text: 'Back to Home',
+          href: '/'
+        }}
+        showMobileMenu={false}
+      />
 
       {/* Success Content */}
       <div className="max-w-3xl mx-auto px-6 py-12">

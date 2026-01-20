@@ -6,6 +6,7 @@ import Image from 'next/image';
 import dynamic from 'next/dynamic';
 import { CURRICULUM_DATA } from './curriculum';
 import { FAQ_DATA } from './faqs-data';
+import Navbar from '@/components/Navbar';
 import { 
   CheckCircle, 
   BookOpen, 
@@ -30,7 +31,8 @@ import {
   Facebook,
   Linkedin,
   Instagram,
-  Youtube
+  Youtube,
+  Zap
 } from 'lucide-react';
 import Link from 'next/link';
 
@@ -361,37 +363,7 @@ export default function SkillsnapLanding() {
     <div className="min-h-screen bg-white font-poppins text-gray-800 selection:bg-orange-200">
       
       {/* --- Navbar --- */}
-      <nav className="fixed top-0 w-full bg-white/60 backdrop-blur-md z-50 border-b border-gray-100">
-        <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <Image 
-              src="/skillsnaplogotransparent.png" 
-              alt="SkillSnap Logo" 
-              width={300}
-              height={150}
-              className="h-[150px] w-auto object-contain mt-4"
-              priority
-            />
-          </div>
-          <div className="hidden md:flex items-center gap-8 text-sm font-medium text-blue-900">
-            <Link href="/students" className="hover:text-orange-600 transition-colors">Student's Corner</Link>
-            <Link href="/parents" className="hover:text-orange-600 transition-colors">Parent's Corner</Link>
-            <button onClick={scrollToContact} className="hover:text-orange-600 transition-colors">Contact Us</button>
-          </div>
-          <Link 
-            href="/admission"
-            className="bg-gradient-to-r from-orange-600 to-amber-500 text-white px-6 py-2.5 rounded-full font-semibold hover:shadow-xl transition-all hover:scale-105 shadow-lg shadow-orange-200"
-          >
-            Enroll Now
-          </Link>
-          <button 
-            onClick={scrollToContact}
-            className="bg-blue-950 text-white px-6 py-2.5 rounded-full font-semibold hover:bg-blue-900 transition-all hover:scale-105 shadow-lg shadow-blue-200"
-          >
-            Talk to an Expert
-          </button>
-        </div>
-      </nav>
+      <Navbar activePage="home" ctaText="Enroll Now" ctaHref="/admission" />
 
       {/* --- Hero Section with ANIMATED TEXT --- */}
       <section className="relative pt-40 pb-20 overflow-hidden">
@@ -411,8 +383,8 @@ export default function SkillsnapLanding() {
               transition={{ duration: 0.5 }}
             >
               <div className="inline-flex items-center gap-2 px-3 py-1 bg-orange-100 text-orange-700 rounded-full text-xs font-bold uppercase tracking-wide mb-6">
-                <Rocket size={14} fill="currentColor" />
-                Strong Foundations for Future Skills.
+                <Zap size={14} fill="currentColor" />
+                Trusted by 10,000+ Parents
               </div>
             </motion.div>
             
@@ -941,26 +913,14 @@ export default function SkillsnapLanding() {
               </div>
             </div>
             
-            <div className="relative">
-              <motion.div 
-                initial={{ scale: 0.9, opacity: 0 }}
-                whileInView={{ scale: 1, opacity: 1 }}
-                transition={{ duration: 0.5 }}
-                className="bg-gradient-to-br from-blue-900 to-blue-950 p-2 rounded-2xl border border-blue-800 shadow-2xl"
-              >
-                <div className="aspect-video bg-black rounded-xl flex items-center justify-center relative overflow-hidden group cursor-pointer">
-                  <div className="absolute inset-0 bg-orange-600/20 group-hover:bg-orange-600/10 transition-colors"></div>
-                  <div className="w-16 h-16 bg-white/10 backdrop-blur-sm rounded-full flex items-center justify-center border border-white/20 group-hover:scale-110 transition-transform">
-                    <Play size={32} fill="white" className="text-white ml-1" />
-                  </div>
-                </div>
-                <div className="p-4 flex gap-4">
-                  <div className="h-2 bg-gray-700 rounded-full flex-1 overflow-hidden">
-                    <div className="h-full w-2/3 bg-orange-500"></div>
-                  </div>
-                  <span className="text-xs text-gray-400">65% Complete</span>
-                </div>
-              </motion.div>
+            <div className="relative aspect-[9/16] max-w-[360px] mx-auto bg-black rounded-2xl overflow-hidden shadow-2xl border-4 border-blue-800">
+              <iframe
+                className="w-full h-full"
+                src="https://www.youtube.com/embed/fEqVwbD4RoM"
+                title="SkillSnap Learning Experience"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
             </div>
           </div>
         </div>

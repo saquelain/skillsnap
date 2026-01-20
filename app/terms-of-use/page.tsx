@@ -4,39 +4,19 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Download } from 'lucide-react';
+import Navbar from '@/components/Navbar';
 
 export default function TermsOfUse() {
   return (
     <div className="min-h-screen bg-gray-50 font-poppins">
       {/* Navbar */}
-      {/* Navbar */}
-      <nav className="fixed top-0 w-full bg-white/60 backdrop-blur-md z-50 border-b border-gray-100">
-        <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2">
-            <Image 
-              src="/skillsnaplogotransparent.png" 
-              alt="SkillSnap Logo" 
-              width={300}
-              height={150}
-              className="h-[150px] w-auto object-contain mt-4"
-              priority
-            />
-          </Link>
-          <div className="hidden md:flex items-center gap-8 text-sm font-medium text-blue-900">
-            <Link href="/students" className="hover:text-orange-600 transition-colors">Student's Corner</Link>
-            <Link href="/parents" className="hover:text-orange-600 transition-colors">Parent's Corner</Link>
-            <Link href="/#contact-form" className="hover:text-orange-600 transition-colors">Contact Us</Link>
-          </div>
-          <a 
-            href="/documents/terms-of-use.pdf"
-            download
-            className="bg-blue-950 text-white px-6 py-2.5 rounded-full font-semibold hover:bg-blue-900 transition-all hover:scale-105 shadow-lg shadow-blue-200 flex items-center gap-2"
-          >
-            <Download size={18} />
-            <span className="hidden sm:inline">Download PDF</span>
-          </a>
-        </div>
-      </nav>
+      <Navbar 
+        customCta={{
+          type: 'download',
+          text: 'Download PDF',
+          href: '/documents/terms-of-use.pdf'
+        }}
+      />
 
       {/* Header */}
       <header className="bg-white border-b border-gray-200 pt-32">
