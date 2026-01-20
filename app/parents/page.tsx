@@ -784,7 +784,7 @@ export default function ParentsCorner() {
                 href="/admission"
                 className="inline-flex items-center gap-2 bg-gradient-to-r from-orange-600 to-amber-500 text-white px-8 py-4 rounded-full font-bold text-lg shadow-lg shadow-orange-200 hover:shadow-xl hover:scale-105 transition-all"
               >
-                Enroll Now - ₹19,999
+                Enroll Now - ₹23,999
                 <Sparkles size={20} />
               </Link>
               <Link 

@@ -714,7 +714,7 @@ export default function StudentsCorner() {
             href="/admission"
             className="inline-flex items-center gap-2 bg-white text-purple-600 px-10 py-4 rounded-full font-bold text-lg shadow-xl hover:shadow-2xl hover:scale-105 transition-all"
           >
-            <span>Enroll Now - ₹19,999</span>
+            <span>Enroll Now - ₹23,999</span>
           </Link>
         </div>
       </section>

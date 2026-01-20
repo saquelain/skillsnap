@@ -231,7 +231,7 @@ function AdmissionSuccessContent() {
                 </div>
                 <div className="text-left sm:text-right">
                   <p className="text-sm text-gray-500 mb-1">Amount Paid</p>
-                  <p className="text-3xl font-bold text-green-600">₹{admissionData.payment?.amount?.toLocaleString('en-IN') || '19,999'}</p>
+                  <p className="text-3xl font-bold text-green-600">₹{admissionData.payment?.amount?.toLocaleString('en-IN') || '23,999'}</p>
                 </div>
               </div>
               

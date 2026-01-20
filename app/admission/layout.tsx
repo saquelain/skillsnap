@@ -3,7 +3,7 @@ import Script from 'next/script';
 
 export const metadata: Metadata = {
   title: "Student Admission Form - Enroll Now | SkillSnap Learning",
-  description: "Enroll your child in SkillSnap Learning's comprehensive program for Class 6-10. Get 50% off - ₹19,999 only. Academics + Coding + Future Skills. Apply now!",
+  description: "Enroll your child in SkillSnap Learning's comprehensive program for Class 6-10. Get 50% off - ₹23,999 only. Academics + Coding + Future Skills. Apply now!",
   keywords: [
     "skillsnap admission",
     "online classes enrollment",
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'Enroll Now - Student Admission | SkillSnap Learning',
-    description: 'Join SkillSnap Learning for Class 6-10. Special offer: ₹19,999 (50% off). Academics + Coding + Future Skills.',
+    description: 'Join SkillSnap Learning for Class 6-10. Special offer: ₹23,999 (50% off). Academics + Coding + Future Skills.',
     url: 'https://www.skillsnaplearning.com/admission',
     images: [
       {

@@ -984,7 +984,7 @@ export default function SkillsnapLanding() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">
             <div className="text-center">
               <p className="text-orange-200 line-through text-lg">₹39,999/-</p>
-              <p className="text-4xl font-bold">₹19,999/-</p>
+              <p className="text-4xl font-bold">₹23,999/-</p>
               <p className="text-orange-200 text-sm">Limited Time Offer</p>
             </div>
           </div>
