@@ -303,7 +303,7 @@ export default function AdmissionPage() {
       case 'verifying':
         return 'Verifying Payment...';
       default:
-        return 'Submit & Pay ₹19,999';
+        return 'Submit & Pay ₹23,999';
     }
   };
 
@@ -386,12 +386,12 @@ export default function AdmissionPage() {
             <div className="inline-flex items-center gap-4 bg-gradient-to-r from-blue-950 to-blue-800 text-white px-8 py-4 rounded-2xl shadow-xl">
               <div className="text-left">
                 <p className="text-blue-200 text-sm line-through">₹39,999/-</p>
-                <p className="text-3xl font-bold">₹19,999/-</p>
+                <p className="text-3xl font-bold">₹23,999/-</p>
               </div>
               <div className="h-12 w-px bg-blue-700"></div>
               <div className="text-left">
                 <p className="text-orange-300 font-bold text-sm">LIMITED TIME OFFER</p>
-                <p className="text-blue-200 text-xs">50% OFF on Early Enrollment</p>
+                <p className="text-blue-200 text-xs">40% OFF on Early Enrollment</p>
               </div>
             </div>
           </FadeIn>
