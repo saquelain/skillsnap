@@ -208,6 +208,12 @@ function AdmissionSuccessContent() {
             <h1 className="text-3xl lg:text-4xl font-bold text-gray-800 mb-3">
               Payment Successful! 🎉
             </h1>
+
+            <div className="inline-flex items-center gap-2 px-6 py-2.5 bg-gradient-to-r from-orange-600 to-amber-500 text-white rounded-full shadow-lg mb-3">
+              <GraduationCap size={18} />
+              <span className="font-bold">SkillSnap Career Accelerator</span>
+            </div>
+
             <p className="text-lg text-gray-600">
               Welcome to SkillSnap Learning Family
             </p>

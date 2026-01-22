@@ -351,6 +351,13 @@ export default function AdmissionPage() {
               </span>
             </h1>
           </FadeIn>
+
+          <FadeIn delay={0.3}>
+            <div className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-orange-600 to-amber-500 text-white rounded-full shadow-lg mb-4">
+              <Award size={20} />
+              <span className="font-bold text-lg">SkillSnap Career Accelerator</span>
+            </div>
+          </FadeIn>
           
           <FadeIn delay={0.3}>
             <p className="text-xl text-gray-600 mb-6">

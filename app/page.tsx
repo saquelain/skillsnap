@@ -635,6 +635,13 @@ export default function SkillsnapLanding() {
             <p className="text-lg text-gray-600">Select your child's class to see what they will learn.</p>
           </div>
 
+          <div className="text-center mb-8">
+            <div className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-orange-600 to-amber-500 text-white rounded-full shadow-lg">
+              <Award size={20} />
+              <span className="font-bold text-lg">SkillSnap Career Accelerator</span>
+            </div>
+          </div>
+
           <div className="flex justify-start md:justify-center mb-12 overflow-x-auto pb-4 no-scrollbar px-6 md:px-0">
             <div className="flex gap-2 p-1 bg-white rounded-full border border-gray-200 shadow-sm min-w-max">
               {Object.keys(CURRICULUM_DATA).map((tab) => (
