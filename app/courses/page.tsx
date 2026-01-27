@@ -123,7 +123,7 @@ const FadeIn = ({ children, delay = 0 }: { children: React.ReactNode; delay?: nu
 export default function CoursesPage() {
   const [selectedPlan, setSelectedPlan] = useState<string>('elite');
 
-  const renderFeatureValue = (plan: typeof PLANS.basic, feature: typeof COMPARISON_FEATURES[0]) => {
+  const renderFeatureValue = (plan: typeof PLANS.basic | typeof PLANS.advanced | typeof PLANS.elite, feature: typeof COMPARISON_FEATURES[0]) => {
     const value = plan.features[feature.key as keyof typeof plan.features];
 
     if (Array.isArray(value)) {
