@@ -187,9 +187,9 @@ export default function CoursesPage() {
             {Object.values(PLANS).map((plan, idx) => (
               <FadeIn key={plan.id} delay={idx * 0.1}>
                 <div className={`bg-white rounded-2xl shadow-lg border-2 overflow-hidden transition-all hover:shadow-xl ${
-                  plan.recommended ? 'border-orange-500 relative' : 'border-gray-100'
+                  'recommended' in plan && plan.recommended ? 'border-orange-500 relative' : 'border-gray-100'
                 }`}>
-                  {plan.recommended && (
+                  {'recommended' in plan && plan.recommended && (
                     <div className="bg-gradient-to-r from-orange-600 to-amber-500 text-white text-center py-2 font-bold text-sm">
                       ⭐ {plan.badge}
                     </div>
@@ -214,7 +214,7 @@ export default function CoursesPage() {
                     <Link 
                       href={`/admission?plan=${plan.id}`}
                       className={`block w-full text-center py-3 rounded-lg font-bold transition-all ${
-                        plan.recommended
+                        'recommended' in plan && plan.recommended
                           ? 'bg-gradient-to-r from-orange-600 to-amber-500 text-white hover:shadow-lg'
                           : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                       }`}
