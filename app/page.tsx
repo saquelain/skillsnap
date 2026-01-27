@@ -981,7 +981,7 @@ export default function SkillsnapLanding() {
       <AppDownload />
 
       {/* --- Enrollment CTA Section --- */}
-      <section className="py-20 bg-gradient-to-r from-orange-600 to-amber-500 hidden">
+      <section className="py-20 bg-gradient-to-r from-orange-600 to-amber-500">
         <div className="max-w-4xl mx-auto px-6 text-center text-white">
           <h2 className="text-3xl lg:text-4xl font-bold mb-4">
             Ready to Transform Your Child's Future?
