@@ -46,6 +46,10 @@
 ```
 root/
 ├── app/                          # Next.js App Router directory
+├── webinar/                     # Webinar registration pages
+│   ├── page.tsx                # Main registration page
+│   └── success/
+│       └── page.tsx            # Success/thank you page
 │   ├── layout.tsx               # Root layout with metadata, fonts, analytics
 │   ├── page.tsx                 # Homepage (1292 lines - main landing page)
 │   ├── globals.css              # Global styles with CSS variables & Tailwind
@@ -404,6 +408,10 @@ const handleSubmit = async (data) => {
 ---
 
 ## Standard Component Template
+
+**Webinar Pages:**
+- `/webinar` - Free webinar registration
+- `/webinar/success?id=xxx` - Registration confirmation
 
 ### For Creating New Pages Similar to Existing Ones
 
