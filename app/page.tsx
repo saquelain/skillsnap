@@ -988,20 +988,29 @@ export default function SkillsnapLanding() {
           <p className="text-xl text-orange-100 mb-6">
             Join thousands of students already learning with SkillSnap
           </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-6 mb-6">
             <div className="text-center">
-              <p className="text-orange-200 line-through text-lg">₹39,999/-</p>
-              <p className="text-4xl font-bold">₹23,999/-</p>
-              <p className="text-orange-200 text-sm">Limited Time Offer</p>
+              <p className="text-orange-200 text-sm mb-1">Starting from</p>
+              <p className="text-4xl font-bold">₹7,999/-</p>
+              <p className="text-orange-200 text-sm">Multiple plans available</p>
             </div>
           </div>
-          <Link 
-            href="/admission"
-            className="inline-flex items-center gap-2 bg-white text-orange-600 px-10 py-4 rounded-full font-bold text-lg shadow-xl hover:shadow-2xl hover:scale-105 transition-all"
-          >
-            <span>Enroll Now</span>
-            <Rocket size={20} />
-          </Link>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <Link 
+              href="/courses"
+              className="inline-flex items-center gap-2 bg-white text-orange-600 px-10 py-4 rounded-full font-bold text-lg shadow-xl hover:shadow-2xl hover:scale-105 transition-all"
+            >
+              <span>View Plans & Enroll</span>
+              <Rocket size={20} />
+            </Link>
+            <Link 
+              href="/admission"
+              className="inline-flex items-center gap-2 bg-white text-orange-600 px-10 py-4 rounded-full font-bold text-lg shadow-xl hover:shadow-2xl hover:scale-105 transition-all"
+            >
+              <span>Enroll Now</span>
+              <Rocket size={20} />
+            </Link>
+          </div>
         </div>
       </section>
 

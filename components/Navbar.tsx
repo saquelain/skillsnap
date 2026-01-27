@@ -7,7 +7,7 @@ import Image from 'next/image';
 import { Download } from 'lucide-react';
 
 interface NavbarProps {
-  activePage?: 'home' | 'students' | 'parents';
+  activePage?: 'home' | 'students' | 'parents' | 'courses';
   showEnrollButton?: boolean;
   showExpertButton?: boolean;
   ctaText?: string;
@@ -65,6 +65,14 @@ export default function Navbar({
             }`}
           >
             Parent's Corner
+          </Link>
+          <Link 
+            href="/courses" 
+            className={`hover:text-orange-600 transition-colors ${
+              activePage === 'courses' ? 'text-orange-600 font-bold' : ''
+            }`}
+          >
+            Our Courses
           </Link>
           <Link href="/#contact-form" className="hover:text-orange-600 transition-colors">
             Contact Us
@@ -155,6 +163,13 @@ export default function Navbar({
                   onClick={() => setIsMenuOpen(false)}
                 >
                   Parent's Corner
+                </Link>
+                <Link 
+                  href="/courses" 
+                  className="block py-2 text-blue-900 hover:text-orange-600 font-medium"
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  Our Courses
                 </Link>
                 <Link 
                   href="/#contact-form" 
