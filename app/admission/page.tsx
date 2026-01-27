@@ -4,7 +4,8 @@ import React, { useState, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import Image from 'next/image';
-import { useRouter,useSearchParams } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { Suspense } from 'react';
 import Navbar from '@/components/Navbar';
 import { 
   ArrowLeft,
@@ -89,15 +90,9 @@ const FadeIn = ({ children, delay = 0 }: { children: React.ReactNode; delay?: nu
   </motion.div>
 );
 
-// =====================================
-// Main Component
-// =====================================
-
-export default function AdmissionPage() {
+function AdmissionForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  
-  // Get plan from URL or default to elite
   const urlPlan = (searchParams?.get('plan') || 'elite') as 'basic' | 'advanced' | 'elite';
   
   // Plan configurations
@@ -1012,5 +1007,17 @@ export default function AdmissionPage() {
         </div>
       </footer>
     </div>
+  );
+}
+
+// =====================================
+// Main Component
+// =====================================
+
+export default function AdmissionPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-gradient-to-b from-blue-50 to-white" />}>
+      <AdmissionForm />
+    </Suspense>
   );
 }
