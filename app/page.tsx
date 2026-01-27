@@ -32,7 +32,8 @@ import {
   Linkedin,
   Instagram,
   Youtube,
-  Zap
+  Zap,
+  ArrowRight
 } from 'lucide-react';
 import Link from 'next/link';
 
@@ -980,7 +981,7 @@ export default function SkillsnapLanding() {
       <AppDownload />
 
       {/* --- Enrollment CTA Section --- */}
-      <section className="py-20 bg-gradient-to-r from-orange-600 to-amber-500">
+      <section className="py-20 bg-gradient-to-r from-orange-600 to-amber-500 hidden">
         <div className="max-w-4xl mx-auto px-6 text-center text-white">
           <h2 className="text-3xl lg:text-4xl font-bold mb-4">
             Ready to Transform Your Child's Future?
@@ -1093,6 +1094,27 @@ export default function SkillsnapLanding() {
                   <span>Gurgaon, Haryana</span>
                 </li>
               </ul>
+            </div>
+          </div>
+
+          {/* Webinar CTA Strip - Add before the border-t div */}
+          <div className="bg-gradient-to-r from-orange-600 to-amber-500 rounded-2xl p-8 mb-12">
+            <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+              <div className="text-center md:text-left">
+                <h3 className="text-2xl font-bold text-white mb-2">
+                  Join Our FREE Live Webinar
+                </h3>
+                <p className="text-orange-100">
+                  Every Saturday • For Parents & Students • Class 6-10
+                </p>
+              </div>
+              <Link 
+                href="/webinar"
+                className="inline-flex items-center gap-2 bg-white text-orange-600 px-8 py-4 rounded-full font-bold text-lg shadow-lg hover:shadow-xl hover:scale-105 transition-all whitespace-nowrap"
+              >
+                Register Free
+                <ArrowRight size={20} />
+              </Link>
             </div>
           </div>
           
