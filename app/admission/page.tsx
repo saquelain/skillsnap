@@ -4,7 +4,7 @@ import React, { useState, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import Image from 'next/image';
-import { useRouter } from 'next/navigation';
+import { useRouter,useSearchParams } from 'next/navigation';
 import Navbar from '@/components/Navbar';
 import { 
   ArrowLeft,
@@ -45,6 +45,7 @@ const INDIAN_STATES = [
 ];
 
 const INITIAL_FORM_DATA: AdmissionFormData = {
+  planType: 'elite',
   student: {
     name: '',
     dateOfBirth: '',
@@ -94,14 +95,29 @@ const FadeIn = ({ children, delay = 0 }: { children: React.ReactNode; delay?: nu
 
 export default function AdmissionPage() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  
+  // Get plan from URL or default to elite
+  const urlPlan = (searchParams?.get('plan') || 'elite') as 'basic' | 'advanced' | 'elite';
+  
+  // Plan configurations
+  const PLAN_CONFIG = {
+    basic: { name: 'Basic Learning', price: 7999, originalPrice: 12999 },
+    advanced: { name: 'Advanced Learning', price: 17999, originalPrice: 29999 },
+    elite: { name: 'Elite Learning', price: 23999, originalPrice: 39999 },
+  };
   
   // Form State
-  const [formData, setFormData] = useState<AdmissionFormData>(INITIAL_FORM_DATA);
+  const [formData, setFormData] = useState<AdmissionFormData>({
+    ...INITIAL_FORM_DATA,
+    planType: urlPlan,
+  });
   const [whatsappSame, setWhatsappSame] = useState(true);
   
   // UI State
   const [submitStep, setSubmitStep] = useState<SubmitStep>('idle');
   const [message, setMessage] = useState<FormMessage>({ type: '', text: '' });
+  const selectedPlanConfig = PLAN_CONFIG[formData.planType];
 
   // =====================================
   // Form Handlers
@@ -304,7 +320,7 @@ export default function AdmissionPage() {
       case 'verifying':
         return 'Verifying Payment...';
       default:
-        return 'Submit & Pay ₹23,999';
+        return `Submit & Pay ₹${selectedPlanConfig.price.toLocaleString()}`;
     }
   };
 
@@ -368,16 +384,43 @@ export default function AdmissionPage() {
           {/* Pricing Banner */}
           <FadeIn delay={0.4}>
             <div className="bg-gradient-to-r from-blue-950 to-blue-800 text-white px-8 py-6 rounded-2xl shadow-xl max-w-3xl mx-auto">
+              {/* Plan Selection */}
+              <div className="mb-6">
+                <p className="text-blue-200 text-sm mb-3 text-center">Select Your Plan</p>
+                <div className="grid grid-cols-3 gap-3">
+                  {Object.entries(PLAN_CONFIG).map(([key, config]) => (
+                    <button
+                      key={key}
+                      type="button"
+                      onClick={() => setFormData(prev => ({ ...prev, planType: key as any }))}
+                      className={`p-4 rounded-xl transition-all ${
+                        formData.planType === key
+                          ? 'bg-orange-500 text-white shadow-lg scale-105'
+                          : 'bg-blue-700 text-blue-200 hover:bg-blue-600'
+                      }`}
+                    >
+                      <div className="font-bold text-sm">{config.name}</div>
+                      <div className="text-xs mt-1">₹{config.price.toLocaleString()}</div>
+                      {key === 'elite' && (
+                        <div className="text-xs mt-1 bg-yellow-400 text-blue-900 px-2 py-0.5 rounded">Best Value</div>
+                      )}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              
               {/* Pricing Row */}
               <div className="flex items-center justify-center gap-4 mb-4">
                 <div className="text-left">
-                  <p className="text-blue-200 text-sm line-through">₹39,999/-</p>
-                  <p className="text-3xl font-bold">₹23,999/-</p>
+                  <p className="text-blue-200 text-sm line-through">₹{selectedPlanConfig.originalPrice.toLocaleString()}/-</p>
+                  <p className="text-3xl font-bold">₹{selectedPlanConfig.price.toLocaleString()}/-</p>
                 </div>
                 <div className="h-12 w-px bg-blue-700"></div>
                 <div className="text-left">
                   <p className="text-orange-300 font-bold text-sm">LIMITED TIME OFFER</p>
-                  <p className="text-blue-200 text-xs">40% OFF on Early Enrollment</p>
+                  <p className="text-blue-200 text-xs">
+                    {Math.round((1 - selectedPlanConfig.price / selectedPlanConfig.originalPrice) * 100)}% OFF
+                  </p>
                 </div>
               </div>
               
@@ -385,18 +428,12 @@ export default function AdmissionPage() {
               <div className="border-t border-blue-700 pt-4 text-center">
                 <p className="text-sm text-blue-200 mb-2">Flexible EMI Options Available</p>
                 <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-                  <div className="text-green-300">
-                    <span className="font-bold">3 Months</span>
-                    <span className="text-xs ml-1.5">(No Cost EMI)</span>
-                  </div>
-                  <div className="text-blue-200">
-                    <span className="font-bold">6 Months</span>
-                    <span className="text-xs ml-1.5">(Low Cost EMI)</span>
-                  </div>
-                  <div className="text-blue-200">
-                    <span className="font-bold">9 Months</span>
-                    <span className="text-xs ml-1.5">(Low Cost EMI)</span>
-                  </div>
+                  {formData.planType === 'elite' && (
+                    <div className="text-green-300">
+                      <span className="font-bold">3-6 Months</span>
+                      <span className="text-xs ml-1.5">(No Cost EMI)</span>
+                    </div>
+                  )}
                   <div className="text-blue-200">
                     <span className="font-bold">12 Months</span>
                     <span className="text-xs ml-1.5">(Low Cost EMI)</span>
