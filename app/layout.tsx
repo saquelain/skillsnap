@@ -112,7 +112,7 @@ export const metadata: Metadata = {
   
   // ✅ ADDITIONAL SEO
   verification: {
-    google: 'your-google-verification-code', // Add your Google Search Console verification code(my website is verified, so no need)
+    google: 'iGuxtKr92pqWI35GIP_hbb_f6YRw8aSp87BD-fR82D4', // Add your Google Search Console verification code(my website is verified, so no need)
   },
   
   // Theme color for mobile browsers
