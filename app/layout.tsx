@@ -127,7 +127,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       {/* ✅ Google Tag Manager - using Next.js official component */}
-      <GoogleTagManager gtmId="GTM-M6F3S6SV" />
+      <GoogleTagManager gtmId="GTM-MHW3SH28" />
       <head>
         {/* Preconnect to Google services */}
         <link rel="preconnect" href="https://www.googletagmanager.com" />
@@ -143,7 +143,7 @@ export default function RootLayout({
         {/* ✅ GTM noscript fallback for users with JavaScript disabled */}
         <noscript>
           <iframe 
-            src="https://www.googletagmanager.com/ns.html?id=GTM-M6F3S6SV"
+            src="https://www.googletagmanager.com/ns.html?id=GTM-MHW3SH28"
             height="0" 
             width="0" 
             style={{ display: 'none', visibility: 'hidden' }}
