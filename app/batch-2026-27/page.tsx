@@ -105,8 +105,11 @@ export default function BatchLandingPage() {
       });
       window.location.href = `/batch-2026-27/thank-you?${params.toString()}`;
     } catch (error) {
-      setMessage({ type: 'error', text: error.message });
-      setIsSubmitting(false);
+      setMessage({ 
+        type: 'error', 
+        text: error instanceof Error ? error.message : 'Failed to submit' 
+    });
+    setIsSubmitting(false);
     }
   };
 
