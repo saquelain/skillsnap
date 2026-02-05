@@ -1,0 +1,785 @@
+'use client';
+
+import React, { useState } from 'react';
+import { motion } from 'framer-motion';
+import Link from 'next/link';
+import { useBatchTimer } from '@/hooks/useBatchTimer';
+import { submitBatchLandingForm } from '@/lib/batchTimer';
+import { 
+  Clock,
+  Users,
+  Sparkles,
+  CheckCircle,
+  ArrowRight,
+  Phone
+} from 'lucide-react';
+import Navbar from '@/components/Navbar';
+
+function FAQList() {
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+
+  const faqs = [
+    {
+      q: "When does Batch 2026-27 start?",
+      a: "Classes begin on March 1, 2026. Orientation session is on February 15, 2026."
+    },
+    {
+      q: "What if my child misses a class?",
+      a: "All classes are recorded and available for 24 hours. Plus, we provide class notes and practice materials."
+    },
+    {
+      q: "Is coding mandatory for all students?",
+      a: "Yes! Future tech skills are included in all plans. It's taught in a fun, age-appropriate way even for beginners."
+    },
+    {
+      q: "What device is required?",
+      a: "Any laptop, tablet, or smartphone with stable internet. We provide technical support if needed."
+    },
+    {
+      q: "Is there a refund policy?",
+      a: "Yes, 100% refund if you're not satisfied within first 7 days of batch starting."
+    }
+  ];
+
+  return (
+    <div className="space-y-4">
+      {faqs.map((faq, i) => (
+        <div key={i} className="bg-white rounded-lg border border-gray-200 overflow-hidden">
+          <button
+            onClick={() => setOpenIndex(openIndex === i ? null : i)}
+            className="w-full flex items-center justify-between p-5 text-left hover:bg-gray-50 transition-colors"
+          >
+            <span className="font-semibold text-gray-900">{faq.q}</span>
+            <motion.div
+              animate={{ rotate: openIndex === i ? 180 : 0 }}
+              transition={{ duration: 0.2 }}
+            >
+              <ArrowRight size={20} className="transform rotate-90" />
+            </motion.div>
+          </button>
+          
+          <motion.div
+            initial={false}
+            animate={{ height: openIndex === i ? 'auto' : 0 }}
+            transition={{ duration: 0.3 }}
+            className="overflow-hidden"
+          >
+            <div className="p-5 pt-0 text-gray-700 bg-gray-50">
+              {faq.a}
+            </div>
+          </motion.div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export default function BatchLandingPage() {
+  const { deadline, seatsRemaining, timeRemaining, isLoading } = useBatchTimer();
+  const [formData, setFormData] = useState({
+    name: '',
+    phone: '',
+    email: '',
+    class: ''
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [message, setMessage] = useState({ type: '', text: '' });
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    setMessage({ type: '', text: '' });
+
+    try {
+      await submitBatchLandingForm({
+        name: formData.name,
+        phone: formData.phone,
+        email: formData.email || undefined,
+        message: `Class ${formData.class} - Batch 2026-27 Landing Page`,
+      });
+
+      // Redirect to thank you page
+      const params = new URLSearchParams({
+        name: formData.name,
+        class: formData.class
+      });
+      window.location.href = `/batch-2026-27/thank-you?${params.toString()}`;
+    } catch (error) {
+      setMessage({ type: 'error', text: error.message });
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({ ...prev, [name]: value }));
+  };
+
+  return (
+    <div className="min-h-screen bg-white font-poppins">
+      {/* Navbar */}
+        <Navbar activePage="home" ctaText="Enroll Now" ctaHref="/admission" />
+        
+
+      {/* SECTIONS WILL GO HERE */}
+      {/* Urgency Bar - Sticky */}
+        {!isLoading && (
+        <div className="fixed top-20 w-full bg-gradient-to-r from-orange-600 to-red-600 text-white py-3 z-40 shadow-lg">
+            <div className="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 text-center">
+            {/* Timer */}
+            <div className="flex items-center gap-2">
+                <Clock size={20} className="animate-pulse" />
+                <span className="font-bold">Registration Closes In:</span>
+                <div className="bg-white text-orange-600 px-3 py-1 rounded-md font-mono font-bold">
+                {String(timeRemaining.hours).padStart(2, '0')}:
+                {String(timeRemaining.minutes).padStart(2, '0')}:
+                {String(timeRemaining.seconds).padStart(2, '0')}
+                </div>
+            </div>
+
+            {/* Seats */}
+            <div className="flex items-center gap-2">
+                <Users size={20} />
+                <span className="font-semibold">Limited Seats Available</span>
+            </div>
+
+            {/* CTA Button */}
+      
+            <a  href="#hero"
+                onClick={(e) => {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="bg-white text-orange-600 px-6 py-2 rounded-full font-bold text-sm hover:bg-orange-50 transition-all whitespace-nowrap"
+            >
+                Register Now
+            </a>
+            </div>
+        </div>
+        )}
+
+        {/* Hero Section */}
+        <section id="hero" className="mt-10 pt-32 pb-16 bg-gradient-to-br from-blue-50 via-purple-50 to-orange-50 relative overflow-hidden">
+        {/* Decorative blurs */}
+        <div className="absolute top-0 right-0 w-96 h-96 bg-orange-200 rounded-full blur-3xl opacity-30" />
+        <div className="absolute bottom-0 left-0 w-96 h-96 bg-blue-200 rounded-full blur-3xl opacity-30" />
+
+        <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center relative z-10">
+            {/* Left: Copy */}
+            <div>
+            <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6 }}
+            >
+                <div className="inline-flex items-center gap-2 px-4 py-2 bg-orange-500 text-white rounded-full text-sm font-bold mb-6">
+                <Sparkles size={16} />
+                Batch 2026-27 Now Open
+                </div>
+                
+                <h1 className="text-4xl lg:text-5xl font-extrabold text-blue-950 mb-6 leading-tight">
+                Transform Your Child's Future in Just
+                <span className="block text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-red-600 mt-2">
+                    One Academic Year
+                </span>
+                </h1>
+                
+                <p className="text-xl text-gray-700 mb-8 leading-relaxed">
+                India's only program that combines <strong>school academics</strong> with <strong>future tech skills</strong> — proven to improve grades by 2+ levels.
+                </p>
+
+                {/* Trust indicators */}
+                <div className="flex flex-wrap gap-6 mb-8">
+                <div className="flex items-center gap-2">
+                    <CheckCircle size={20} className="text-green-600" />
+                    <span className="text-gray-700 font-medium">500+ Students Enrolled</span>
+                </div>
+                <div className="flex items-center gap-2">
+                    <CheckCircle size={20} className="text-green-600" />
+                    <span className="text-gray-700 font-medium">95% Grade Improvement</span>
+                </div>
+                </div>
+
+                {/* Desktop: Show benefits here */}
+                <div className="hidden lg:block space-y-4">
+                {['Live Classes by Expert Teachers', 'Coding & Future Skills Included', '24×7 Doubt Support'].map((benefit, i) => (
+                    <div key={i} className="flex items-start gap-3">
+                    <div className="w-6 h-6 rounded-full bg-orange-500 flex items-center justify-center shrink-0 mt-1">
+                        <CheckCircle size={16} className="text-white" />
+                    </div>
+                    <span className="text-gray-800 font-medium">{benefit}</span>
+                    </div>
+                ))}
+                </div>
+            </motion.div>
+            </div>
+
+            {/* Right: Form */}
+            <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            >
+            <div className="bg-white rounded-2xl shadow-2xl p-8 border-2 border-orange-200">
+                <div className="text-center mb-6">
+                <h3 className="text-2xl font-bold text-blue-950 mb-2">
+                    Reserve Your Seat Now
+                </h3>
+                <p className="text-gray-600">Limited seats in each class</p>
+                
+                {/* Show seats for selected class or total */}
+                {!isLoading && formData.class && (
+                    <div className="mt-3 inline-flex items-center gap-2 px-4 py-2 bg-red-50 text-red-700 rounded-full text-sm font-bold">
+                    <Users size={16} />
+                    Only {seatsRemaining[formData.class]} seats left in Class {formData.class}
+                    </div>
+                )}
+                </div>
+
+                {message.text && (
+                <div className={`mb-4 p-3 rounded-lg text-sm ${
+                    message.type === 'error' 
+                    ? 'bg-red-100 text-red-700 border border-red-200' 
+                    : 'bg-green-100 text-green-700 border border-green-200'
+                }`}>
+                    {message.text}
+                </div>
+                )}
+
+                <form onSubmit={handleSubmit} className="space-y-4">
+                <input
+                    type="text"
+                    name="name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    placeholder="Parent's/Student's Name *"
+                    required
+                    disabled={isSubmitting}
+                    className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 disabled:opacity-50"
+                />
+
+                <input
+                    type="tel"
+                    name="phone"
+                    value={formData.phone}
+                    onChange={handleChange}
+                    placeholder="WhatsApp Number *"
+                    required
+                    pattern="[6-9][0-9]{9}"
+                    disabled={isSubmitting}
+                    className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 disabled:opacity-50"
+                />
+
+                <input
+                    type="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    placeholder="Email Address (Optional)"
+                    disabled={isSubmitting}
+                    className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 disabled:opacity-50"
+                />
+
+                <select
+                    name="class"
+                    value={formData.class}
+                    onChange={handleChange}
+                    required
+                    disabled={isSubmitting}
+                    className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 disabled:opacity-50"
+                >
+                    <option value="">Select Student's Class *</option>
+                    {['6', '7', '8', '9', '10'].map(cls => (
+                    <option key={cls} value={cls}>Class {cls}</option>
+                    ))}
+                </select>
+
+                <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="w-full bg-gradient-to-r from-orange-600 to-red-600 text-white font-bold py-4 rounded-lg shadow-lg hover:shadow-xl hover:scale-[1.02] transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                >
+                    {isSubmitting ? 'Submitting...' : (
+                    <>
+                        Reserve My Seat <ArrowRight size={20} />
+                    </>
+                    )}
+                </button>
+
+                <p className="text-xs text-center text-gray-500">
+                    🔒 Your information is 100% secure
+                </p>
+                </form>
+            </div>
+            </motion.div>
+        </div>
+        </section>
+
+        {/* Problem-Solution Section */}
+        <section className="py-20 bg-white">
+        <div className="max-w-6xl mx-auto px-6">
+            <div className="text-center mb-16">
+            <h2 className="text-3xl lg:text-4xl font-bold text-blue-950 mb-4">
+                Are You Worried About Your Child's Future?
+            </h2>
+            <p className="text-xl text-gray-600">You're not alone. Here's what parents tell us:</p>
+            <p className="text-lg text-orange-600 font-semibold">
+                Online Classes for CBSE Classes 6 to 10 with Olympiad Exam Preparation
+            </p>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-8 mb-16">
+            {[
+                {
+                problem: "Falling Grades",
+                detail: "Traditional coaching isn't working. Your child is falling behind despite tuitions.",
+                icon: "📉"
+                },
+                {
+                problem: "Zero Interest in Studies",
+                detail: "Spends hours on phone/games but can't focus on homework for 10 minutes.",
+                icon: "😔"
+                },
+                {
+                problem: "Unprepared for Future",
+                detail: "Schools don't teach coding or tech skills needed for modern careers.",
+                icon: "⚠️"
+                }
+            ].map((item, i) => (
+                <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+                className="bg-red-50 border-2 border-red-200 rounded-xl p-6 text-center"
+                >
+                <div className="text-4xl mb-4">{item.icon}</div>
+                <h3 className="text-xl font-bold text-red-900 mb-3">{item.problem}</h3>
+                <p className="text-gray-700">{item.detail}</p>
+                </motion.div>
+            ))}
+            </div>
+
+            {/* Solution */}
+            <div className="bg-gradient-to-br from-green-50 to-blue-50 rounded-2xl p-10 border-2 border-green-200">
+            <div className="text-center mb-8">
+                <h3 className="text-3xl font-bold text-blue-950 mb-4">
+                ✨ We Have the Solution
+                </h3>
+                <p className="text-xl text-gray-700">
+                SkillSnap's proven system transforms struggling students into confident achievers
+                </p>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-6">
+                {[
+                {
+                    title: "Gamified Learning",
+                    desc: "Makes studying fun with quizzes, rewards, and interactive lessons",
+                    icon: "🎮"
+                },
+                {
+                    title: "Expert Live Teachers",
+                    desc: "Not pre-recorded videos — real teachers, real-time doubt solving",
+                    icon: "👨‍🏫"
+                },
+                {
+                    title: "Future Skills Included",
+                    desc: "Coding, AI, tech skills that give your child a career advantage",
+                    icon: "💻"
+                }
+                ].map((item, i) => (
+                <div key={i} className="bg-white rounded-xl p-6 shadow-md">
+                    <div className="text-3xl mb-3">{item.icon}</div>
+                    <h4 className="font-bold text-lg text-gray-900 mb-2">{item.title}</h4>
+                    <p className="text-gray-600 text-sm">{item.desc}</p>
+                </div>
+                ))}
+            </div>
+            </div>
+        </div>
+        </section>
+
+        {/* Results Section */}
+        <section className="py-20 bg-gradient-to-br from-blue-950 to-purple-900 text-white relative overflow-hidden">
+        {/* Decorative elements */}
+        <div className="absolute top-0 left-0 w-64 h-64 bg-orange-500 rounded-full blur-3xl opacity-20" />
+        <div className="absolute bottom-0 right-0 w-64 h-64 bg-pink-500 rounded-full blur-3xl opacity-20" />
+
+        <div className="max-w-6xl mx-auto px-6 relative z-10">
+            <div className="text-center mb-16">
+            <h2 className="text-3xl lg:text-4xl font-bold mb-4">
+                Real Results from Last Batch
+            </h2>
+            <p className="text-xl text-blue-200">Students who joined Batch 2025-26 achieved:</p>
+            </div>
+
+            <div className="grid md:grid-cols-4 gap-8 mb-12">
+            {[
+                { stat: "95%", label: "Improved by 2+ Grades" },
+                { stat: "500+", label: "Students Enrolled" },
+                { stat: "24×7", label: "Expert Support" },
+                { stat: "100%", label: "Parent Satisfaction" }
+            ].map((item, i) => (
+                <motion.div
+                key={i}
+                initial={{ opacity: 0, scale: 0.9 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+                className="text-center"
+                >
+                <div className="text-5xl font-extrabold text-orange-400 mb-2">{item.stat}</div>
+                <div className="text-blue-200">{item.label}</div>
+                </motion.div>
+            ))}
+            </div>
+
+            {/* Outcome cards */}
+            <div className="grid md:grid-cols-3 gap-6">
+            {[
+                {
+                outcome: "Academic Excellence",
+                points: ["Top marks in board exams", "Strong foundation in all subjects", "Exam-ready confidence"]
+                },
+                {
+                outcome: "Future-Ready Skills",
+                points: ["Coding & programming mastery", "Problem-solving mindset", "Tech career advantage"]
+                },
+                {
+                outcome: "Complete Support",
+                points: ["Daily progress tracking", "Parent dashboard access", "Instant doubt resolution"]
+                }
+            ].map((item, i) => (
+                <div key={i} className="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
+                <h3 className="text-xl font-bold mb-4 text-orange-400">{item.outcome}</h3>
+                <ul className="space-y-2">
+                    {item.points.map((point, j) => (
+                    <li key={j} className="flex items-start gap-2">
+                        <CheckCircle size={18} className="text-green-400 mt-0.5 shrink-0" />
+                        <span className="text-blue-100">{point}</span>
+                    </li>
+                    ))}
+                </ul>
+                </div>
+            ))}
+            </div>
+        </div>
+        </section>
+
+        {/* Testimonials */}
+        <section className="py-20 bg-white">
+        <div className="max-w-6xl mx-auto px-6">
+            <div className="text-center mb-16">
+            <h2 className="text-3xl lg:text-4xl font-bold text-blue-950 mb-4">
+                What Parents Say About Us
+            </h2>
+            <p className="text-xl text-gray-600">Real feedback from Batch 2025-26</p>
+            <p className="text-lg text-orange-600 font-semibold italic">
+                Building confidence, not just marks.
+            </p>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-8">
+            {[
+                {
+                parent: "Priya Sharma",
+                relation: "Mother of Aarav (Class 8)",
+                text: "My son's marks improved from 65% to 88% in just 6 months. The coding classes are a bonus — he's now building his own apps!",
+                rating: 5
+                },
+                {
+                parent: "Rajesh Kumar",
+                relation: "Father of Ananya (Class 9)",
+                text: "Best decision we made. Teachers are excellent, and the parent dashboard helps me track her progress daily. She actually enjoys studying now!",
+                rating: 5
+                },
+                {
+                parent: "Meera Patel",
+                relation: "Mother of Rohan (Class 7)",
+                text: "Worth every rupee. The 24×7 doubt support is amazing — Rohan gets instant help whenever stuck. Highly recommend!",
+                rating: 5
+                }
+            ].map((testimonial, i) => (
+                <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+                className="bg-gradient-to-br from-blue-50 to-purple-50 rounded-xl p-6 border border-blue-100"
+                >
+                <div className="flex gap-1 mb-4">
+                    {[...Array(testimonial.rating)].map((_, j) => (
+                    <span key={j} className="text-yellow-500 text-xl">⭐</span>
+                    ))}
+                </div>
+                
+                <p className="text-gray-700 mb-6 italic">"{testimonial.text}"</p>
+                
+                <div className="flex items-center gap-3">
+                    <div className="w-12 h-12 bg-orange-500 rounded-full flex items-center justify-center text-white font-bold text-xl">
+                    {testimonial.parent[0]}
+                    </div>
+                    <div>
+                    <p className="font-bold text-gray-900">{testimonial.parent}</p>
+                    <p className="text-sm text-gray-600">{testimonial.relation}</p>
+                    </div>
+                </div>
+                </motion.div>
+            ))}
+            </div>
+        </div>
+        </section>
+
+        {/* How It Works - Timeline */}
+        <section className="py-20 bg-gray-50">
+        <div className="max-w-4xl mx-auto px-6">
+            <div className="text-center mb-16">
+            <h2 className="text-3xl lg:text-4xl font-bold text-blue-950 mb-4">
+                How Batch 2026-27 Works
+            </h2>
+            <p className="text-xl text-gray-600">Your child's journey to success in 3 simple steps</p>
+            </div>
+
+            <div className="space-y-8">
+            {[
+                {
+                step: "1",
+                title: "Register Today",
+                date: "Now - Feb 10, 2026",
+                desc: "Fill the form above and our counselor will call you within 24 hours to confirm your seat.",
+                color: "orange"
+                },
+                {
+                step: "2",
+                title: "Orientation Session",
+                date: "February 15, 2026",
+                desc: "Meet teachers, understand curriculum, get study materials, and complete payment.",
+                color: "blue"
+                },
+                {
+                step: "3",
+                title: "Classes Begin",
+                date: "March 1, 2026",
+                desc: "Live interactive classes start. Your child begins their transformation journey!",
+                color: "green"
+                }
+            ].map((item, i) => (
+                <motion.div
+                key={i}
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.15 }}
+                className="flex gap-6 items-start"
+                >
+                <div className={`shrink-0 w-16 h-16 rounded-full bg-gradient-to-br ${
+                    item.color === 'orange' ? 'from-orange-500 to-red-500' :
+                    item.color === 'blue' ? 'from-blue-500 to-purple-500' :
+                    'from-green-500 to-teal-500'
+                } flex items-center justify-center text-white font-bold text-2xl shadow-lg`}>
+                    {item.step}
+                </div>
+                
+                <div className="flex-1 bg-white rounded-xl p-6 shadow-md border border-gray-100">
+                    <h3 className="text-2xl font-bold text-gray-900 mb-2">{item.title}</h3>
+                    <p className="text-sm font-semibold text-orange-600 mb-3">{item.date}</p>
+                    <p className="text-gray-700">{item.desc}</p>
+                </div>
+                </motion.div>
+            ))}
+            </div>
+
+            {/* CTA after timeline */}
+            <div className="text-center mt-12">
+            <a
+                href="#hero"
+                onClick={(e) => {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="inline-flex items-center gap-2 bg-gradient-to-r from-orange-600 to-red-600 text-white px-8 py-4 rounded-full font-bold text-lg shadow-lg hover:shadow-xl hover:scale-105 transition-all"
+            >
+                Register Now <ArrowRight size={20} />
+            </a>
+            </div>
+        </div>
+        </section>
+
+        {/* Pricing Section */}
+        <section className="py-20 bg-white">
+        <div className="max-w-5xl mx-auto px-6">
+            <div className="text-center mb-12">
+            <h2 className="text-3xl lg:text-4xl font-bold text-blue-950 mb-4">
+                Batch 2026-27 Special Offer
+            </h2>
+            <p className="text-xl text-gray-600">Limited time founding member discount</p>
+            </div>
+
+            <div className="bg-gradient-to-br from-orange-50 to-red-50 rounded-2xl p-10 border-2 border-orange-200 max-w-3xl mx-auto">
+            <div className="text-center mb-8">
+                <div className="inline-flex items-center gap-2 px-4 py-2 bg-red-600 text-white rounded-full text-sm font-bold mb-4">
+                🔥 Early Bird Offer - Save ₹16,000
+                </div>
+                
+                <div className="flex items-center justify-center gap-4 mb-6">
+                <span className="text-3xl text-gray-400 line-through">₹39,999</span>
+                <span className="text-5xl font-extrabold text-orange-600">₹23,999</span>
+                </div>
+
+                <div className="bg-green-100 text-green-800 px-6 py-3 rounded-lg inline-block font-bold mb-6">
+                40% OFF - You Save ₹16,000
+                </div>
+
+                <p className="text-gray-700 text-lg mb-6">
+                Complete Academic Year Program (Class 6-10)
+                </p>
+            </div>
+
+            {/* What's included */}
+            <div className="bg-white rounded-xl p-6 mb-6">
+                <h3 className="font-bold text-lg text-gray-900 mb-4">What's Included:</h3>
+                <div className="grid sm:grid-cols-2 gap-3">
+                {[
+                    'All School Subjects (Maths, Science, English, SST)',
+                    'Coding & Future Tech Skills',
+                    'Daily Practice Tests',
+                    'Downloadable Study Materials',
+                    '24×7 Doubt Support',
+                    'Parent Progress Dashboard'
+                ].map((item, i) => (
+                    <div key={i} className="flex items-start gap-2">
+                    <CheckCircle size={18} className="text-green-600 mt-0.5 shrink-0" />
+                    <span className="text-sm text-gray-700">{item}</span>
+                    </div>
+                ))}
+                </div>
+            </div>
+
+            {/* EMI */}
+            <div className="bg-blue-50 rounded-lg p-4 text-center mb-6">
+                <p className="text-sm text-blue-900">
+                <strong>Flexible Payment:</strong> No-Cost EMI available up to 6 months
+                </p>
+            </div>
+
+            {/* Urgency */}
+            {!isLoading && (
+                <div className="bg-red-100 border-2 border-red-300 rounded-lg p-4 text-center">
+                <p className="text-red-900 font-bold text-lg mb-2">
+                    ⚠️ This Offer Expires In:
+                </p>
+                <div className="text-3xl font-mono font-bold text-red-600">
+                    {String(timeRemaining.hours).padStart(2, '0')}:
+                    {String(timeRemaining.minutes).padStart(2, '0')}:
+                    {String(timeRemaining.seconds).padStart(2, '0')}
+                </div>
+                </div>
+            )}
+
+            {/* CTA */}
+            <div className="text-center mt-8">
+                <a
+                href="#hero"
+                onClick={(e) => {
+                    e.preventDefault();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="inline-flex items-center gap-2 bg-gradient-to-r from-orange-600 to-red-600 text-white px-10 py-5 rounded-full font-bold text-xl shadow-lg hover:shadow-xl hover:scale-105 transition-all"
+                >
+                Claim Your Discount <ArrowRight size={24} />
+                </a>
+            </div>
+            </div>
+        </div>
+        </section>
+
+        {/* FAQ Section */}
+        <section className="py-20 bg-gray-50">
+        <div className="max-w-3xl mx-auto px-6">
+            <div className="text-center mb-12">
+            <h2 className="text-3xl lg:text-4xl font-bold text-blue-950 mb-4">
+                Common Questions
+            </h2>
+            <p className="text-xl text-gray-600">Everything you need to know</p>
+            </div>
+
+            <FAQList />
+        </div>
+        </section>
+
+        {/* Final CTA */}
+        <section className="py-20 bg-gradient-to-r from-orange-600 to-red-600 text-white">
+        <div className="max-w-4xl mx-auto px-6 text-center">
+            <h2 className="text-3xl lg:text-4xl font-bold mb-4">
+            Don't Let Your Child Fall Behind
+            </h2>
+            <p className="text-xl text-orange-100 mb-8">
+            Join 500+ parents who chose SkillSnap for their child's success
+            </p>
+            
+            {!isLoading && (
+            <div className="bg-white/10 backdrop-blur-sm rounded-xl p-6 mb-8 inline-block">
+                <p className="text-sm mb-2">⏰ Offer expires in:</p>
+                <div className="text-4xl font-mono font-bold">
+                {String(timeRemaining.hours).padStart(2, '0')}:
+                {String(timeRemaining.minutes).padStart(2, '0')}:
+                {String(timeRemaining.seconds).padStart(2, '0')}
+                </div>
+            </div>
+            )}
+
+            <a
+            href="#hero"
+            onClick={(e) => {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className="inline-flex items-center gap-2 bg-white text-orange-600 px-10 py-5 rounded-full font-bold text-xl shadow-2xl hover:shadow-3xl hover:scale-105 transition-all"
+            >
+            Reserve Your Seat Now <ArrowRight size={24} />
+            </a>
+            
+            <p className="text-sm text-orange-200 mt-6">
+            💳 100% Secure Payment • 7-Day Money Back Guarantee
+            </p>
+        </div>
+        </section>
+
+        {/* Footer */}
+        <footer className="bg-gray-900 py-10 text-gray-400 text-center">
+        <div className="max-w-7xl mx-auto px-6">
+            <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm">
+            <p>&copy; 2026 SkillSnap Learning Pvt. Ltd. All rights reserved.</p>
+            <div className="flex gap-6">
+                <Link href="/privacy-policy" className="hover:text-white transition-colors">
+                Privacy Policy
+                </Link>
+                <Link href="/terms-of-use" className="hover:text-white transition-colors">
+                Terms of Use
+                </Link>
+            </div>
+            </div>
+            
+            <div className="mt-6 pt-6 border-t border-gray-800">
+            <a 
+                href="tel:+919311933961"
+                className="text-orange-400 hover:text-orange-300 font-semibold"
+            >
+                📞 +91 93119 33961
+            </a>
+            <span className="mx-3 text-gray-600">|</span>
+            <a 
+                href="mailto:support@skillsnaplearning.com"
+                className="text-orange-400 hover:text-orange-300"
+            >
+                support@skillsnaplearning.com
+            </a>
+            </div>
+        </div>
+        </footer>
+    </div>
+  );
+}
