@@ -234,7 +234,7 @@ export default function BatchLandingPage() {
                 {!isLoading && formData.class && (
                     <div className="mt-3 inline-flex items-center gap-2 px-4 py-2 bg-red-50 text-red-700 rounded-full text-sm font-bold">
                     <Users size={16} />
-                    Only {seatsRemaining[formData.class]} seats left in Class {formData.class}
+                    Only {(seatsRemaining as any)[formData.class]} seats left in Class {formData.class}
                     </div>
                 )}
                 </div>
