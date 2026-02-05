@@ -5,15 +5,22 @@ import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { useBatchTimer } from '@/hooks/useBatchTimer';
 import { submitBatchLandingForm } from '@/lib/batchTimer';
+import { AnimatePresence, useMotionValue, useTransform } from 'framer-motion';
 import { 
   Clock,
   Users,
   Sparkles,
   CheckCircle,
   ArrowRight,
-  Phone
+  Phone,
+  Award,
+  ChevronUp,
+  ChevronDown,
+  Rocket,
+  Code
 } from 'lucide-react';
 import Navbar from '@/components/Navbar';
+import { CURRICULUM_DATA } from '../curriculum';
 
 function FAQList() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
@@ -76,6 +83,13 @@ function FAQList() {
 
 export default function BatchLandingPage() {
   const { deadline, seatsRemaining, timeRemaining, isLoading } = useBatchTimer();
+  const [activeTab, setActiveTab] = useState("Class 6");
+  const [expandedCard, setExpandedCard] = useState<number | string | null>(null);
+
+  const toggleCard = (index: number) => {
+    setExpandedCard(expandedCard === index ? null : index);
+  };
+    
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
@@ -190,6 +204,11 @@ export default function BatchLandingPage() {
                 <p className="text-xl text-gray-700 mb-8 leading-relaxed">
                 India's only program that combines <strong>school academics</strong> with <strong>future tech skills</strong> — proven to improve grades by 2+ levels.
                 </p>
+
+                <div className="inline-flex items-center gap-2 px-4 py-2 bg-blue-100 text-blue-800 rounded-full text-sm font-bold mb-8">
+                    <CheckCircle size={16} />
+                    Exclusively for CBSE Students (Class 6-10)
+                </div>
 
                 {/* Trust indicators */}
                 <div className="flex flex-wrap gap-6 mb-8">
@@ -608,6 +627,250 @@ export default function BatchLandingPage() {
                 Register Now <ArrowRight size={20} />
             </a>
             </div>
+        </div>
+        </section>
+
+        {/* Curriculum Section */}
+        <section className="py-20 bg-blue-50/50">
+        <div className="max-w-7xl mx-auto px-6">
+            <div className="text-center mb-10">
+            <h2 className="text-3xl lg:text-4xl font-bold text-blue-950 mb-4">Explore Our Syllabus</h2>
+            <p className="text-lg text-gray-600">Select your child's class to see what they will learn.</p>
+            </div>
+
+            <div className="text-center mb-8">
+            <div className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-orange-600 to-amber-500 text-white rounded-full shadow-lg">
+                <Award size={20} />
+                <span className="font-bold text-lg">SkillSnap Career Accelerator</span>
+            </div>
+            </div>
+
+            <div className="flex justify-start md:justify-center mb-12 overflow-x-auto pb-4 no-scrollbar px-6 md:px-0">
+            <div className="flex gap-2 p-1 bg-white rounded-full border border-gray-200 shadow-sm min-w-max">
+              {Object.keys(CURRICULUM_DATA).map((tab) => (
+                <button
+                  key={tab}
+                  onClick={() => {
+                    setActiveTab(tab);
+                    setExpandedCard(null); 
+                  }}
+                  className={`px-6 py-3 rounded-full text-sm font-bold transition-all whitespace-nowrap ${
+                    activeTab === tab 
+                    ? "bg-blue-950 text-white shadow-md" 
+                    : "text-gray-500 hover:text-blue-900 hover:bg-gray-100"
+                  }`}
+                >
+                  {tab}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeTab}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.3 }}
+            >
+              <div className="grid md:grid-cols-2 gap-6 items-start">
+                {CURRICULUM_DATA[activeTab]?.filter((card: any) => !card.isCoding).length > 0 ? (
+                  CURRICULUM_DATA[activeTab].filter((card: any) => !card.isCoding).map((card: any, idx: number) => (
+                    <div key={idx} className={`bg-white rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-all duration-300 overflow-hidden ${expandedCard === idx ? 'ring-2 ring-orange-100' : ''}`}>
+                      <div className="p-8">
+                        <div className="flex items-center gap-4 mb-4">
+                          <div className={`w-12 h-12 ${card.bg} rounded-lg flex items-center justify-center shrink-0`}>
+                            <card.icon size={24} className={card.color} />
+                          </div>
+                          <div>
+                            <h3 className="text-2xl font-bold text-gray-800">{card.subject}</h3>
+                            {card.tagline && <p className="text-xs text-gray-500 font-medium italic mt-1">{card.tagline}</p>}
+                          </div>
+                        </div>
+                        
+                        <ul className="space-y-3 mb-6">
+                          {card.summary.map((topic: string, i: number) => (
+                            <li key={i} className="flex items-start gap-3 text-gray-600">
+                              <CheckCircle size={18} className="text-teal-500 mt-1 shrink-0" />
+                              <span className="text-sm font-medium">{topic}</span>
+                            </li>
+                          ))}
+                        </ul>
+
+                        <button 
+                          onClick={() => toggleCard(idx)}
+                          className="w-full py-3 rounded-xl border border-gray-200 text-gray-700 font-bold text-sm hover:bg-gray-50 hover:text-blue-900 transition-colors flex items-center justify-center gap-2 group"
+                        >
+                          {expandedCard === idx ? (
+                            <>Hide Curriculum <ChevronUp size={16} /></>
+                          ) : (
+                            <>View Detailed Curriculum <ChevronDown size={16} className="group-hover:translate-y-0.5 transition-transform" /></>
+                          )}
+                        </button>
+                      </div>
+
+                      <AnimatePresence>
+                        {expandedCard === idx && card.details && (
+                          <motion.div
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: "auto", opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.4, ease: "easeInOut" }}
+                            className="bg-gray-50 border-t border-gray-100"
+                          >
+                            <div className="p-8 pt-4 space-y-8">
+                              <div className="flex items-center justify-center">
+                                <span className="bg-white border border-gray-200 px-4 py-1 rounded-full text-xs font-bold text-gray-400 uppercase tracking-widest">Full Syllabus</span>
+                              </div>
+                              
+                              {card.details.map((section: any, sIdx: number) => (
+                                <div key={sIdx}>
+                                  <h4 className={`text-lg font-bold mb-3 flex items-center gap-2 ${card.color}`}>
+                                    <span className="w-6 h-6 rounded-full bg-white border border-gray-200 flex items-center justify-center text-xs text-gray-500 shadow-sm">{sIdx + 1}</span>
+                                    {section.title}
+                                  </h4>
+                                  <ul className="space-y-2 ml-8 border-l-2 border-gray-200 pl-4">
+                                    {section.points.map((pt: string, pIdx: number) => (
+                                      <li key={pIdx} className="text-sm text-gray-600 leading-relaxed relative">
+                                        <span className="absolute -left-[21px] top-2 w-2 h-2 rounded-full bg-gray-300"></span>
+                                        {pt}
+                                      </li>
+                                    ))}
+                                  </ul>
+                                </div>
+                              ))}
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  ))
+                ) : (
+                  <div className="col-span-2 text-center py-20 bg-white rounded-2xl border border-dashed border-gray-300">
+                    <p className="text-gray-500 text-lg">Curriculum coming soon!</p>
+                  </div>
+                )}
+              </div>
+
+              {CURRICULUM_DATA[activeTab]?.find((card: any) => card.isCoding) && (
+                <div className="mt-8">
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="h-px flex-1 bg-gradient-to-r from-transparent via-purple-200 to-transparent"></div>
+                    <span className="inline-flex items-center gap-2 px-4 py-1.5 bg-purple-100 text-purple-700 rounded-full text-xs font-bold uppercase tracking-wide">
+                      <Rocket size={14} />
+                      Future Skills
+                    </span>
+                    <div className="h-px flex-1 bg-gradient-to-r from-transparent via-purple-200 to-transparent"></div>
+                  </div>
+
+                  {(() => {
+                    const codingCard = CURRICULUM_DATA[activeTab].find((card: any) => card.isCoding);
+                    return (
+                      <div className={`bg-gradient-to-br from-purple-50 to-white rounded-2xl shadow-sm border border-purple-100 hover:shadow-lg transition-all duration-300 overflow-hidden ${expandedCard === 'coding' ? 'ring-2 ring-purple-200' : ''}`}>
+                        <div className="p-8">
+                          <div className="flex flex-col md:flex-row md:items-start gap-6">
+                            <div className="flex items-center gap-4 md:w-1/3">
+                              <div className="w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center shrink-0">
+                                <Code size={28} className="text-purple-600" />
+                              </div>
+                              <div>
+                                <h3 className="text-2xl font-bold text-gray-800">{codingCard.subject}</h3>
+                                <p className="text-sm text-purple-600 font-medium mt-1">{codingCard.tagline}</p>
+                              </div>
+                            </div>
+
+                            <div className="md:w-2/3">
+                              <ul className="grid sm:grid-cols-2 gap-3">
+                                {codingCard.summary.map((topic: string, i: number) => (
+                                  <li key={i} className="flex items-start gap-3 text-gray-600">
+                                    <CheckCircle size={18} className="text-purple-500 mt-0.5 shrink-0" />
+                                    <span className="text-sm font-medium">{topic}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          </div>
+
+                          {codingCard.outcomes && (
+                            <div className="mt-6 p-4 bg-gradient-to-r from-yellow-50 to-rose-50 rounded-xl border border-yellow-200">
+                              <h4 className="text-sm font-bold text-yellow-800 mb-3 flex items-center gap-2">
+                                <span className="w-5 h-5 bg-yellow-500 rounded-full flex items-center justify-center text-white text-xs">
+                                  <Award size={12} className="text-white" />
+                                </span>
+                                What Your Child Will Achieve
+                              </h4>
+                              <ul className="grid sm:grid-cols-3 gap-2">
+                                {codingCard.outcomes.map((outcome: string, i: number) => (
+                                  <li key={i} className="flex items-center gap-2 text-sm text-yellow-900">
+                                    <CheckCircle size={16} className="text-yellow-500 shrink-0" />
+                                    <span>{outcome}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          )}
+
+                          <button 
+                            onClick={() => setExpandedCard(expandedCard === 'coding' ? null : 'coding')}
+                            className="w-full mt-6 py-3 rounded-xl border border-purple-200 text-purple-700 font-bold text-sm hover:bg-purple-50 transition-colors flex items-center justify-center gap-2 group"
+                          >
+                            {expandedCard === 'coding' ? (
+                              <>Hide Curriculum <ChevronUp size={16} /></>
+                            ) : (
+                              <>View Detailed Curriculum <ChevronDown size={16} className="group-hover:translate-y-0.5 transition-transform" /></>
+                            )}
+                          </button>
+                        </div>
+
+                        <AnimatePresence>
+                          {expandedCard === 'coding' && codingCard.details && (
+                            <motion.div
+                              initial={{ height: 0, opacity: 0 }}
+                              animate={{ height: "auto", opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              transition={{ duration: 0.4, ease: "easeInOut" }}
+                              className="bg-purple-50/50 border-t border-purple-100"
+                            >
+                              <div className="p-8 pt-4 space-y-8">
+                                <div className="flex items-center justify-center">
+                                  <span className="bg-white border border-purple-200 px-4 py-1 rounded-full text-xs font-bold text-purple-400 uppercase tracking-widest">Full Syllabus</span>
+                                </div>
+                                
+                                <div className="grid md:grid-cols-2 gap-8">
+                                  {codingCard.details.map((section: any, sIdx: number) => (
+                                    <div key={sIdx}>
+                                      <h4 className="text-lg font-bold mb-3 flex items-center gap-2 text-purple-600">
+                                        <span className="w-6 h-6 rounded-full bg-white border border-purple-200 flex items-center justify-center text-xs text-purple-500 shadow-sm">{sIdx + 1}</span>
+                                        {section.title}
+                                      </h4>
+                                      <ul className="space-y-2 ml-8 border-l-2 border-purple-200 pl-4">
+                                        {section.points.map((pt: string, pIdx: number) => (
+                                          <li key={pIdx} className="text-sm text-gray-600 leading-relaxed relative">
+                                            <span className="absolute -left-[21px] top-2 w-2 h-2 rounded-full bg-purple-300"></span>
+                                            {pt}
+                                          </li>
+                                        ))}
+                                      </ul>
+                                    </div>
+                                  ))}
+                                </div>
+                              </div>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </div>
+                    );
+                  })()}
+                </div>
+              )}
+            </motion.div>
+          </AnimatePresence>
+
+            {/* Copy the entire curriculum tab/card system from main page */}
+            {/* Import CURRICULUM_DATA at top: import { CURRICULUM_DATA } from '@/app/curriculum'; */}
+            {/* Add activeTab and expandedCard state at component level */}
+            {/* Paste the full curriculum section code here */}
         </div>
         </section>
 

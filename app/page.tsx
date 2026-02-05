@@ -406,6 +406,11 @@ export default function SkillsnapLanding() {
               The only platform for Class 6-10 that combines <strong>School Academics</strong> with <strong>Future Tech Skills</strong>. Get the guidance your child deserves.
             </motion.p>
 
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-blue-100 text-blue-800 rounded-full text-sm font-bold mb-8 mx-auto lg:mx-0">
+              <CheckCircle size={16} />
+              Exclusively for CBSE Students
+            </div>
+
             {/* Lead Form Box */}
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -739,7 +744,7 @@ export default function SkillsnapLanding() {
                                 </div>
                               ))}
 
-                              <div className="pt-4 text-center">
+                              <div className="pt-4 text-center hidden">
                                 <button onClick={scrollToContact} className="text-orange-600 font-bold hover:underline text-sm">
                                   Download PDF Syllabus
                                 </button>
@@ -860,7 +865,7 @@ export default function SkillsnapLanding() {
                                   ))}
                                 </div>
 
-                                <div className="pt-4 text-center">
+                                <div className="pt-4 text-center hidden">
                                   <button onClick={scrollToContact} className="text-purple-600 font-bold hover:underline text-sm">
                                     Download PDF Syllabus
                                   </button>
@@ -877,7 +882,7 @@ export default function SkillsnapLanding() {
             </motion.div>
           </AnimatePresence>
           
-          <div className="mt-12 text-center">
+          <div className="mt-12 text-center hidden">
             <p className="text-gray-500 text-sm mb-4">Want to see the full detailed brochure?</p>
             <button onClick={scrollToContact} className="text-orange-600 font-bold hover:underline flex items-center justify-center gap-2 mx-auto">
               Download Full Brochure <ChevronDown size={16} />
