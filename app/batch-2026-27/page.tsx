@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { useBatchTimer } from '@/hooks/useBatchTimer';
@@ -17,10 +17,259 @@ import {
   ChevronUp,
   ChevronDown,
   Rocket,
-  Code
+  Code,
+  ChevronLeft,
+  ChevronRight,
+  Quote
 } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import { CURRICULUM_DATA } from '../curriculum';
+
+const TESTIMONIALS = [
+  {
+    parent: "Priya Sharma",
+    relation: "Mother of Aarav (Class 8)",
+    text: "My son's marks improved from 65% to 88% in just 6 months. The coding classes are a bonus — he's now building his own apps!",
+    rating: 5
+  },
+  {
+    parent: "Rajesh Kumar",
+    relation: "Father of Ananya (Class 9)",
+    text: "Best decision we made. Teachers are excellent, and the parent dashboard helps me track her progress daily. She actually enjoys studying now!",
+    rating: 5
+  },
+  {
+    parent: "Meera Patel",
+    relation: "Mother of Rohan (Class 7)",
+    text: "Worth every rupee. The 24×7 doubt support is amazing — Rohan gets instant help whenever stuck. Highly recommend!",
+    rating: 5
+  },
+  {
+    parent: "Sunita Verma",
+    relation: "Mother of Ishaan (Class 6)",
+    text: "Ishaan was scared of Maths before joining. Now he solves problems for fun! The interactive teaching method really works wonders.",
+    rating: 5
+  },
+  {
+    parent: "Amit Gupta",
+    relation: "Father of Sneha (Class 10)",
+    text: "Sneha scored 95% in her boards after joining SkillSnap. The structured study plan and regular tests kept her on track throughout the year.",
+    rating: 5
+  },
+  {
+    parent: "Kavita Reddy",
+    relation: "Mother of Arjun (Class 8)",
+    text: "The coding curriculum is fantastic. Arjun built a calculator app and a quiz game all by himself. He's now interested in a career in tech!",
+    rating: 5
+  },
+  {
+    parent: "Deepak Singh",
+    relation: "Father of Riya (Class 7)",
+    text: "We tried 3 different tuitions before SkillSnap. Nothing worked like this. Riya's confidence has completely transformed in just 4 months.",
+    rating: 5
+  },
+  {
+    parent: "Anjali Nair",
+    relation: "Mother of Dev (Class 9)",
+    text: "The teachers genuinely care about each student. Dev gets personal attention even in group classes. His Science marks jumped from C to A grade!",
+    rating: 5
+  },
+  {
+    parent: "Vikram Joshi",
+    relation: "Father of Kavya (Class 6)",
+    text: "Kavya looks forward to her SkillSnap classes every day. The gamified learning approach keeps her engaged. No more fighting over study time!",
+    rating: 5
+  },
+  {
+    parent: "Pooja Agarwal",
+    relation: "Mother of Aditya (Class 10)",
+    text: "Aditya was average in school. After one year with SkillSnap, he's now among the top 5 in his class. The doubt-clearing sessions are a lifesaver.",
+    rating: 5
+  },
+  {
+    parent: "Ramesh Iyer",
+    relation: "Father of Prachi (Class 8)",
+    text: "The Olympiad preparation included in the program is excellent. Prachi qualified for the state level in both Maths and Science Olympiads!",
+    rating: 5
+  },
+  {
+    parent: "Neha Kapoor",
+    relation: "Mother of Sahil (Class 7)",
+    text: "As a working mother, the recorded classes and parent dashboard are a blessing. I can track Sahil's progress anytime. He improved by 30% in 3 months.",
+    rating: 5
+  },
+  {
+    parent: "Suresh Menon",
+    relation: "Father of Ananya (Class 6)",
+    text: "My daughter was struggling with English comprehension. The SkillSnap teachers made it so easy with storytelling techniques. She now reads books for fun!",
+    rating: 5
+  },
+  {
+    parent: "Fatima Khan",
+    relation: "Mother of Zain (Class 9)",
+    text: "Zain was addicted to mobile games. SkillSnap channeled that screen time into coding. He now spends 2 hours daily learning Python instead of gaming!",
+    rating: 5
+  },
+  {
+    parent: "Sanjay Tiwari",
+    relation: "Father of Megha (Class 10)",
+    text: "The mock test series for boards was incredibly helpful. Megha felt fully prepared and confident on exam day. She scored 92% — we're thrilled!",
+    rating: 5
+  }
+];
+
+function TestimonialsCarousel() {
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [isAutoPlaying, setIsAutoPlaying] = useState(true);
+  const [slidesPerView, setSlidesPerView] = useState(3);
+  const touchStartX = useRef(0);
+  const touchEndX = useRef(0);
+
+  useEffect(() => {
+    const update = () => {
+      if (window.innerWidth < 768) setSlidesPerView(1);
+      else if (window.innerWidth < 1024) setSlidesPerView(2);
+      else setSlidesPerView(3);
+    };
+    update();
+    window.addEventListener('resize', update);
+    return () => window.removeEventListener('resize', update);
+  }, []);
+
+  const maxIndex = TESTIMONIALS.length - slidesPerView;
+
+  const goNext = useCallback(() => {
+    setCurrentIndex(prev => (prev >= maxIndex ? 0 : prev + 1));
+  }, [maxIndex]);
+
+  const goPrev = useCallback(() => {
+    setCurrentIndex(prev => (prev <= 0 ? maxIndex : prev - 1));
+  }, [maxIndex]);
+
+  useEffect(() => {
+    if (!isAutoPlaying) return;
+    const interval = setInterval(goNext, 4000);
+    return () => clearInterval(interval);
+  }, [isAutoPlaying, goNext]);
+
+  const pauseAndResume = () => {
+    setIsAutoPlaying(false);
+    setTimeout(() => setIsAutoPlaying(true), 6000);
+  };
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX;
+    setIsAutoPlaying(false);
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    touchEndX.current = e.changedTouches[0].clientX;
+    const diff = touchStartX.current - touchEndX.current;
+    if (Math.abs(diff) > 50) {
+      diff > 0 ? goNext() : goPrev();
+    }
+    setTimeout(() => setIsAutoPlaying(true), 6000);
+  };
+
+  return (
+    <section className="py-20 bg-white overflow-hidden">
+      <div className="max-w-7xl mx-auto px-6">
+        <div className="text-center mb-14">
+          <h2 className="text-3xl lg:text-4xl font-bold text-blue-950 mb-4">
+            What Parents Say About Us
+          </h2>
+          <p className="text-xl text-gray-600">Real feedback from Batch 2025-26</p>
+          <p className="text-lg text-orange-600 font-semibold italic mt-2">
+            Building confidence, not just marks.
+          </p>
+        </div>
+
+        <div className="relative">
+          {/* Prev Button */}
+          <button
+            onClick={() => { goPrev(); pauseAndResume(); }}
+            className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 md:-translate-x-5 z-20 w-11 h-11 bg-white border border-gray-200 rounded-full shadow-lg flex items-center justify-center hover:bg-orange-50 hover:border-orange-300 transition-all group"
+            aria-label="Previous"
+          >
+            <ChevronLeft size={20} className="text-gray-600 group-hover:text-orange-600" />
+          </button>
+
+          {/* Next Button */}
+          <button
+            onClick={() => { goNext(); pauseAndResume(); }}
+            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 md:translate-x-5 z-20 w-11 h-11 bg-white border border-gray-200 rounded-full shadow-lg flex items-center justify-center hover:bg-orange-50 hover:border-orange-300 transition-all group"
+            aria-label="Next"
+          >
+            <ChevronRight size={20} className="text-gray-600 group-hover:text-orange-600" />
+          </button>
+
+          {/* Track */}
+          <div
+            className="overflow-hidden mx-4 md:mx-8"
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+          >
+            <motion.div
+              className="flex"
+              animate={{ x: `-${currentIndex * (100 / slidesPerView)}%` }}
+              transition={{ type: "spring", stiffness: 300, damping: 35 }}
+            >
+              {TESTIMONIALS.map((testimonial, i) => (
+                <div
+                  key={i}
+                  className="shrink-0 px-3"
+                  style={{ width: `${100 / slidesPerView}%` }}
+                >
+                  <div className="bg-gradient-to-br from-blue-50 to-purple-50 rounded-2xl p-7 border border-blue-100 h-full flex flex-col relative">
+                    <div className="absolute top-4 right-5 opacity-10">
+                      <Quote size={40} className="text-blue-900" />
+                    </div>
+
+                    <div className="flex gap-1 mb-4">
+                      {[...Array(testimonial.rating)].map((_, j) => (
+                        <span key={j} className="text-yellow-500 text-lg">⭐</span>
+                      ))}
+                    </div>
+
+                    <p className="text-gray-700 mb-6 italic leading-relaxed flex-1 text-[15px]">
+                      &ldquo;{testimonial.text}&rdquo;
+                    </p>
+
+                    <div className="flex items-center gap-3 pt-4 border-t border-blue-100/60">
+                      <div className="w-11 h-11 bg-gradient-to-br from-orange-500 to-red-500 rounded-full flex items-center justify-center text-white font-bold text-lg shadow-md">
+                        {testimonial.parent[0]}
+                      </div>
+                      <div>
+                        <p className="font-bold text-gray-900 text-sm">{testimonial.parent}</p>
+                        <p className="text-xs text-gray-500">{testimonial.relation}</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </motion.div>
+          </div>
+        </div>
+
+        {/* Dots */}
+        <div className="flex items-center justify-center gap-2 mt-8">
+          {Array.from({ length: maxIndex + 1 }).map((_, i) => (
+            <button
+              key={i}
+              onClick={() => { setCurrentIndex(i); pauseAndResume(); }}
+              className={`rounded-full transition-all duration-300 ${
+                i === currentIndex
+                  ? 'w-8 h-3 bg-orange-500'
+                  : 'w-3 h-3 bg-gray-300 hover:bg-gray-400'
+              }`}
+              aria-label={`Go to slide ${i + 1}`}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
 
 function FAQList() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
@@ -207,7 +456,7 @@ export default function BatchLandingPage() {
 
                 <div className="inline-flex items-center gap-2 px-4 py-2 bg-blue-100 text-blue-800 rounded-full text-sm font-bold mb-8">
                     <CheckCircle size={16} />
-                    Exclusively for CBSE Students (Class 6-10)
+                    Exclusively for CBSE Students (Class 6-10) + Olympiad Exam Prep
                 </div>
 
                 {/* Trust indicators */}
@@ -248,6 +497,12 @@ export default function BatchLandingPage() {
                     Reserve Your Seat Now
                 </h3>
                 <p className="text-gray-600">Limited seats in each class</p>
+
+                {/* Add this new badge */}
+                <div className="mt-3 inline-flex items-center gap-2 px-4 py-2 bg-blue-100 text-blue-800 rounded-full text-sm font-bold">
+                    <CheckCircle size={16} />
+                    CBSE Students Only • Olympiad Prep Included
+                </div>
                 
                 {/* Show seats for selected class or total */}
                 {!isLoading && formData.class && (
@@ -397,9 +652,9 @@ export default function BatchLandingPage() {
             <div className="grid md:grid-cols-3 gap-6">
                 {[
                 {
-                    title: "Gamified Learning",
+                    title: "Interactive Sessions",
                     desc: "Makes studying fun with quizzes, rewards, and interactive lessons",
-                    icon: "🎮"
+                    icon: "🎯"
                 },
                 {
                     title: "Expert Live Teachers",
@@ -490,70 +745,8 @@ export default function BatchLandingPage() {
         </div>
         </section>
 
-        {/* Testimonials */}
-        <section className="py-20 bg-white">
-        <div className="max-w-6xl mx-auto px-6">
-            <div className="text-center mb-16">
-            <h2 className="text-3xl lg:text-4xl font-bold text-blue-950 mb-4">
-                What Parents Say About Us
-            </h2>
-            <p className="text-xl text-gray-600">Real feedback from Batch 2025-26</p>
-            <p className="text-lg text-orange-600 font-semibold italic">
-                Building confidence, not just marks.
-            </p>
-            </div>
-
-            <div className="grid md:grid-cols-3 gap-8">
-            {[
-                {
-                parent: "Priya Sharma",
-                relation: "Mother of Aarav (Class 8)",
-                text: "My son's marks improved from 65% to 88% in just 6 months. The coding classes are a bonus — he's now building his own apps!",
-                rating: 5
-                },
-                {
-                parent: "Rajesh Kumar",
-                relation: "Father of Ananya (Class 9)",
-                text: "Best decision we made. Teachers are excellent, and the parent dashboard helps me track her progress daily. She actually enjoys studying now!",
-                rating: 5
-                },
-                {
-                parent: "Meera Patel",
-                relation: "Mother of Rohan (Class 7)",
-                text: "Worth every rupee. The 24×7 doubt support is amazing — Rohan gets instant help whenever stuck. Highly recommend!",
-                rating: 5
-                }
-            ].map((testimonial, i) => (
-                <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="bg-gradient-to-br from-blue-50 to-purple-50 rounded-xl p-6 border border-blue-100"
-                >
-                <div className="flex gap-1 mb-4">
-                    {[...Array(testimonial.rating)].map((_, j) => (
-                    <span key={j} className="text-yellow-500 text-xl">⭐</span>
-                    ))}
-                </div>
-                
-                <p className="text-gray-700 mb-6 italic">"{testimonial.text}"</p>
-                
-                <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 bg-orange-500 rounded-full flex items-center justify-center text-white font-bold text-xl">
-                    {testimonial.parent[0]}
-                    </div>
-                    <div>
-                    <p className="font-bold text-gray-900">{testimonial.parent}</p>
-                    <p className="text-sm text-gray-600">{testimonial.relation}</p>
-                    </div>
-                </div>
-                </motion.div>
-            ))}
-            </div>
-        </div>
-        </section>
+        {/* Testimonials Carousel */}
+        <TestimonialsCarousel />
 
         {/* How It Works - Timeline */}
         <section className="py-20 bg-gray-50">
