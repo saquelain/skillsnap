@@ -284,10 +284,6 @@ function FAQList() {
       a: "All classes are recorded and available for 24 hours. Plus, we provide class notes and practice materials."
     },
     {
-      q: "Is coding mandatory for all students?",
-      a: "Yes! Future tech skills are included in all plans. It's taught in a fun, age-appropriate way even for beginners."
-    },
-    {
       q: "What device is required?",
       a: "Any laptop, tablet, or smartphone with stable internet. We provide technical support if needed."
     },
@@ -771,7 +767,7 @@ export default function BatchLandingPage() {
                 step: "2",
                 title: "Orientation Session",
                 date: "February 15, 2026",
-                desc: "Meet teachers, understand curriculum, get study materials, and complete payment.",
+                desc: "Join the online orientation, understand the curriculum, receive digital study materials, and complete payment.",
                 color: "blue"
                 },
                 {
