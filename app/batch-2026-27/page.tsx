@@ -289,7 +289,7 @@ function FAQList() {
     },
     {
       q: "Is there a refund policy?",
-      a: "Yes, 100% refund if you're not satisfied within first 7 days of batch starting."
+      a: "Yes, 100% refund if you're not satisfied within first 3 days of batch starting."
     }
   ];
 
