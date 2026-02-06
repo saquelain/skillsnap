@@ -4,6 +4,8 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
+import { useBatchTimer } from '@/hooks/useBatchTimer';
+import { Clock } from 'lucide-react';
 import { 
   CheckCircle, 
   X,
@@ -109,6 +111,114 @@ const COMPARISON_FEATURES = [
   { label: 'Parent Live Tracking App', key: 'parentApp', highlight: true },
 ];
 
+const LIFE_SKILLS_BUNDLE = {
+  id: 'lifeskills',
+  name: 'SkillSnap Life Skills Growth Bundle',
+  price: 15300,
+  originalPrice: 34000,
+  discount: '55% OFF',
+  tagline: 'Essential Life Skills for the Real World',
+  freeWithElite: true,
+  categories: [
+    {
+      title: 'Communication Skills',
+      icon: '🗣️',
+      color: 'blue',
+      topics: [
+        'Public speaking & stage confidence',
+        'Active listening & empathy',
+        'Body language & non-verbal communication',
+        'Storytelling & persuasion techniques',
+        'Group discussion & debate skills',
+      ],
+    },
+    {
+      title: 'Money & Financial Literacy',
+      icon: '💰',
+      color: 'green',
+      topics: [
+        'Basics of saving, budgeting & spending wisely',
+        'Understanding banks, UPI & digital payments',
+        'Intro to investing & compound interest',
+        'Needs vs wants — smart decision making',
+        'Entrepreneurship mindset & pocket money management',
+      ],
+    },
+    {
+      title: 'Thinking & Problem Solving',
+      icon: '🧠',
+      color: 'purple',
+      topics: [
+        'Critical thinking & logical reasoning',
+        'Creative problem solving (design thinking)',
+        'Decision making under pressure',
+        'Mind mapping & brainstorming techniques',
+        'Real-world case studies & puzzles',
+      ],
+    },
+    {
+      title: 'Social & Leadership Skills',
+      icon: '🤝',
+      color: 'orange',
+      topics: [
+        'Teamwork & collaboration',
+        'Conflict resolution & negotiation',
+        'Empathy & emotional intelligence',
+        'Leadership styles & taking initiative',
+        'Community service & social responsibility',
+      ],
+    },
+    {
+      title: 'Career & Future Skills',
+      icon: '🚀',
+      color: 'red',
+      topics: [
+        'Career exploration & goal setting',
+        'Resume building & self-introduction',
+        'Interview skills & confidence building',
+        'Time management & productivity habits',
+        'Growth mindset & handling failure',
+      ],
+    },
+    {
+      title: 'Digital & Modern Skills',
+      icon: '📱',
+      color: 'teal',
+      topics: [
+        'Digital safety & online etiquette',
+        'AI awareness & responsible tech use',
+        'Content creation basics (blogs, videos)',
+        'Research skills & fact-checking',
+        'Personal branding & digital portfolio',
+      ],
+    },
+    {
+      title: 'Personal Development',
+      icon: '🌟',
+      color: 'amber',
+      topics: [
+        'Self-awareness & strengths discovery',
+        'Stress management & mindfulness',
+        'Healthy habits & routine building',
+        'Journaling & self-reflection',
+        'Confidence building & positive self-talk',
+      ],
+    },
+    {
+      title: 'Life Skills',
+      icon: '🏠',
+      color: 'indigo',
+      topics: [
+        'Basic first aid & safety awareness',
+        'Cooking basics & nutrition awareness',
+        'Household management & responsibility',
+        'Travel planning & navigation skills',
+        'Environmental awareness & sustainability',
+      ],
+    },
+  ],
+};
+
 const FadeIn = ({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) => (
   <motion.div
     initial={{ opacity: 0, y: 20 }}
@@ -122,6 +232,8 @@ const FadeIn = ({ children, delay = 0 }: { children: React.ReactNode; delay?: nu
 
 export default function CoursesPage() {
   const [selectedPlan, setSelectedPlan] = useState<string>('elite');
+  const [selectedLifeSkill, setSelectedLifeSkill] = useState<number | null>(null);
+  const { timeRemaining, isLoading } = useBatchTimer();
 
   const renderFeatureValue = (plan: typeof PLANS.basic | typeof PLANS.advanced | typeof PLANS.elite, feature: typeof COMPARISON_FEATURES[0]) => {
     const value = plan.features[feature.key as keyof typeof plan.features];
@@ -153,8 +265,29 @@ export default function CoursesPage() {
     <div className="min-h-screen bg-white font-poppins text-gray-800">
       <Navbar activePage="courses" ctaText="Enroll Now" ctaHref="/admission" />
 
+      {/* Life Skills Free Offer Banner */}
+      {!isLoading && (
+        <div className="fixed top-20 w-full bg-gradient-to-r from-purple-700 to-indigo-700 text-white py-3 z-40 shadow-lg">
+          <div className="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 text-center">
+            <div className="flex items-center gap-2">
+              <span className="text-lg">🎁</span>
+              <span className="font-bold">Life Skills Bundle (Worth ₹34,000) FREE with Elite Learning!</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <Clock size={18} className="animate-pulse" />
+              <span className="text-sm">Offer ends in:</span>
+              <div className="bg-white text-purple-700 px-3 py-1 rounded-md font-mono font-bold text-sm">
+                {String(timeRemaining.hours).padStart(2, '0')}:
+                {String(timeRemaining.minutes).padStart(2, '0')}:
+                {String(timeRemaining.seconds).padStart(2, '0')}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Hero Section */}
-      <section className="relative pt-32 pb-16 overflow-hidden bg-gradient-to-b from-blue-50 to-white">
+      <section className="relative pt-44 pb-16 overflow-hidden bg-gradient-to-b from-blue-50 to-white">
         <div className="max-w-7xl mx-auto px-6 text-center">
           <FadeIn>
             <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-orange-100 text-orange-700 rounded-full text-sm font-bold mb-6">
@@ -262,6 +395,78 @@ export default function CoursesPage() {
                 ))}
               </tbody>
             </table>
+          </div>
+        </div>
+      </section>
+
+      {/* New Courses Section */}
+      <section className="py-16 bg-gradient-to-br from-purple-50 via-indigo-50 to-white">
+        <div className="max-w-7xl mx-auto px-6">
+          <FadeIn>
+            <div className="text-center mb-12">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-purple-100 text-purple-700 rounded-full text-sm font-bold mb-4">
+                <Sparkles size={16} />
+                <span>Exciting New Additions</span>
+              </div>
+              <h2 className="text-3xl lg:text-4xl font-bold text-blue-950 mb-3">
+                Explore Our Latest Courses
+              </h2>
+              <p className="text-xl text-gray-600">
+                Beyond academics — specialized programs to prepare students for tomorrow
+              </p>
+            </div>
+          </FadeIn>
+
+          {/* Course Cards Grid */}
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {/* Life Skills Bundle Card */}
+            <FadeIn delay={0.1}>
+              <div className="bg-gradient-to-br from-purple-50 to-indigo-50 rounded-2xl shadow-lg border-2 border-purple-300 overflow-hidden transition-all hover:shadow-xl">
+                <div className="bg-gradient-to-r from-purple-600 to-indigo-600 text-white text-center py-2 font-bold text-sm">
+                  🎁 FREE with Elite
+                </div>
+                
+                <div className="p-8">
+                  <div className="flex items-center gap-2 mb-2">
+                    <Sparkles size={20} className="text-purple-600" />
+                    <h3 className="text-xl font-bold text-gray-900">Life Skills Bundle</h3>
+                  </div>
+                  <p className="text-sm text-gray-600 mb-6">8 essential skill categories for real-world success</p>
+                  
+                  <div className="mb-6">
+                    <div className="flex items-baseline gap-2">
+                      <span className="text-4xl font-extrabold text-purple-700">₹{LIFE_SKILLS_BUNDLE.price.toLocaleString()}</span>
+                      <span className="text-gray-500">/year</span>
+                    </div>
+                    <div className="flex items-center gap-2 mt-2">
+                      <span className="text-gray-400 line-through text-sm">₹{LIFE_SKILLS_BUNDLE.originalPrice.toLocaleString()}</span>
+                      <span className="text-green-600 font-bold text-sm">{LIFE_SKILLS_BUNDLE.discount}</span>
+                    </div>
+                    <p className="text-xs text-purple-600 font-semibold mt-2">Free with Elite Plan</p>
+                  </div>
+
+                  {/* Quick preview */}
+                  <div className="mb-6 space-y-2">
+                    {LIFE_SKILLS_BUNDLE.categories.slice(0, 3).map((cat, i) => (
+                      <div key={i} className="flex items-center gap-2 text-xs text-gray-700">
+                        <span>{cat.icon}</span>
+                        <span>{cat.title}</span>
+                      </div>
+                    ))}
+                    <p className="text-xs text-purple-600 font-semibold">+ 5 more categories</p>
+                  </div>
+
+                  <Link 
+                    href="/courses/life-skills"
+                    className="block w-full text-center py-3 rounded-lg font-bold bg-gradient-to-r from-purple-600 to-indigo-600 text-white hover:shadow-lg transition-all"
+                  >
+                    View Details
+                  </Link>
+                </div>
+              </div>
+            </FadeIn>
+
+            {/* Add more course cards here in the future */}
           </div>
         </div>
       </section>

@@ -93,13 +93,14 @@ const FadeIn = ({ children, delay = 0 }: { children: React.ReactNode; delay?: nu
 function AdmissionForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const urlPlan = (searchParams?.get('plan') || 'elite') as 'basic' | 'advanced' | 'elite';
+  const urlPlan = (searchParams?.get('plan') || 'elite') as 'basic' | 'advanced' | 'elite' | 'lifeskills';
   
   // Plan configurations
   const PLAN_CONFIG = {
     basic: { name: 'Basic Learning', price: 7999, originalPrice: 12999 },
     advanced: { name: 'Advanced Learning', price: 17999, originalPrice: 29999 },
     elite: { name: 'Elite Learning', price: 23999, originalPrice: 39999 },
+    lifeskills: { name: 'Life Skills Growth Bundle', price: 15300, originalPrice: 34000 },
   };
   
   // Form State
@@ -382,7 +383,7 @@ function AdmissionForm() {
               {/* Plan Selection */}
               <div className="mb-6">
                 <p className="text-blue-200 text-sm mb-3 text-center">Select Your Plan</p>
-                <div className="grid grid-cols-3 gap-3">
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                   {Object.entries(PLAN_CONFIG).map(([key, config]) => (
                     <button
                       key={key}
