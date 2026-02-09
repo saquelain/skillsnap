@@ -43,7 +43,7 @@ const PLANS = {
       parentDashboard: false,
       parentApp: false,
     },
-    emi: 'Up to 3 months',
+    emi: 'Emi Options available upto 12 months',
   },
   advanced: {
     id: 'advanced',
@@ -67,7 +67,7 @@ const PLANS = {
       parentDashboard: false,
       parentApp: false,
     },
-    emi: 'Up to 3 months',
+    emi: 'Emi Options available upto 12 months',
   },
   elite: {
     id: 'elite',
@@ -498,7 +498,7 @@ export default function CoursesPage() {
                       <p className="text-xs text-gray-500 mt-1.5">Billed annually at ₹{PLANS.elite.price.toLocaleString()}</p>
                     )}
                     {billingPeriod === 'annual' && (
-                      <p className="text-xs text-gray-400 mt-2">{PLANS.elite.emi}</p>
+                      <p className="text-xs text-gray-600 font-bold mt-2">{PLANS.elite.emi}</p>
                     )}
                   </div>
 
