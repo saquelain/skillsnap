@@ -313,88 +313,165 @@ export default function CoursesPage() {
         </div>
       </section>
 
-      {/* Pricing Cards */}
-      <section className="py-16 bg-gray-50">
+      {/* Pricing Plans with Inline Features */}
+      <section className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="grid md:grid-cols-3 gap-8">
-            {Object.values(PLANS).map((plan, idx) => (
-              <FadeIn key={plan.id} delay={idx * 0.1}>
-                <div className={`bg-white rounded-2xl shadow-lg border-2 overflow-hidden transition-all hover:shadow-xl ${
-                  'recommended' in plan && plan.recommended ? 'border-orange-500 relative' : 'border-gray-100'
-                }`}>
-                  {'recommended' in plan && plan.recommended && (
-                    <div className="bg-gradient-to-r from-orange-600 to-amber-500 text-white text-center py-2 font-bold text-sm">
-                      ⭐ {plan.badge}
-                    </div>
-                  )}
+          <div className="grid md:grid-cols-3 gap-6 lg:gap-8 items-start">
+            
+            {/* Basic Plan */}
+            <FadeIn delay={0}>
+              <div className="bg-white rounded-2xl shadow-md border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow">
+                <div className="p-8">
+                  <h3 className="text-xl font-bold text-gray-900">{PLANS.basic.name}</h3>
+                  <p className="text-sm text-gray-500 mt-1">{PLANS.basic.tagline}</p>
                   
-                  <div className="p-8">
-                    <h3 className="text-2xl font-bold text-gray-900 mb-2">{plan.name}</h3>
-                    <p className="text-sm text-gray-600 mb-6">{plan.tagline}</p>
-                    
-                    <div className="mb-6">
-                      <div className="flex items-baseline gap-2">
-                        <span className="text-4xl font-extrabold text-blue-950">₹{plan.price.toLocaleString()}</span>
-                        <span className="text-gray-500">/year</span>
-                      </div>
-                      <div className="flex items-center gap-2 mt-2">
-                        <span className="text-gray-400 line-through text-sm">₹{plan.originalPrice.toLocaleString()}</span>
-                        <span className="text-green-600 font-bold text-sm">{plan.discount}</span>
-                      </div>
-                      <p className="text-xs text-gray-500 mt-2">{plan.emi}</p>
+                  <div className="mt-6 mb-2">
+                    <div className="flex items-baseline gap-1.5">
+                      <span className="text-4xl font-extrabold text-blue-950">₹{PLANS.basic.price.toLocaleString()}</span>
+                      <span className="text-gray-400 text-sm">/year</span>
                     </div>
+                    <div className="flex items-center gap-2 mt-1.5">
+                      <span className="text-gray-400 line-through text-sm">₹{PLANS.basic.originalPrice.toLocaleString()}</span>
+                      <span className="bg-green-100 text-green-700 text-xs font-bold px-2 py-0.5 rounded-full">{PLANS.basic.discount}</span>
+                    </div>
+                    <p className="text-xs text-gray-400 mt-2">{PLANS.basic.emi}</p>
+                  </div>
 
-                    <Link 
-                      href={`/admission?plan=${plan.id}`}
-                      className={`block w-full text-center py-3 rounded-lg font-bold transition-all ${
-                        'recommended' in plan && plan.recommended
-                          ? 'bg-gradient-to-r from-orange-600 to-amber-500 text-white hover:shadow-lg'
-                          : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                      }`}
-                    >
-                      Enroll Now
-                    </Link>
+                  <Link
+                    href="/admission?plan=basic"
+                    className="block w-full text-center py-3 mt-6 rounded-xl font-bold text-gray-700 bg-gray-100 hover:bg-gray-200 transition-colors"
+                  >
+                    Enroll Now
+                  </Link>
+                </div>
+
+                {/* Features */}
+                <div className="border-t border-gray-100 px-8 py-6">
+                  <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-4">What&apos;s included</p>
+                  <ul className="space-y-3">
+                    {[
+                      'English, Maths & Science',
+                      'Weekly Tests',
+                      'Monthly Tests',
+                      'On-Time Helpdesk Support',
+                    ].map((feature, i) => (
+                      <li key={i} className="flex items-start gap-2.5 text-sm text-gray-700">
+                        <CheckCircle size={16} className="text-green-500 mt-0.5 shrink-0" />
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </FadeIn>
+
+            {/* Advanced Plan */}
+            <FadeIn delay={0.1}>
+              <div className="bg-white rounded-2xl shadow-md border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow">
+                <div className="p-8">
+                  <h3 className="text-xl font-bold text-gray-900">{PLANS.advanced.name}</h3>
+                  <p className="text-sm text-gray-500 mt-1">{PLANS.advanced.tagline}</p>
+                  
+                  <div className="mt-6 mb-2">
+                    <div className="flex items-baseline gap-1.5">
+                      <span className="text-4xl font-extrabold text-blue-950">₹{PLANS.advanced.price.toLocaleString()}</span>
+                      <span className="text-gray-400 text-sm">/year</span>
+                    </div>
+                    <div className="flex items-center gap-2 mt-1.5">
+                      <span className="text-gray-400 line-through text-sm">₹{PLANS.advanced.originalPrice.toLocaleString()}</span>
+                      <span className="bg-green-100 text-green-700 text-xs font-bold px-2 py-0.5 rounded-full">{PLANS.advanced.discount}</span>
+                    </div>
+                    <p className="text-xs text-gray-400 mt-2">{PLANS.advanced.emi}</p>
+                  </div>
+
+                  <Link
+                    href="/admission?plan=advanced"
+                    className="block w-full text-center py-3 mt-6 rounded-xl font-bold text-gray-700 bg-gray-100 hover:bg-gray-200 transition-colors"
+                  >
+                    Enroll Now
+                  </Link>
+                </div>
+
+                {/* Features */}
+                <div className="border-t border-gray-100 px-8 py-6">
+                  <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-4">Everything in Basic, plus</p>
+                  <ul className="space-y-3">
+                    {[
+                      'Social Studies added (4 subjects)',
+                      'Daily Tests',
+                      'Downloadable Notes & Study Materials',
+                      '24×7 Helpdesk Support',
+                      'Career Counselling (Every 6 months)',
+                    ].map((feature, i) => (
+                      <li key={i} className="flex items-start gap-2.5 text-sm text-gray-700">
+                        <CheckCircle size={16} className="text-green-500 mt-0.5 shrink-0" />
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </FadeIn>
+
+            {/* Elite Plan (Recommended) */}
+            <FadeIn delay={0.2}>
+              <div className="bg-white rounded-2xl shadow-xl border-2 border-orange-400 overflow-hidden relative">
+                <div className="bg-gradient-to-r from-orange-600 to-amber-500 text-white text-center py-2.5 font-bold text-sm tracking-wide">
+                  ⭐ Best Value — Most Popular
+                </div>
+                
+                <div className="p-8">
+                  <h3 className="text-xl font-bold text-gray-900">{PLANS.elite.name}</h3>
+                  <p className="text-sm text-gray-500 mt-1">{PLANS.elite.tagline}</p>
+                  
+                  <div className="mt-6 mb-2">
+                    <div className="flex items-baseline gap-1.5">
+                      <span className="text-4xl font-extrabold text-blue-950">₹{PLANS.elite.price.toLocaleString()}</span>
+                      <span className="text-gray-400 text-sm">/year</span>
+                    </div>
+                    <div className="flex items-center gap-2 mt-1.5">
+                      <span className="text-gray-400 line-through text-sm">₹{PLANS.elite.originalPrice.toLocaleString()}</span>
+                      <span className="bg-green-100 text-green-700 text-xs font-bold px-2 py-0.5 rounded-full">{PLANS.elite.discount}</span>
+                    </div>
+                    <p className="text-xs text-gray-400 mt-2">{PLANS.elite.emi}</p>
+                  </div>
+
+                  <Link
+                    href="/admission?plan=elite"
+                    className="block w-full text-center py-3 mt-6 rounded-xl font-bold text-white bg-gradient-to-r from-orange-600 to-amber-500 hover:shadow-lg transition-all"
+                  >
+                    Enroll Now
+                  </Link>
+
+                  {/* Free Life Skills Badge */}
+                  <div className="mt-4 bg-purple-50 border border-purple-200 rounded-lg px-4 py-2.5 flex items-center gap-2">
+                    <span className="text-lg">🎁</span>
+                    <span className="text-xs font-semibold text-purple-700">Life Skills Bundle (₹34,000 value) FREE</span>
                   </div>
                 </div>
-              </FadeIn>
-            ))}
-          </div>
-        </div>
-      </section>
 
-      {/* Detailed Comparison Table */}
-      <section className="py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-6">
-          <FadeIn>
-            <h2 className="text-3xl font-bold text-center text-blue-950 mb-12">
-              Detailed Feature Comparison
-            </h2>
-          </FadeIn>
+                {/* Features */}
+                <div className="border-t border-orange-100 px-8 py-6 bg-orange-50/30">
+                  <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-4">Everything in Advanced, plus</p>
+                  <ul className="space-y-3">
+                    {[
+                      'Coding & Future Tech Skills',
+                      'Premium Notes & Special Materials',
+                      'Career Counselling (Every 3 months)',
+                      'Parent Dashboard (Daily Insights)',
+                      'Parent Live Tracking App',
+                      'Life Skills Growth Bundle (8 categories)',
+                    ].map((feature, i) => (
+                      <li key={i} className="flex items-start gap-2.5 text-sm text-gray-700">
+                        <CheckCircle size={16} className="text-orange-500 mt-0.5 shrink-0" />
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </FadeIn>
 
-          <div className="overflow-x-auto">
-            <table className="w-full border-collapse">
-              <thead>
-                <tr className="bg-blue-950 text-white">
-                  <th className="p-4 text-left font-bold">Features</th>
-                  <th className="p-4 text-center font-bold">Basic</th>
-                  <th className="p-4 text-center font-bold">Advanced</th>
-                  <th className="p-4 text-center font-bold bg-orange-600">Elite ⭐</th>
-                </tr>
-              </thead>
-              <tbody>
-                {COMPARISON_FEATURES.map((feature, idx) => (
-                  <tr key={idx} className={`border-b ${feature.highlight ? 'bg-orange-50' : idx % 2 === 0 ? 'bg-gray-50' : 'bg-white'}`}>
-                    <td className="p-4 font-semibold text-gray-800">
-                      {feature.label}
-                      {feature.highlight && <span className="ml-2 text-orange-600">★</span>}
-                    </td>
-                    <td className="p-4 text-center">{renderFeatureValue(PLANS.basic, feature)}</td>
-                    <td className="p-4 text-center">{renderFeatureValue(PLANS.advanced, feature)}</td>
-                    <td className="p-4 text-center bg-orange-50">{renderFeatureValue(PLANS.elite, feature)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
           </div>
         </div>
       </section>
