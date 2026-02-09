@@ -234,6 +234,7 @@ export default function CoursesPage() {
   const [selectedPlan, setSelectedPlan] = useState<string>('elite');
   const [selectedLifeSkill, setSelectedLifeSkill] = useState<number | null>(null);
   const { timeRemaining, isLoading } = useBatchTimer();
+  const [billingPeriod, setBillingPeriod] = useState<'monthly' | 'annual'>('monthly');
 
   const renderFeatureValue = (plan: typeof PLANS.basic | typeof PLANS.advanced | typeof PLANS.elite, feature: typeof COMPARISON_FEATURES[0]) => {
     const value = plan.features[feature.key as keyof typeof plan.features];
@@ -259,6 +260,13 @@ export default function CoursesPage() {
     }
 
     return <X size={20} className="text-gray-300 mx-auto" />;
+  };
+
+  const getDisplayPrice = (annualPrice: number) => {
+    if (billingPeriod === 'monthly') {
+      return Math.round(annualPrice / 12);
+    }
+    return annualPrice;
   };
 
   return (
@@ -316,6 +324,31 @@ export default function CoursesPage() {
       {/* Pricing Plans with Inline Features */}
       <section className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-6">
+          {/* Billing Toggle */}
+          <div className="flex justify-center mb-8">
+            <div className="inline-flex items-center bg-white rounded-full p-1.5 shadow-md border border-gray-200">
+              <button
+                onClick={() => setBillingPeriod('monthly')}
+                className={`px-6 py-2.5 rounded-full font-semibold text-sm transition-all ${
+                  billingPeriod === 'monthly'
+                    ? 'bg-gradient-to-r from-orange-600 to-amber-500 text-white shadow-md'
+                    : 'text-gray-600 hover:text-gray-900'
+                }`}
+              >
+                Monthly
+              </button>
+              <button
+                onClick={() => setBillingPeriod('annual')}
+                className={`px-6 py-2.5 rounded-full font-semibold text-sm transition-all ${
+                  billingPeriod === 'annual'
+                    ? 'bg-gradient-to-r from-orange-600 to-amber-500 text-white shadow-md'
+                    : 'text-gray-600 hover:text-gray-900'
+                }`}
+              >
+                Annual
+              </button>
+            </div>
+          </div>
           <div className="grid md:grid-cols-3 gap-6 lg:gap-8 items-start">
             
             {/* Basic Plan */}
@@ -327,14 +360,25 @@ export default function CoursesPage() {
                   
                   <div className="mt-6 mb-2">
                     <div className="flex items-baseline gap-1.5">
-                      <span className="text-4xl font-extrabold text-blue-950">₹{PLANS.basic.price.toLocaleString()}</span>
-                      <span className="text-gray-400 text-sm">/year</span>
+                      <span className="text-4xl font-extrabold text-blue-950">
+                        ₹{getDisplayPrice(PLANS.basic.price).toLocaleString()}
+                      </span>
+                      <span className="text-gray-400 text-sm">
+                        /{billingPeriod === 'monthly' ? 'month' : 'year'}
+                      </span>
                     </div>
-                    <div className="flex items-center gap-2 mt-1.5">
-                      <span className="text-gray-400 line-through text-sm">₹{PLANS.basic.originalPrice.toLocaleString()}</span>
-                      <span className="bg-green-100 text-green-700 text-xs font-bold px-2 py-0.5 rounded-full">{PLANS.basic.discount}</span>
-                    </div>
-                    <p className="text-xs text-gray-400 mt-2">{PLANS.basic.emi}</p>
+                    {billingPeriod === 'annual' && (
+                      <div className="flex items-center gap-2 mt-1.5">
+                        <span className="text-gray-400 line-through text-sm">₹{PLANS.basic.originalPrice.toLocaleString()}</span>
+                        <span className="bg-green-100 text-green-700 text-xs font-bold px-2 py-0.5 rounded-full">{PLANS.basic.discount}</span>
+                      </div>
+                    )}
+                    {billingPeriod === 'monthly' && (
+                      <p className="text-xs text-gray-500 mt-1.5">Billed annually at ₹{PLANS.basic.price.toLocaleString()}</p>
+                    )}
+                    {billingPeriod === 'annual' && (
+                      <p className="text-xs text-gray-400 mt-2">{PLANS.basic.emi}</p>
+                    )}
                   </div>
 
                   <Link
@@ -374,14 +418,25 @@ export default function CoursesPage() {
                   
                   <div className="mt-6 mb-2">
                     <div className="flex items-baseline gap-1.5">
-                      <span className="text-4xl font-extrabold text-blue-950">₹{PLANS.advanced.price.toLocaleString()}</span>
-                      <span className="text-gray-400 text-sm">/year</span>
+                      <span className="text-4xl font-extrabold text-blue-950">
+                        ₹{getDisplayPrice(PLANS.advanced.price).toLocaleString()}
+                      </span>
+                      <span className="text-gray-400 text-sm">
+                        /{billingPeriod === 'monthly' ? 'month' : 'year'}
+                      </span>
                     </div>
-                    <div className="flex items-center gap-2 mt-1.5">
-                      <span className="text-gray-400 line-through text-sm">₹{PLANS.advanced.originalPrice.toLocaleString()}</span>
-                      <span className="bg-green-100 text-green-700 text-xs font-bold px-2 py-0.5 rounded-full">{PLANS.advanced.discount}</span>
-                    </div>
-                    <p className="text-xs text-gray-400 mt-2">{PLANS.advanced.emi}</p>
+                    {billingPeriod === 'annual' && (
+                      <div className="flex items-center gap-2 mt-1.5">
+                        <span className="text-gray-400 line-through text-sm">₹{PLANS.advanced.originalPrice.toLocaleString()}</span>
+                        <span className="bg-green-100 text-green-700 text-xs font-bold px-2 py-0.5 rounded-full">{PLANS.advanced.discount}</span>
+                      </div>
+                    )}
+                    {billingPeriod === 'monthly' && (
+                      <p className="text-xs text-gray-500 mt-1.5">Billed annually at ₹{PLANS.advanced.price.toLocaleString()}</p>
+                    )}
+                    {billingPeriod === 'annual' && (
+                      <p className="text-xs text-gray-400 mt-2">{PLANS.advanced.emi}</p>
+                    )}
                   </div>
 
                   <Link
@@ -426,14 +481,25 @@ export default function CoursesPage() {
                   
                   <div className="mt-6 mb-2">
                     <div className="flex items-baseline gap-1.5">
-                      <span className="text-4xl font-extrabold text-blue-950">₹{PLANS.elite.price.toLocaleString()}</span>
-                      <span className="text-gray-400 text-sm">/year</span>
+                      <span className="text-4xl font-extrabold text-blue-950">
+                        ₹{getDisplayPrice(PLANS.elite.price).toLocaleString()}
+                      </span>
+                      <span className="text-gray-400 text-sm">
+                        /{billingPeriod === 'monthly' ? 'month' : 'year'}
+                      </span>
                     </div>
-                    <div className="flex items-center gap-2 mt-1.5">
-                      <span className="text-gray-400 line-through text-sm">₹{PLANS.elite.originalPrice.toLocaleString()}</span>
-                      <span className="bg-green-100 text-green-700 text-xs font-bold px-2 py-0.5 rounded-full">{PLANS.elite.discount}</span>
-                    </div>
-                    <p className="text-xs text-gray-400 mt-2">{PLANS.elite.emi}</p>
+                    {billingPeriod === 'annual' && (
+                      <div className="flex items-center gap-2 mt-1.5">
+                        <span className="text-gray-400 line-through text-sm">₹{PLANS.elite.originalPrice.toLocaleString()}</span>
+                        <span className="bg-green-100 text-green-700 text-xs font-bold px-2 py-0.5 rounded-full">{PLANS.elite.discount}</span>
+                      </div>
+                    )}
+                    {billingPeriod === 'monthly' && (
+                      <p className="text-xs text-gray-500 mt-1.5">Billed annually at ₹{PLANS.elite.price.toLocaleString()}</p>
+                    )}
+                    {billingPeriod === 'annual' && (
+                      <p className="text-xs text-gray-400 mt-2">{PLANS.elite.emi}</p>
+                    )}
                   </div>
 
                   <Link
