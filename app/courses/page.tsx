@@ -43,7 +43,7 @@ const PLANS = {
       parentDashboard: false,
       parentApp: false,
     },
-    emi: 'Up to 12 months',
+    emi: 'Up to 3 months',
   },
   advanced: {
     id: 'advanced',
@@ -67,7 +67,7 @@ const PLANS = {
       parentDashboard: false,
       parentApp: false,
     },
-    emi: 'Up to 12 months',
+    emi: 'Up to 3 months',
   },
   elite: {
     id: 'elite',
@@ -93,7 +93,7 @@ const PLANS = {
       parentDashboard: true,
       parentApp: true,
     },
-    emi: 'No-cost EMI up to 6 months',
+    emi: 'No-cost EMI up to 12 months',
   },
 };
 
