@@ -566,7 +566,7 @@ export default function CoursesPage() {
             <FadeIn delay={0.1}>
               <div className="bg-gradient-to-br from-purple-50 to-indigo-50 rounded-2xl shadow-lg border-2 border-purple-300 overflow-hidden transition-all hover:shadow-xl">
                 <div className="bg-gradient-to-r from-purple-600 to-indigo-600 text-white text-center py-2 font-bold text-sm">
-                  🎁 FREE with Elite
+                  🚀 Fast Growing Skills
                 </div>
                 
                 <div className="p-8">
@@ -585,7 +585,7 @@ export default function CoursesPage() {
                       <span className="text-gray-400 line-through text-sm">₹{LIFE_SKILLS_BUNDLE.originalPrice.toLocaleString()}</span>
                       <span className="text-green-600 font-bold text-sm">{LIFE_SKILLS_BUNDLE.discount}</span>
                     </div>
-                    <p className="text-xs text-purple-600 font-semibold mt-2">Free with Elite Plan</p>
+                    <p className="text-xs text-purple-600 font-semibold mt-2">Real-world skills that schools don’t teach</p>
                   </div>
 
                   {/* Quick preview */}
