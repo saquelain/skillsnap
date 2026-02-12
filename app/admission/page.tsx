@@ -93,7 +93,7 @@ const FadeIn = ({ children, delay = 0 }: { children: React.ReactNode; delay?: nu
 function AdmissionForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const urlPlan = (searchParams?.get('plan') || 'elite') as 'basic' | 'advanced' | 'elite' | 'lifeskills';
+  const urlPlan = (searchParams?.get('plan') || 'elite') as 'basic' | 'advanced' | 'elite' | 'lifeskills' | 'coding';
   
   // Plan configurations
   const PLAN_CONFIG = {
@@ -101,6 +101,7 @@ function AdmissionForm() {
     advanced: { name: 'Advanced Learning', price: 17999, originalPrice: 29999 },
     elite: { name: 'Elite Learning', price: 23999, originalPrice: 39999 },
     lifeskills: { name: 'Life Skills Growth Bundle', price: 15300, originalPrice: 34000 },
+    coding: { name: 'Web Development & Digital Creation', price: 9999, originalPrice: 17999 },
   };
   
   // Form State

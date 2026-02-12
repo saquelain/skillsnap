@@ -609,6 +609,59 @@ export default function CoursesPage() {
               </div>
             </FadeIn>
 
+            {/* Coding Course Card */}
+            <FadeIn delay={0.2}>
+              <div className="bg-gradient-to-br from-emerald-50 to-teal-50 rounded-2xl shadow-lg border-2 border-emerald-300 overflow-hidden transition-all hover:shadow-xl">
+                <div className="bg-gradient-to-r from-emerald-600 to-teal-600 text-white text-center py-2 font-bold text-sm">
+                  💻 100% Practical Program
+                </div>
+                
+                <div className="p-8">
+                  <div className="flex items-center gap-2 mb-2">
+                    <Sparkles size={20} className="text-emerald-600" />
+                    <h3 className="text-xl font-bold text-gray-900">Web Development & Digital Creation</h3>
+                  </div>
+                  <p className="text-sm text-gray-600 mb-6">From beginner to professional web developer in 12 months</p>
+                  
+                  <div className="mb-6">
+                    <div className="flex items-baseline gap-2">
+                      <span className="text-4xl font-extrabold text-emerald-700">₹9,999</span>
+                      <span className="text-gray-500">/year</span>
+                    </div>
+                    <div className="flex items-center gap-2 mt-2">
+                      <span className="text-gray-400 line-through text-sm">₹17,999</span>
+                      <span className="text-green-600 font-bold text-sm">44% OFF</span>
+                    </div>
+                    <p className="text-xs text-emerald-600 font-semibold mt-2">Build real websites & launch your tech career</p>
+                  </div>
+
+                  {/* Quick preview */}
+                  <div className="mb-6 space-y-2">
+                    <div className="flex items-center gap-2 text-xs text-gray-700">
+                      <span>🌐</span>
+                      <span>Digital & Internet Foundations</span>
+                    </div>
+                    <div className="flex items-center gap-2 text-xs text-gray-700">
+                      <span>💻</span>
+                      <span>Core Programming & Development</span>
+                    </div>
+                    <div className="flex items-center gap-2 text-xs text-gray-700">
+                      <span>🛒</span>
+                      <span>WordPress & Shopify Mastery</span>
+                    </div>
+                    <p className="text-xs text-emerald-600 font-semibold">+ 2 more modules</p>
+                  </div>
+
+                  <Link 
+                    href="/courses/coding"
+                    className="block w-full text-center py-3 rounded-lg font-bold bg-gradient-to-r from-emerald-600 to-teal-600 text-white hover:shadow-lg transition-all"
+                  >
+                    View Details
+                  </Link>
+                </div>
+              </div>
+            </FadeIn>
+
             {/* Add more course cards here in the future */}
           </div>
         </div>

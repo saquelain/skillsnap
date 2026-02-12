@@ -109,6 +109,27 @@ const BATCH_PLANS = {
     ],
     extras: ['🎁 FREE with Elite Learning Plan!'],
   },
+  coding: {
+    id: 'coding',
+    name: 'Web Dev & Digital Creation',
+    price: 9999,
+    originalPrice: 17999,
+    discount: '44% OFF',
+    savings: 8000,
+    emi: 'EMI up to 12 months',
+    badge: '💻 New Course',
+    features: [
+      { label: 'Digital & Internet Foundations', included: true },
+      { label: 'HTML, CSS, JavaScript, PHP, Python', included: true },
+      { label: 'WordPress & Shopify Mastery', included: true },
+      { label: 'Real-Time Website Development', included: true },
+      { label: 'App Development Concepts', included: true },
+      { label: 'Free Domain + Hosting', included: true },
+      { label: 'Free Photoshop & Canva Pro', included: true },
+      { label: '3 Months Extra Recorded Access', included: true },
+    ],
+    extras: ['🎁 Free Domain, Hosting & Design Tools Included!'],
+  },
 };
 
 const TESTIMONIALS = [
