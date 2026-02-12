@@ -32,7 +32,7 @@ export interface TechnologyData {
 }
 
 export interface AdmissionFormData {
-  planType: 'basic' | 'advanced' | 'elite' | 'lifeskills', 'coding';
+  planType: 'basic' | 'advanced' | 'elite' | 'lifeskills' | 'coding';
   student: StudentData;
   parent: ParentData;
   address: AddressData;
