@@ -32,6 +32,15 @@ export default function Navbar({
   showMobileMenu = true
 }: NavbarProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isClassesDropdownOpen, setIsClassesDropdownOpen] = useState(false); // ADD THIS LINE
+
+  const classLinks = [
+    { number: '6', label: 'Class 6', href: '/classes/class-6-cbse-online-tuition' },
+    { number: '7', label: 'Class 7', href: '/classes/class-7-cbse-online-tuition' },
+    { number: '8', label: 'Class 8', href: '/classes/class-8-cbse-online-tuition' },
+    { number: '9', label: 'Class 9', href: '/classes/class-9-cbse-online-tuition' },
+    { number: '10', label: 'Class 10', href: '/classes/class-10-cbse-online-tuition' },
+  ];
 
   return (
     <nav className="fixed top-0 w-full bg-white/60 backdrop-blur-md z-50 border-b border-gray-100">
@@ -50,6 +59,47 @@ export default function Navbar({
 
         {/* Desktop Menu */}
         <div className="hidden lg:flex items-center gap-8 text-sm font-medium text-blue-900">
+          {/* Classes Dropdown */}
+          <div className="relative">
+            <button
+              onMouseEnter={() => setIsClassesDropdownOpen(true)}
+              onMouseLeave={() => setIsClassesDropdownOpen(false)}
+              className={`hover:text-orange-600 transition-colors flex items-center gap-1 ${
+                activePage === 'courses' ? 'text-orange-600 font-bold' : ''
+              }`}
+            >
+              Classes
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+
+            {/* Dropdown Menu */}
+            <AnimatePresence>
+              {isClassesDropdownOpen && (
+                <motion.div
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.2 }}
+                  onMouseEnter={() => setIsClassesDropdownOpen(true)}
+                  onMouseLeave={() => setIsClassesDropdownOpen(false)}
+                  className="absolute top-full left-0 mt-2 w-56 bg-white rounded-lg shadow-xl border border-gray-100 py-2 z-50"
+                >
+                  {classLinks.map((classItem) => (
+                    <Link
+                      key={classItem.number}
+                      href={classItem.href}
+                      className="block px-4 py-2.5 text-blue-900 hover:bg-orange-50 hover:text-orange-600 transition-colors"
+                    >
+                      {classItem.label}
+                    </Link>
+                  ))}
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+
           <Link 
             href="/students" 
             className={`hover:text-orange-600 transition-colors ${
@@ -150,13 +200,57 @@ export default function Navbar({
               className="lg:hidden bg-white border-t border-gray-100"
             >
               <div className="px-4 py-4 space-y-3">
-                <Link 
-                  href="/students" 
-                  className="block py-2 text-blue-900 hover:text-orange-600 font-medium"
-                  onClick={() => setIsMenuOpen(false)}
+              {/* Classes Dropdown Mobile */}
+              <div>
+                <button
+                  onClick={() => setIsClassesDropdownOpen(!isClassesDropdownOpen)}
+                  className="w-full flex items-center justify-between py-2 text-blue-900 hover:text-orange-600 font-medium"
                 >
-                  Student's Corner
-                </Link>
+                  Classes
+                  <svg 
+                    className={`w-4 h-4 transition-transform ${isClassesDropdownOpen ? 'rotate-180' : ''}`}
+                    fill="none" 
+                    stroke="currentColor" 
+                    viewBox="0 0 24 24"
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+                
+                <AnimatePresence>
+                  {isClassesDropdownOpen && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.2 }}
+                      className="overflow-hidden pl-4 space-y-2 mt-2"
+                    >
+                      {classLinks.map((classItem) => (
+                        <Link
+                          key={classItem.number}
+                          href={classItem.href}
+                          className="block py-2 text-sm text-blue-800 hover:text-orange-600"
+                          onClick={() => {
+                            setIsMenuOpen(false);
+                            setIsClassesDropdownOpen(false);
+                          }}
+                        >
+                          {classItem.label}
+                        </Link>
+                      ))}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+
+              <Link 
+                href="/students" 
+                className="block py-2 text-blue-900 hover:text-orange-600 font-medium"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                Student's Corner
+              </Link>
                 <Link 
                   href="/parents" 
                   className="block py-2 text-blue-900 hover:text-orange-600 font-medium"

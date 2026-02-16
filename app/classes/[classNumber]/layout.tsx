@@ -57,27 +57,41 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates: {
       canonical: `https://www.skillsnaplearning.com/classes/class-${classNumber}-cbse-online-tuition`,
     },
-    other: {
-      'script:ld+json': JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": getClassSeoData(classNumber).faqSchema.map((item) => ({
-          "@type": "Question",
-          "name": item.question,
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": item.answer,
-          },
-        })),
-      }),
-    },
   };
 }
 
-export default function ClassLayout({
+
+export default async function ClassLayout({
   children,
+  params,
 }: {
   children: React.ReactNode;
+  params: Promise<{ classNumber: string }>;
 }) {
-  return <>{children}</>;
+  const { classNumber } = await params;
+  const resolvedClass = classNumber?.match(/class-(\d+)-/)?.[1] || '6';
+  const seoData = getClassSeoData(resolvedClass);
+
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": seoData.faqSchema.map((item) => ({
+      "@type": "Question",
+      "name": item.question,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": item.answer,
+      },
+    })),
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+      {children}
+    </>
+  );
 }
