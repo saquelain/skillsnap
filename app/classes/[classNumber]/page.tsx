@@ -8,6 +8,7 @@ import { useParams } from 'next/navigation';
 import Navbar from '@/components/Navbar';
 import { getClassData } from '@/app/classes-data';
 import { CURRICULUM_DATA } from '@/app/curriculum';
+import { getClassSeoData } from '@/app/classes-seo-data';
 import { 
   CheckCircle,
   ArrowRight,
@@ -30,6 +31,13 @@ import {
   Code,
   Rocket,
 } from 'lucide-react';
+
+const HERO_IMAGES = [
+  '/parents-teaching-child.png',
+  // Add more image paths here later
+  // '/hero-image-2.png',
+  // '/hero-image-3.png',
+];
 
 // ===================================
 // TESTIMONIALS DATA (from batch page)
@@ -356,11 +364,76 @@ export default function ClassLandingPage() {
   
   // Get class-specific data
   const classData = getClassData(classNumber);
+  const classSeoData = getClassSeoData(classNumber);
   const curriculumData = CURRICULUM_DATA[`Class ${classNumber}`] || [];
   
   // State management
   const [expandedCurriculumCard, setExpandedCurriculumCard] = useState<number | string | null>(null);
   const [expandedFaqIndex, setExpandedFaqIndex] = useState<number | null>(null);
+  const [expandedAccordionIndex, setExpandedAccordionIndex] = useState<number | null>(null);
+  const [currentHeroImage, setCurrentHeroImage] = useState(0);
+
+  const [formData, setFormData] = useState({ name: '', phone: '', email: '', class: classNumber });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [formMessage, setFormMessage] = useState({ type: '', text: '' });
+  const [formHighlight, setFormHighlight] = useState(false);
+
+  const handleInputChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({ ...prev, [name]: value }));
+  }, []);
+
+  const handleSelectChange = useCallback((e: React.ChangeEvent<HTMLSelectElement>) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({ ...prev, [name]: value }));
+  }, []);
+
+  const handleFormSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    setFormMessage({ type: '', text: '' });
+
+    try {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/public/contact`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: formData.name,
+          phone: formData.phone,
+          email: formData.email || undefined,
+          message: `Class ${formData.class} inquiry`,
+          source: 'class_landing_page'
+        }),
+      });
+
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.message || 'Something went wrong');
+
+      setFormData({ name: '', phone: '', email: '', class: classNumber });
+      setIsSubmitting(false);
+      setFormMessage({ type: 'success', text: data.message || 'Thank you! We will contact you soon.' });
+    } catch (error: any) {
+      setIsSubmitting(false);
+      setFormMessage({ type: 'error', text: error.message || 'Failed to submit. Please try again.' });
+    }
+  };
+
+  const scrollToForm = () => {
+    document.getElementById('contact-form')?.scrollIntoView({ behavior: 'smooth' });
+    setTimeout(() => {
+      setFormHighlight(true);
+      setTimeout(() => setFormHighlight(false), 2000);
+    }, 500);
+  };
+
+  useEffect(() => {
+    if (HERO_IMAGES.length <= 1) return;
+    const interval = setInterval(() => {
+      setCurrentHeroImage(prev => (prev + 1) % HERO_IMAGES.length);
+    }, 3000);
+    return () => clearInterval(interval);
+  }, []);
+  
 
   const classNames: Record<string, string> = {
     '6': 'Class 6',
@@ -401,8 +474,8 @@ export default function ClassLandingPage() {
         <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-[500px] h-[500px] bg-purple-100 rounded-full blur-3xl opacity-40 pointer-events-none max-w-[50vw]" />
 
         <div className="max-w-7xl mx-auto px-6 relative z-10">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            
+          <div className="grid lg:grid-cols-2 gap-12 items-start">
+
             {/* Left: Content */}
             <div>
               <FadeIn>
@@ -414,10 +487,7 @@ export default function ClassLandingPage() {
 
               <FadeIn delay={0.1}>
                 <h1 className="text-4xl lg:text-5xl font-extrabold text-blue-950 mb-6 leading-tight">
-                  {className} Excellence Program
-                  <span className="block text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-red-600 mt-2">
-                    {classData.hero.tagline}
-                  </span>
+                  {classSeoData.heroHeading}
                 </h1>
               </FadeIn>
 
@@ -456,59 +526,186 @@ export default function ClassLandingPage() {
                 </div>
               </FadeIn>
 
-              {/* CTAs */}
+              {/* Trust Pills */}
               <FadeIn delay={0.6}>
-                <div className="flex flex-wrap gap-4">
-                  <Link
-                    href={`/admission?plan=elite&class=${classNumber}`}
-                    className="inline-flex items-center gap-2 bg-gradient-to-r from-orange-600 to-red-600 text-white px-8 py-4 rounded-full font-bold text-lg shadow-lg hover:shadow-xl hover:scale-105 transition-all"
-                  >
-                    Enroll Now <ArrowRight size={20} />
-                  </Link>
-                  <Link
-                    href="/#contact-form"
-                    className="inline-flex items-center gap-2 bg-blue-950 text-white px-8 py-4 rounded-full font-bold text-lg shadow-lg hover:shadow-xl hover:scale-105 transition-all"
-                  >
-                    Talk to Expert <Phone size={20} />
-                  </Link>
+                <div className="flex flex-wrap gap-2 mb-6">
+                  {[
+                    { icon: "⭐", text: "4.8/5 Rating" },
+                    { icon: "🎓", text: "10,000+ Students" },
+                    { icon: "✅", text: "CBSE Aligned" },
+                    { icon: "🕐", text: "24×7 Support" },
+                  ].map((pill, i) => (
+                    <div
+                      key={i}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-gray-200 rounded-full text-sm text-gray-700 shadow-sm"
+                    >
+                      <span>{pill.icon}</span>
+                      <span className="font-medium">{pill.text}</span>
+                    </div>
+                  ))}
                 </div>
               </FadeIn>
+
+              
             </div>
 
-            {/* Right: Image Placeholder */}
-            {/* Right: Hero Image */}
-            <FadeIn delay={0.3}>
-              <div className="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl border-4 border-white">
-                <Image 
-                  src={`/parents-teaching-child.png`}
-                  alt={`${className} CBSE Online Tuition - Student Learning with Parent Support`}
-                  width={1200}
-                  height={900}
-                  className="w-full h-full object-cover"
-                  priority
-                  quality={90}
-                />
-                
-                {/* Floating badges */}
-                <motion.div 
-                  animate={{ y: [0, -10, 0] }}
-                  transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-                  className="absolute top-6 right-6 bg-white rounded-full shadow-lg px-4 py-2 flex items-center gap-2"
-                >
-                  <Award size={20} className="text-orange-600" />
-                  <span className="font-bold text-sm text-gray-800">Top Scorer</span>
-                </motion.div>
+            {/* Right: Image Slider + Form */}
+            <div className="flex flex-col gap-6">
 
-                <motion.div 
-                  animate={{ y: [0, -10, 0] }}
-                  transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-                  className="absolute bottom-6 left-6 bg-white rounded-full shadow-lg px-4 py-2 flex items-center gap-2"
+              {/* Image Slider */}
+              <FadeIn delay={0.3}>
+                <div className="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl border-4 border-white">
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={currentHeroImage}
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.8 }}
+                      className="absolute inset-0"
+                    >
+                      <Image
+                        src={HERO_IMAGES[currentHeroImage]}
+                        alt={`${className} CBSE Online Tuition - Student Learning`}
+                        width={1200}
+                        height={900}
+                        className="w-full h-full object-cover"
+                        priority
+                        quality={90}
+                      />
+                    </motion.div>
+                  </AnimatePresence>
+
+                  {/* Floating badges */}
+                  <motion.div
+                    animate={{ y: [0, -10, 0] }}
+                    transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+                    className="absolute top-6 right-6 bg-white rounded-full shadow-lg px-4 py-2 flex items-center gap-2 z-10"
+                  >
+                    <Award size={20} className="text-orange-600" />
+                    <span className="font-bold text-sm text-gray-800">Top Scorer</span>
+                  </motion.div>
+
+                  <motion.div
+                    animate={{ y: [0, -10, 0] }}
+                    transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
+                    className="absolute bottom-6 left-6 bg-white rounded-full shadow-lg px-4 py-2 flex items-center gap-2 z-10"
+                  >
+                    <Code size={20} className="text-purple-600" />
+                    <span className="font-bold text-sm text-gray-800">Future Ready</span>
+                  </motion.div>
+
+                  {/* Dot indicators */}
+                  {HERO_IMAGES.length > 1 && (
+                    <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2 z-10">
+                      {HERO_IMAGES.map((_, i) => (
+                        <button
+                          key={i}
+                          onClick={() => setCurrentHeroImage(i)}
+                          className={`rounded-full transition-all duration-300 ${
+                            i === currentHeroImage
+                              ? 'w-6 h-2 bg-white'
+                              : 'w-2 h-2 bg-white/50'
+                          }`}
+                          aria-label={`Go to slide ${i + 1}`}
+                        />
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </FadeIn>
+
+              {/* Contact Form */}
+              <FadeIn delay={0.5}>
+                <div
+                  id="contact-form"
+                  className={`bg-white p-6 rounded-2xl shadow-xl border scroll-mt-24 transition-all duration-500 ${
+                    formHighlight
+                      ? 'border-orange-500 ring-4 ring-orange-300 ring-opacity-50 shadow-2xl shadow-orange-200'
+                      : 'border-gray-100'
+                  }`}
                 >
-                  <Code size={20} className="text-purple-600" />
-                  <span className="font-bold text-sm text-gray-800">Future Ready</span>
-                </motion.div>
-              </div>
-            </FadeIn>
+                  <h3 className="text-lg font-bold mb-4 flex items-center gap-2 text-blue-900">
+                    <span className="w-1.5 h-6 bg-orange-500 rounded-full"></span>
+                    Get a Call Back
+                  </h3>
+                  <form className="space-y-3" onSubmit={handleFormSubmit}>
+                    {formMessage.text && (
+                      <div className={`p-3 rounded-lg text-sm ${
+                        formMessage.type === 'success'
+                          ? 'bg-green-100 text-green-700 border border-green-200'
+                          : 'bg-red-100 text-red-700 border border-red-200'
+                      }`}>
+                        {formMessage.text}
+                      </div>
+                    )}
+
+                    <input
+                      type="text"
+                      name="name"
+                      value={formData.name}
+                      onChange={handleInputChange}
+                      placeholder="Student's/Parent's Name *"
+                      required
+                      disabled={isSubmitting}
+                      className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 transition-all disabled:opacity-50"
+                    />
+
+                    <input
+                      type="tel"
+                      name="phone"
+                      value={formData.phone}
+                      onChange={handleInputChange}
+                      placeholder="Phone Number (WhatsApp preferred) *"
+                      required
+                      pattern="[0-9]{10}"
+                      title="Please enter a valid 10-digit mobile number"
+                      disabled={isSubmitting}
+                      className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 transition-all disabled:opacity-50"
+                    />
+
+                    <input
+                      type="email"
+                      name="email"
+                      value={formData.email}
+                      onChange={handleInputChange}
+                      placeholder="Email Address (optional)"
+                      disabled={isSubmitting}
+                      className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 transition-all disabled:opacity-50"
+                    />
+
+                    <select
+                      name="class"
+                      value={formData.class}
+                      onChange={handleSelectChange}
+                      required
+                      disabled={isSubmitting}
+                      className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 transition-all disabled:opacity-50"
+                    >
+                      <option value="">Select Student's Class *</option>
+                      <option value="6">Class 6</option>
+                      <option value="7">Class 7</option>
+                      <option value="8">Class 8</option>
+                      <option value="9">Class 9</option>
+                      <option value="10">Class 10</option>
+                    </select>
+
+                    <button
+                      type="submit"
+                      disabled={isSubmitting}
+                      className="w-full bg-gradient-to-r from-orange-600 to-amber-500 text-white font-bold py-3.5 rounded-lg shadow-lg shadow-orange-200 hover:shadow-xl hover:scale-[1.02] transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                      {isSubmitting ? 'Submitting...' : 'Request Call Back'}
+                    </button>
+
+                    <p className="text-xs text-center text-gray-400">
+                      Our counselors will call you within 24 hours.
+                    </p>
+                  </form>
+                </div>
+              </FadeIn>
+
+            </div>
           </div>
         </div>
       </section>
@@ -733,6 +930,52 @@ export default function ClassLandingPage() {
         </div>
       </section>
 
+      {/* Why Students Love SkillSnap Section */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            
+            {/* Left: Image */}
+            <FadeIn>
+              <div className="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-xl border-4 border-white">
+                <Image
+                  src="/student-watching-laptop.jpg"
+                  alt={`${className} CBSE Online Classes - Why Students Love SkillSnap`}
+                  width={1200}
+                  height={900}
+                  className="w-full h-full object-cover"
+                  quality={90}
+                />
+              </div>
+            </FadeIn>
+
+            {/* Right: Content */}
+            <FadeIn delay={0.2}>
+              <div>
+                <h2 className="text-3xl lg:text-4xl font-bold text-blue-950 mb-6">
+                  Why Students Love SkillSnap
+                </h2>
+                
+                <ul className="space-y-5">
+                  {[
+                    { icon: "🎯", text: "Live classes with expert CBSE teachers" },
+                    { icon: "📱", text: "Access on any device, anytime" },
+                    { icon: "🔁", text: "Recorded classes available for 48 hours" },
+                    { icon: "🏆", text: "Olympiad preparation included" },
+                  ].map((item, i) => (
+                    <li key={i} className="flex items-start gap-4 text-gray-700">
+                      <span className="text-3xl flex-shrink-0">{item.icon}</span>
+                      <span className="text-lg font-medium mt-1">{item.text}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </FadeIn>
+
+          </div>
+        </div>
+      </section>
+
       {/* Pricing Plans Section */}
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-6">
@@ -876,7 +1119,7 @@ export default function ClassLandingPage() {
             <div className="text-center mt-12">
               <p className="text-gray-600 mb-4">Not sure which plan is right? Let us help!</p>
               <Link
-                href="/#contact-form"
+                href={`/classes/class-${classNumber}-cbse-online-tuition#contact-form`}
                 className="inline-flex items-center gap-2 text-orange-600 font-bold hover:text-orange-700 transition-colors"
               >
                 Talk to Our Expert <ArrowRight size={18} />
@@ -926,20 +1169,144 @@ export default function ClassLandingPage() {
         </div>
       </section>
 
+      {/* SEO Accordion Section */}
+      {classSeoData.accordionSections.length > 0 && (
+        <section className="py-20 bg-white">
+          <div className="max-w-3xl mx-auto px-6">
+            {classSeoData.sectionIntro && (
+            <FadeIn>
+              <div className="mb-10 text-center">
+                <h2 className="text-2xl lg:text-3xl font-bold text-blue-950 mb-4">
+                  {classSeoData.sectionIntro.title}
+                </h2>
+                <p className="text-gray-600 leading-relaxed max-w-2xl mx-auto">
+                  {classSeoData.sectionIntro.description}
+                </p>
+              </div>
+            </FadeIn>
+          )}
+            <FadeIn>
+              {/* Section Title */}
+              <h2 className="text-2xl lg:text-3xl font-bold text-blue-950 mb-6 text-center">
+                {classSeoData.accordionSections[0].title}
+              </h2>
+
+              {/* Preview text - always visible */}
+              {classSeoData.accordionSections[0].description && (
+                <p className="text-gray-700 leading-relaxed mb-4">
+                  {classSeoData.accordionSections[0].description}
+                </p>
+              )}
+
+              {/* Second section preview - partially visible with blur */}
+              {expandedAccordionIndex === null && classSeoData.accordionSections[1] && (
+                <div className="relative">
+                  <div className="space-y-2">
+                    {classSeoData.accordionSections[1].description && (
+                      <p className="text-gray-500 leading-relaxed text-sm">
+                        {classSeoData.accordionSections[1].description}
+                      </p>
+                    )}
+                    {classSeoData.accordionSections[1].bullets?.slice(0, 2).map((bullet, bIdx) => (
+                      <div key={bIdx} className="flex items-start gap-2.5 text-gray-500">
+                        <CheckCircle size={16} className="text-orange-300 mt-1 shrink-0" />
+                        <span className="text-sm">{bullet}</span>
+                      </div>
+                    ))}
+                  </div>
+                  {/* Blur overlay */}
+                  <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-white via-white/80 to-transparent pointer-events-none" />
+                </div>
+              )}
+
+              {/* Expandable content */}
+              <AnimatePresence>
+                {expandedAccordionIndex === 0 && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.4, ease: "easeInOut" }}
+                    className="overflow-hidden"
+                  >
+                    <div className="space-y-8 mt-4">
+                      {classSeoData.accordionSections.slice(1).map((section, i) => (
+                        <div key={i}>
+                          <h3 className="text-lg font-bold text-blue-950 mb-3">
+                            {section.title}
+                          </h3>
+
+                          {section.description && (
+                            <p className="text-gray-700 leading-relaxed mb-3">
+                              {section.description}
+                            </p>
+                          )}
+
+                          {section.bullets && section.bullets.length > 0 && (
+                            <ul className="space-y-2 mb-3">
+                              {section.bullets.map((bullet, bIdx) => (
+                                <li key={bIdx} className="flex items-start gap-2.5 text-gray-700">
+                                  <CheckCircle size={16} className="text-orange-500 mt-1 shrink-0" />
+                                  <span className="text-sm">{bullet}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+
+                          {section.subsections && section.subsections.map((sub, sIdx) => (
+                            <div key={sIdx} className="mt-2 space-y-2">
+                              {sub.description && (
+                                <p className="text-gray-700 leading-relaxed">{sub.description}</p>
+                              )}
+                              {sub.bullets && sub.bullets.length > 0 && (
+                                <ul className="space-y-2">
+                                  {sub.bullets.map((bullet, bIdx) => (
+                                    <li key={bIdx} className="flex items-start gap-2.5 text-gray-700">
+                                      <CheckCircle size={16} className="text-orange-500 mt-1 shrink-0" />
+                                      <span className="text-sm">{bullet}</span>
+                                    </li>
+                                  ))}
+                                </ul>
+                              )}
+                            </div>
+                          ))}
+                        </div>
+                      ))}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+
+              {/* Read More / Read Less toggle */}
+              <button
+                onClick={() => setExpandedAccordionIndex(expandedAccordionIndex === 0 ? null : 0)}
+                className="mt-6 mx-auto flex items-center gap-2 px-6 py-2 border border-gray-300 rounded-full text-gray-600 text-sm font-medium hover:bg-gray-50 transition-colors"
+              >
+                {expandedAccordionIndex === 0 ? (
+                  <>Read Less <ChevronUp size={16} /></>
+                ) : (
+                  <>Read More <ChevronDown size={16} /></>
+                )}
+              </button>
+            </FadeIn>
+          </div>
+        </section>
+      )}
+
       {/* FAQs Section */}
       <section className="py-20 bg-white">
         <div className="max-w-3xl mx-auto px-6">
           <div className="text-center mb-12">
             <FadeIn>
               <h2 className="text-3xl lg:text-4xl font-bold text-blue-950 mb-4">
-                Common Questions About {className}
+                Frequently Asked Questions
               </h2>
               <p className="text-xl text-gray-600">Everything you need to know</p>
             </FadeIn>
           </div>
 
           <div className="space-y-4">
-            {classData.faqs.map((faq, i) => (
+            {classSeoData.faqs.map((faq, i) => (
               <FadeIn key={i} delay={i * 0.05}>
                 <div className="bg-white rounded-lg border border-gray-200 overflow-hidden">
                   <button
@@ -972,7 +1339,7 @@ export default function ClassLandingPage() {
                           {faq.cta && (
                             <div className="mt-4 pt-4 border-t border-gray-200">
                               <Link
-                                href="/#contact-form"
+                                href={`/classes/class-${classNumber}-cbse-online-tuition#contact-form`}
                                 className="inline-flex items-center gap-2 bg-gradient-to-r from-orange-600 to-red-600 text-white px-6 py-3 rounded-full font-bold text-sm shadow-lg hover:shadow-xl hover:scale-105 transition-all"
                               >
                                 Book Free Consultation <ArrowRight size={16} />
@@ -999,7 +1366,7 @@ export default function ClassLandingPage() {
               </p>
               <div className="flex flex-wrap justify-center gap-4">
                 <Link
-                  href="/#contact-form"
+                  href={`/classes/class-${classNumber}-cbse-online-tuition#contact-form`}
                   className="inline-flex items-center gap-2 bg-gradient-to-r from-orange-600 to-red-600 text-white px-8 py-4 rounded-full font-bold shadow-lg hover:shadow-xl hover:scale-105 transition-all"
                 >
                   <Phone size={20} />
@@ -1045,7 +1412,7 @@ export default function ClassLandingPage() {
                 <Sparkles size={24} />
               </Link>
               <Link
-                href="/#contact-form"
+                href={`/classes/class-${classNumber}-cbse-online-tuition#contact-form`}
                 className="inline-flex items-center gap-2 bg-blue-950 text-white px-10 py-5 rounded-full font-bold text-xl shadow-2xl hover:shadow-3xl hover:scale-105 transition-all"
               >
                 <Phone size={24} />

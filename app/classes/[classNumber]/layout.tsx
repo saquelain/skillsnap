@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import { getClassSeoData } from '@/app/classes-seo-data';
 
 type Props = {
   params: Promise<{ classNumber: string }>;
@@ -55,6 +56,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     alternates: {
       canonical: `https://www.skillsnaplearning.com/classes/class-${classNumber}-cbse-online-tuition`,
+    },
+    other: {
+      'script:ld+json': JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": getClassSeoData(classNumber).faqSchema.map((item) => ({
+          "@type": "Question",
+          "name": item.question,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": item.answer,
+          },
+        })),
+      }),
     },
   };
 }

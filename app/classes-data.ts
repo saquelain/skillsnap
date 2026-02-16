@@ -53,7 +53,7 @@ export const CLASS_LANDING_DATA = {
   "7": {
     hero: {
       tagline: "Master Complex Concepts with Confidence",
-      description: "Class 7 is crucial for building advanced problem-solving skills. Our expert teachers make even the toughest topics easy to understand.",
+      description: "Class 7 is a crucial academic stage where concepts become more detailed and competitive preparation begins. Our CBSE course for Class 7, along with expert Olympiad exam coaching, helps students master fundamentals, improve problem-solving skills, and achieve excellence in school and competitive exams.",
       stats: COMMON_HERO_STATS,
     },
     faqs: [
