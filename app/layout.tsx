@@ -37,7 +37,6 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://www.skillsnaplearning.com'),
   title: {
     default: "SkillSnap Learning | Online Classes for Class 6-10 | Academics + Coding",
-    template: "%s | SkillSnap Learning"
   },
   description: "India's leading online learning platform for Class 6-10 students. Combine school academics with future tech skills like coding. Live classes, AI-powered learning, and expert mentors. Start your free trial today!",
   keywords: [

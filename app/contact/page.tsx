@@ -30,7 +30,7 @@ const CONTACT_FAQS = [
   },
   {
     q: 'What is the best way to contact SkillSnap for technical issues?',
-    a: 'For technical issues with the app or platform, please email us at support@skillsnaplearning.com with a description of the problem and your registered phone number. We resolve most issues within 24-48 hours.'
+    a: 'For technical issues with the app or platform, please email us at info@skillsnaplearning.com with a description of the problem and your registered phone number. We resolve most issues within 24-48 hours.'
   },
   {
     q: 'Is there a WhatsApp number I can message on?',
@@ -55,9 +55,9 @@ export default function ContactPage() {
     {
       icon: Phone,
       label: 'Call Us',
-      value: '+91 9311933961',
+      value: '+91 9217374255',
       subtext: 'Mon – Sat, 9 AM to 7 PM',
-      href: 'tel:+919311933961',
+      href: 'tel:+919217374255',
       bg: 'bg-blue-50',
       iconBg: 'bg-blue-100',
       iconColor: 'text-blue-600',
@@ -66,9 +66,9 @@ export default function ContactPage() {
     {
       icon: MessageCircle,
       label: 'WhatsApp',
-      value: '+91 9311933961',
+      value: '+91 9311933962',
       subtext: 'Message us anytime',
-      href: 'https://wa.me/919311933961',
+      href: 'https://wa.me/919311933962',
       bg: 'bg-green-50',
       iconBg: 'bg-green-100',
       iconColor: 'text-green-600',
@@ -77,9 +77,9 @@ export default function ContactPage() {
     {
       icon: Mail,
       label: 'Email Us',
-      value: 'support@skillsnaplearning.com',
+      value: 'info@skillsnaplearning.com',
       subtext: 'We reply within 24 hours',
-      href: 'mailto:support@skillsnaplearning.com',
+      href: 'mailto:info@skillsnaplearning.com',
       bg: 'bg-orange-50',
       iconBg: 'bg-orange-100',
       iconColor: 'text-orange-600',
@@ -324,14 +324,14 @@ export default function ContactPage() {
               <ul className="space-y-4">
                 <li className="flex items-start justify-center md:justify-start gap-3">
                   <Mail size={18} className="text-orange-500 mt-0.5 flex-shrink-0" />
-                  <a href="mailto:support@skillsnaplearning.com" className="hover:text-orange-400 transition-colors">
-                    support@skillsnaplearning.com
+                  <a href="mailto:info@skillsnaplearning.com" className="hover:text-orange-400 transition-colors">
+                    info@skillsnaplearning.com
                   </a>
                 </li>
                 <li className="flex items-start justify-center md:justify-start gap-3">
                   <Phone size={18} className="text-orange-500 mt-0.5" />
-                  <a href="tel:+919311933961" className="hover:text-orange-400 transition-colors">
-                    +91 9311933961
+                  <a href="tel:+919311933962" className="hover:text-orange-400 transition-colors">
+                    +91 9311933962
                   </a>
                 </li>
                 <li className="flex items-start justify-center md:justify-start gap-3">
