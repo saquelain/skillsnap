@@ -91,8 +91,8 @@ export default function ContactPage() {
     { Icon: Facebook, href: 'https://www.facebook.com/profile.php?id=61586000617763', label: 'Facebook', hoverColor: 'hover:bg-blue-600' },
     { Icon: Instagram, href: 'https://www.instagram.com/skillsnaplearning', label: 'Instagram', hoverColor: 'hover:bg-pink-600' },
     { Icon: XIcon, href: 'https://x.com/skillsnaplearn', label: 'X', hoverColor: 'hover:bg-black' },
-    { Icon: Linkedin, href: 'https://www.linkedin.com/company/110972038', label: 'LinkedIn', hoverColor: 'hover:bg-blue-700' },
-    { Icon: Youtube, href: 'https://www.youtube.com/channel/UCgdNjvZRmcMK5dgc0sv6Q-w', label: 'YouTube', hoverColor: 'hover:bg-red-600' },
+    { Icon: Linkedin, href: 'https://www.linkedin.com/company/skillsnap-learning-pvt-ltd/posts/?feedView=all', label: 'LinkedIn', hoverColor: 'hover:bg-blue-700' },
+    { Icon: Youtube, href: 'https://www.youtube.com/@skillsnaplearn', label: 'YouTube', hoverColor: 'hover:bg-red-600' },
   ];
 
   return (
@@ -160,7 +160,8 @@ export default function ContactPage() {
                       </div>
                       <div>
                         <p className="text-xs font-bold uppercase tracking-wider text-gray-400 mb-1">Operations</p>
-                        <p className="text-sm font-semibold text-gray-800">Gurgaon, Haryana</p>
+                        <p className="text-sm font-semibold text-gray-800">Spazedge, Tower-B, Sector 47</p>
+                        <p className="text-sm text-gray-500">Gurugram, Haryana – 122018</p>
                       </div>
                     </div>
 
