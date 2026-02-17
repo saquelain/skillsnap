@@ -34,7 +34,7 @@ const CONTACT_FAQS = [
   },
   {
     q: 'Is there a WhatsApp number I can message on?',
-    a: 'Yes! You can reach us on WhatsApp at +91 9311933961. We are available Monday to Saturday, 9 AM to 7 PM.'
+    a: 'Yes! You can reach us on WhatsApp at +91 9217374255. We are available Monday to Saturday, 9 AM to 7 PM.'
   },
   {
     q: 'Where is SkillSnap Learning registered?',
@@ -330,8 +330,8 @@ export default function ContactPage() {
                 </li>
                 <li className="flex items-start justify-center md:justify-start gap-3">
                   <Phone size={18} className="text-orange-500 mt-0.5" />
-                  <a href="tel:+919311933962" className="hover:text-orange-400 transition-colors">
-                    +91 9311933962
+                  <a href="tel:+919217374255" className="hover:text-orange-400 transition-colors">
+                    +91 9217374255
                   </a>
                 </li>
                 <li className="flex items-start justify-center md:justify-start gap-3">

@@ -423,8 +423,8 @@ function AdmissionSuccessContent() {
           <div className="text-center mt-10 pt-8 border-t border-gray-200">
             <p className="text-gray-500 text-sm">
               Need help? Contact us at{' '}
-              <a href="tel:+919311933961" className="text-blue-600 font-semibold hover:underline">
-                +91 9311933961
+              <a href="tel:+919217374255" className="text-blue-600 font-semibold hover:underline">
+                +91 9217374255
               </a>
               {' '}or{' '}
               <a href="mailto:support@skillsnaplearning.com" className="text-blue-600 font-semibold hover:underline">

@@ -330,8 +330,8 @@ export default function PrivacyPolicy() {
               </p>
               <p>
                 Phone:{' '}
-                <a href="tel:+919311933961" className="text-gray-900 hover:underline font-medium">
-                  +91 9311933961
+                <a href="tel:+919217374255" className="text-gray-900 hover:underline font-medium">
+                  +91 9217374255
                 </a>
               </p>
               <p>Address: Gurgaon, Haryana</p>

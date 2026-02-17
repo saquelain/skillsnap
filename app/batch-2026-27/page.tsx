@@ -1396,7 +1396,7 @@ export default function BatchLandingPage() {
             
             <div className="mt-6 pt-6 border-t border-gray-800">
             <a 
-                href="tel:+919311933961"
+                href="tel:+919217374255"
                 className="text-orange-400 hover:text-orange-300 font-semibold"
             >
                 📞 +91 93119 33961

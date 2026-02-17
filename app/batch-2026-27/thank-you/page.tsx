@@ -84,7 +84,7 @@ function ThankYouContent() {
           {/* CTAs */}
           <div className="space-y-4">
             <a
-              href="https://wa.me/919311933961?text=Hi, I just registered for Batch 2026-27"
+              href="https://wa.me/919217374255?text=Hi, I just registered for Batch 2026-27"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-center gap-2 bg-green-600 text-white px-8 py-4 rounded-lg font-bold hover:bg-green-700 transition-all"
@@ -112,8 +112,8 @@ function ThankYouContent() {
         {/* Support */}
         <div className="text-center mt-8 text-gray-600">
           <p className="mb-2">Need immediate help?</p>
-          <a href="tel:+919311933961" className="text-orange-600 font-bold hover:underline">
-            📞 Call +91 93119 33961
+          <a href="tel:+919217374255" className="text-orange-600 font-bold hover:underline">
+            📞 Call +91 92173 74255
           </a>
         </div>
       </motion.div>

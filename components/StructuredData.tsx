@@ -14,7 +14,7 @@ export function OrganizationSchema() {
     },
     "contactPoint": {
       "@type": "ContactPoint",
-      "telephone": "+91-9311933961",
+      "telephone": "+91-9217374255",
       "contactType": "customer service",
       "email": "support@skillsnap.com"
     },
