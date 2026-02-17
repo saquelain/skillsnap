@@ -16,7 +16,7 @@ export function OrganizationSchema() {
       "@type": "ContactPoint",
       "telephone": "+91-9217374255",
       "contactType": "customer service",
-      "email": "support@skillsnap.com"
+      "email": "info@skillsnaplearning.com"
     },
     "sameAs": [
       "https://www.facebook.com/profile.php?id=61586000617763",

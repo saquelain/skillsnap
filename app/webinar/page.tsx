@@ -514,7 +514,7 @@ export default function WebinarPage() {
             <div className="text-center md:text-right">
               <p className="text-sm mb-2">Contact Us</p>
               <p className="text-white font-medium">+91 93119 33961</p>
-              <p className="text-sm">support@skillsnaplearning.com</p>
+              <p className="text-sm">info@skillsnaplearning.com</p>
             </div>
           </div>
           

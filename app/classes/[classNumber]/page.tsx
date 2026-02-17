@@ -1500,8 +1500,8 @@ export default function ClassLandingPage() {
               <ul className="space-y-4">
                 <li className="flex items-start justify-center md:justify-start gap-3">
                   <Mail size={18} className="text-orange-500 mt-0.5 flex-shrink-0" />
-                  <a href="mailto:support@skillsnaplearning.com" className="hover:text-orange-400 transition-colors">
-                    support@skillsnaplearning.com
+                  <a href="mailto:info@skillsnaplearning.com" className="hover:text-orange-400 transition-colors">
+                    info@skillsnaplearning.com
                   </a>
                 </li>
                 <li className="flex items-start justify-center md:justify-start gap-3">

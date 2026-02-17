@@ -381,7 +381,7 @@ function AdmissionSuccessContent() {
                   <div className="w-6 h-6 bg-teal-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
                     <span className="text-teal-600 text-sm font-bold">4</span>
                   </div>
-                  <p className="text-gray-700">For any queries, contact us at <a href="mailto:support@skillsnaplearning.com" className="text-teal-600 font-semibold hover:underline">support@skillsnaplearning.com</a></p>
+                  <p className="text-gray-700">For any queries, contact us at <a href="mailto:info@skillsnaplearning.com" className="text-teal-600 font-semibold hover:underline">info@skillsnaplearning.com</a></p>
                 </li>
               </ul>
             </div>
@@ -427,8 +427,8 @@ function AdmissionSuccessContent() {
                 +91 9217374255
               </a>
               {' '}or{' '}
-              <a href="mailto:support@skillsnaplearning.com" className="text-blue-600 font-semibold hover:underline">
-                support@skillsnaplearning.com
+              <a href="mailto:info@skillsnaplearning.com" className="text-blue-600 font-semibold hover:underline">
+                info@skillsnaplearning.com
               </a>
             </p>
           </div>

@@ -519,7 +519,7 @@ Text Color:         text-gray-800 (dark), text-gray-900 (darker)
 
 **Organization:** SkillSnap Learning Pvt Ltd  
 **Phone:** +91-9217374255  
-**Email:** support@skillsnap.com  
+**Email:** info@skillsnaplearning.com  
 **Location:** New Delhi, India  
 
 **Social Links:**

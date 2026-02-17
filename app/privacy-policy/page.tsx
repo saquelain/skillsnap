@@ -261,8 +261,8 @@ export default function PrivacyPolicy() {
             </ul>
             <p className="text-gray-700">
               To exercise these rights, contact us at:{' '}
-              <a href="mailto:support@skillsnap.com" className="text-gray-900 font-medium hover:underline">
-                support@skillsnap.com
+              <a href="mailto:info@skillsnaplearning.com" className="text-gray-900 font-medium hover:underline">
+                info@skillsnaplearning.com
               </a>
             </p>
           </section>
@@ -324,8 +324,8 @@ export default function PrivacyPolicy() {
               <p className="font-semibold text-gray-900">SkillSnap Learning Pvt Ltd</p>
               <p>
                 Email:{' '}
-                <a href="mailto:support@skillsnaplearning.com" className="text-gray-900 hover:underline font-medium">
-                  support@skillsnaplearning.com
+                <a href="mailto:info@skillsnaplearning.com" className="text-gray-900 hover:underline font-medium">
+                  info@skillsnaplearning.com
                 </a>
               </p>
               <p>

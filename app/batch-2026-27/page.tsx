@@ -1403,10 +1403,10 @@ export default function BatchLandingPage() {
             </a>
             <span className="mx-3 text-gray-600">|</span>
             <a 
-                href="mailto:support@skillsnaplearning.com"
+                href="mailto:info@skillsnaplearning.com"
                 className="text-orange-400 hover:text-orange-300"
             >
-                support@skillsnaplearning.com
+                info@skillsnaplearning.com
             </a>
             </div>
         </div>

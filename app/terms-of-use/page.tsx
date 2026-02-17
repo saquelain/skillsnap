@@ -478,8 +478,8 @@ export default function TermsOfUse() {
               <p className="font-semibold text-gray-900">SkillSnap Learning Pvt Ltd</p>
               <p>
                 Email:{' '}
-                <a href="mailto:support@skillsnaplearning.com" className="text-gray-900 hover:underline font-medium">
-                  support@skillsnaplearning.com
+                <a href="mailto:info@skillsnaplearning.com" className="text-gray-900 hover:underline font-medium">
+                  info@skillsnaplearning.com
                 </a>
               </p>
               <p>
