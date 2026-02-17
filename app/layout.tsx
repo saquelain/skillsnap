@@ -35,9 +35,7 @@ const montserrat = Montserrat({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.skillsnaplearning.com'),
-  title: {
-    default: "SkillSnap Learning | Online Classes for Class 6-10 | Academics + Coding",
-  },
+  title: "SkillSnap Learning | Online Classes for Class 6-10 | Academics + Coding",
   description: "India's leading online learning platform for Class 6-10 students. Combine school academics with future tech skills like coding. Live classes, AI-powered learning, and expert mentors. Start your free trial today!",
   keywords: [
     "online classes for class 6",
