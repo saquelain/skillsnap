@@ -196,7 +196,10 @@ export default function LifeSkillsPage() {
                 </div>
                 
                 <h1 className="text-4xl lg:text-5xl font-extrabold text-blue-950 mb-4">
-                  {LIFE_SKILLS_BUNDLE.name}
+                  Life Skills Courses to Build Confidence, Communication &amp; Leadership
+                  <span className="block text-2xl lg:text-3xl text-purple-600 font-semibold mt-2">
+                    {LIFE_SKILLS_BUNDLE.name}
+                  </span>
                 </h1>
                 
                 <p className="text-xl text-gray-600 mb-6">

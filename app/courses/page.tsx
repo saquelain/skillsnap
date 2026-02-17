@@ -306,7 +306,7 @@ export default function CoursesPage() {
           
           <FadeIn delay={0.1}>
             <h1 className="text-4xl lg:text-5xl font-extrabold text-blue-950 mb-4">
-              Choose the Perfect Plan for
+              Comprehensive CBSE Online Courses Based on NCERT
               <span className="block text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-amber-500 mt-2">
                 Your Child's Success
               </span>

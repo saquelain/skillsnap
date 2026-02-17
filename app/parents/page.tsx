@@ -75,7 +75,7 @@ export default function ParentsCorner() {
             
             <FadeIn delay={0.2}>
               <h1 className="text-4xl lg:text-5xl font-extrabold text-blue-950 mb-6 leading-tight">
-                Parents' Corner
+                Parents Corner: Track Your Child's Learning Progress with SkillSnap
                 <span className="block text-transparent bg-clip-text bg-gradient-to-r from-rose-600 to-orange-500 mt-2">
                   Because Every Child's Future Begins with Trust
                 </span>

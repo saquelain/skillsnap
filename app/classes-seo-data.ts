@@ -182,7 +182,7 @@ export const CLASSES_SEO_DATA: Record<string, {
   // Classes 7–10 will follow the same structure
   // You can fill them in later
   "7": {
-    heroHeading: "Class 7 CBSE Courses & Online Olympiad Coaching – Learn, Practice And Grow",
+    heroHeading: "Class 7 CBSE Courses & Olympiad Exam Coaching – Build Concepts, Boost Scores",
 
     sectionIntro: {
       title: "Build Concepts, Boost Scores, Stay Ahead",
@@ -322,7 +322,7 @@ export const CLASSES_SEO_DATA: Record<string, {
     ],
   },
   "8": {
-    heroHeading: "Class 8 CBSE Courses & Online Olympiad Coaching – Learn, Practice And Grow",
+    heroHeading: "CBSE Class 8 Course & Olympiad Exam Preparation",
 
     sectionIntro: {
       title: "Build a Strong Foundation for Class 9, 10 & Beyond",
@@ -442,7 +442,7 @@ export const CLASSES_SEO_DATA: Record<string, {
     ],
   },
     "9": {
-    heroHeading: "Class 9 CBSE Courses & Online Olympiad Coaching – Learn, Practice And Grow",
+    heroHeading: "CBSE Class 9 Course & Olympiad Exam Preparation",
 
     sectionIntro: {
       title: "Build Strong Fundamentals for Board Exams & Beyond",
@@ -595,7 +595,7 @@ export const CLASSES_SEO_DATA: Record<string, {
     ],
   },
     "10": {
-    heroHeading: "Class 10 CBSE Courses & Online Olympiad Coaching – Learn, Practice And Grow",
+    heroHeading: "CBSE Class 10 Olympiad Exam Preparation Courses",
 
     sectionIntro: {
       title: "Master Olympiads for Class 10 with Concept-Focused Learning",

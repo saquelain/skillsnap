@@ -1,8 +1,14 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: "Student's Corner - Fun Learning for Class 6-10",
-  description: "Interactive online classes designed for students. Learn math, science, and coding through gamified lessons. No boring lectures - just fun, effective learning!",
+  title: 'CBSE Board Online Classes & Foundation Courses | NCERT Solutions',
+  description:
+    'Join CBSE Board online classes with expert foundation courses and complete NCERT solutions. Ideal for Classes 6–10 to build strong concepts.',
+  keywords: [
+    'CBSE Board Online Classes',
+    'Online Foundation Courses',
+    'NCERT Solutions for CBSE Board',
+  ],
   alternates: {
     canonical: 'https://www.skillsnaplearning.com/students',
   },
@@ -13,5 +19,26 @@ export default function StudentsLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return children;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "EducationalOrganization",
+            "name": "SkillSnap Learning",
+            "url": "https://www.skillsnaplearning.com/students",
+            "description": "CBSE Board online classes with foundation courses and NCERT solutions for Classes 6–10.",
+            "teaches": [
+              "CBSE Board Online Classes",
+              "Online Foundation Courses",
+              "NCERT Solutions for CBSE Board"
+            ]
+          }),
+        }}
+      />
+      {children}
+    </>
+  );
 }

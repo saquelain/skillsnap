@@ -93,8 +93,8 @@ export default function StudentsCorner() {
             
             <FadeIn delay={0.2}>
               <h1 className="text-4xl lg:text-5xl font-extrabold text-blue-950 mb-6 leading-tight">
-                Your Learning Zone.
-                <span className="block text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-pink-500 mt-2">
+                Online CBSE Board Classes, Foundation Courses &amp; NCERT Solutions
+                <span className="block text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-pink-500 mt-2 text-3xl lg:text-4xl">
                   Your Rules. Your Future.
                 </span>
               </h1>
