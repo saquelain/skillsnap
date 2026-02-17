@@ -124,7 +124,7 @@ export default function Navbar({
           >
             Our Courses
           </Link>
-          <Link href="/#contact-form" className="hover:text-orange-600 transition-colors">
+          <Link href="/contact" className="hover:text-orange-600 transition-colors">
             Contact Us
           </Link>
         </div>
@@ -266,7 +266,7 @@ export default function Navbar({
                   Our Courses
                 </Link>
                 <Link 
-                  href="/#contact-form" 
+                  href="/contact" 
                   className="block py-2 text-blue-900 hover:text-orange-600 font-medium"
                   onClick={() => setIsMenuOpen(false)}
                 >

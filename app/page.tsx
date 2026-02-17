@@ -1068,10 +1068,10 @@ export default function SkillsnapLanding() {
                   </a>
                 </li>
                 <li>
-                  <button onClick={scrollToContact} className="flex items-center justify-center md:justify-start gap-2 hover:text-orange-400 transition-colors w-full">
+                  <Link href="/contact" className="flex items-center justify-center md:justify-start gap-2 hover:text-orange-400 transition-colors">
                     <Phone size={16} className="text-orange-500"/>
                     <span>Contact Us</span>
-                  </button>
+                  </Link>
                 </li>
                 <li>
                   <Link href="/students" className="flex items-center justify-center md:justify-start gap-2 hover:text-orange-400 transition-colors">
