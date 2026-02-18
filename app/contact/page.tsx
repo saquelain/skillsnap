@@ -160,7 +160,7 @@ export default function ContactPage() {
                       </div>
                       <div>
                         <p className="text-xs font-bold uppercase tracking-wider text-gray-400 mb-1">Operations</p>
-                        <p className="text-sm font-semibold text-gray-800">Spazedge, Tower-B, Sector 47</p>
+                        <p className="text-sm font-semibold text-gray-800">218-219, Tower-A, Spaze Edge, Sector 47</p>
                         <p className="text-sm text-gray-500">Gurugram, Haryana – 122018</p>
                       </div>
                     </div>
@@ -205,7 +205,7 @@ export default function ContactPage() {
               <div className="h-64 md:h-auto min-h-[280px] bg-gray-100 relative">
                 {/* 👇 Replace the src below with your actual Google Maps embed URL */}
                 <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d877.2427624362804!2d77.03964383016555!3d28.420130399361533!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d229c4a61db17%3A0x877fd1e1cd668cac!2sSpazedge!5e0!3m2!1sen!2sin!4v1771307407017!5m2!1sen!2sin"
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7019.157143848023!2d77.0457048935791!3d28.401793999999985!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d233333064be5%3A0xb722b799f89e3e22!2sSkillsnap%20Learning%20Private%20Limited!5e0!3m2!1sen!2sin!4v1771392628611!5m2!1sen!2sin"
                   width="100%"
                   height="100%"
                   style={{ border: 0, minHeight: '280px' }}
