@@ -373,7 +373,7 @@ export default function ClassLandingPage() {
   const [expandedAccordionIndex, setExpandedAccordionIndex] = useState<number | null>(null);
   const [currentHeroImage, setCurrentHeroImage] = useState(0);
 
-  const [formData, setFormData] = useState({ name: '', phone: '', email: '', class: classNumber });
+  const [formData, setFormData] = useState({ name: '', phone: '', email: '', class: classNumber, board: '', stateBoardName: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formMessage, setFormMessage] = useState({ type: '', text: '' });
   const [formHighlight, setFormHighlight] = useState(false);
@@ -402,14 +402,18 @@ export default function ClassLandingPage() {
           phone: formData.phone,
           email: formData.email || undefined,
           message: `Class ${formData.class} inquiry`,
-          source: 'class_landing_page'
+          source: 'class_landing_page',
+          board: formData.board || undefined,
+          stateBoardName: formData.board === 'State Board' && formData.stateBoardName
+            ? formData.stateBoardName
+            : undefined,
         }),
       });
 
       const data = await response.json();
       if (!response.ok) throw new Error(data.message || 'Something went wrong');
 
-      setFormData({ name: '', phone: '', email: '', class: classNumber });
+      setFormData({ name: '', phone: '', email: '', class: classNumber, board: '', stateBoardName: '' });
       setIsSubmitting(false);
       setFormMessage({ type: 'success', text: data.message || 'Thank you! We will contact you soon.' });
     } catch (error: any) {
@@ -689,6 +693,31 @@ export default function ClassLandingPage() {
                       <option value="9">Class 9</option>
                       <option value="10">Class 10</option>
                     </select>
+
+                    <select
+                      name="board"
+                      value={formData.board}
+                      onChange={handleSelectChange}
+                      disabled={isSubmitting}
+                      className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 transition-all disabled:opacity-50"
+                    >
+                      <option value="">Select Board (optional)</option>
+                      <option value="CBSE">CBSE</option>
+                      <option value="ICSE">ICSE</option>
+                      <option value="State Board">State Board</option>
+                    </select>
+
+                    {formData.board === 'State Board' && (
+                      <input
+                        type="text"
+                        name="stateBoardName"
+                        value={formData.stateBoardName}
+                        onChange={handleInputChange}
+                        placeholder="Enter your state board name (optional)"
+                        disabled={isSubmitting}
+                        className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 transition-all disabled:opacity-50"
+                      />
+                    )}
 
                     <button
                       type="submit"

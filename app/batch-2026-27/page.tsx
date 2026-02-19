@@ -447,7 +447,9 @@ export default function BatchLandingPage() {
     name: '',
     phone: '',
     email: '',
-    class: ''
+    class: '',
+    board: '',
+    stateBoardName: ''
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [message, setMessage] = useState({ type: '', text: '' });
@@ -463,6 +465,10 @@ export default function BatchLandingPage() {
         phone: formData.phone,
         email: formData.email || undefined,
         message: `Class ${formData.class} - Batch 2026-27 Landing Page`,
+        board: formData.board || undefined,
+        stateBoardName: formData.board === 'State Board' && formData.stateBoardName 
+          ? formData.stateBoardName 
+          : undefined,
       });
 
       // Redirect to thank you page
@@ -674,6 +680,31 @@ export default function BatchLandingPage() {
                     <option key={cls} value={cls}>Class {cls}</option>
                     ))}
                 </select>
+
+                <select
+                  name="board"
+                  value={formData.board}
+                  onChange={handleChange}
+                  disabled={isSubmitting}
+                  className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 disabled:opacity-50"
+                >
+                  <option value="">Select Board (optional)</option>
+                  <option value="CBSE">CBSE</option>
+                  <option value="ICSE">ICSE</option>
+                  <option value="State Board">State Board</option>
+                </select>
+
+                {formData.board === 'State Board' && (
+                  <input
+                    type="text"
+                    name="stateBoardName"
+                    value={formData.stateBoardName}
+                    onChange={handleChange}
+                    placeholder="Enter your state board name (optional)"
+                    disabled={isSubmitting}
+                    className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 disabled:opacity-50"
+                  />
+                )}
 
                 <button
                     type="submit"

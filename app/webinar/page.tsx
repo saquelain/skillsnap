@@ -39,6 +39,8 @@ interface FormData {
     name: string;
     class: string;
     biggestProblem: string;
+    board: string;
+    stateBoardName: string;
   };
   parent: {
     name: string;
@@ -51,7 +53,7 @@ export default function WebinarPage() {
   const router = useRouter();
   
   const [formData, setFormData] = useState<FormData>({
-    student: { name: '', class: '', biggestProblem: '' },
+    student: { name: '', class: '', biggestProblem: '', board: '', stateBoardName: '' },
     parent: { name: '', phone: '', wantsCounselling: false },
   });
   
@@ -265,6 +267,35 @@ export default function WebinarPage() {
                       <option value="9">Class 9</option>
                       <option value="10">Class 10</option>
                     </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-semibold text-gray-700 mb-2">
+                      Board of Education
+                    </label>
+                    <select
+                      name="board"
+                      value={formData.student.board}
+                      onChange={handleStudentChange}
+                      disabled={isSubmitting}
+                      className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 transition-all disabled:opacity-50"
+                    >
+                      <option value="">Select Board (optional)</option>
+                      <option value="CBSE">CBSE</option>
+                      <option value="ICSE">ICSE</option>
+                      <option value="State Board">State Board</option>
+                    </select>
+                    {formData.student.board === 'State Board' && (
+                      <input
+                        type="text"
+                        name="stateBoardName"
+                        value={formData.student.stateBoardName}
+                        onChange={handleStudentChange}
+                        placeholder="Enter your state board name (optional)"
+                        disabled={isSubmitting}
+                        className="w-full mt-3 px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 transition-all disabled:opacity-50"
+                      />
+                    )}
                   </div>
 
                   <div>

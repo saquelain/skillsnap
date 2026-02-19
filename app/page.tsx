@@ -233,7 +233,7 @@ export default function SkillsnapLanding() {
 
   // ✅ OPTIMIZED: Consolidated form state
   const [formState, setFormState] = useState({
-    data: { name: '', phone: '', email: '', class: '' },
+    data: { name: '', phone: '', email: '', class: '', board: '', stateBoardName: '' },
     isSubmitting: false,
     message: { type: '', text: '' },
     highlightForm: false
@@ -260,7 +260,11 @@ export default function SkillsnapLanding() {
           phone: formState.data.phone,
           email: formState.data.email || undefined,
           message: `Class ${formState.data.class} inquiry`,
-          source: 'contact_form'
+          source: 'contact_form',
+          board: formState.data.board || undefined,
+          stateBoardName: formState.data.board === 'State Board' && formState.data.stateBoardName 
+            ? formState.data.stateBoardName 
+            : undefined,
         }),
       });
 
@@ -269,7 +273,7 @@ export default function SkillsnapLanding() {
       if (!response.ok) throw new Error(data.message || 'Something went wrong');
 
       setFormState({ 
-        data: { name: '', phone: '', email: '', class: '' },
+        data: { name: '', phone: '', email: '', class: '', board: '', stateBoardName: '' },
         isSubmitting: false,
         message: { type: 'success', text: data.message || 'Thank you! We will contact you soon.' },
         highlightForm: false
@@ -493,6 +497,30 @@ export default function SkillsnapLanding() {
                     <option value="9">Class 9</option>
                     <option value="10">Class 10</option>
                   </select>
+                  <select
+                    name="board"
+                    value={formState.data.board}
+                    onChange={handleInputChange}
+                    disabled={formState.isSubmitting}
+                    className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 transition-all disabled:opacity-50"
+                  >
+                    <option value="">Select Board (optional)</option>
+                    <option value="CBSE">CBSE</option>
+                    <option value="ICSE">ICSE</option>
+                    <option value="State Board">State Board</option>
+                  </select>
+
+                  {formState.data.board === 'State Board' && (
+                    <input
+                      type="text"
+                      name="stateBoardName"
+                      value={formState.data.stateBoardName}
+                      onChange={handleInputChange}
+                      placeholder="Enter your state board name (optional)"
+                      disabled={formState.isSubmitting}
+                      className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 transition-all disabled:opacity-50"
+                    />
+                  )}
                   
                   <button 
                     type="submit" 
