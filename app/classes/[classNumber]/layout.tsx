@@ -5,6 +5,16 @@ type Props = {
   params: Promise<{ classNumber: string }>;
 };
 
+export function generateStaticParams() {
+  return [
+    { classNumber: '6' },
+    { classNumber: '7' },
+    { classNumber: '8' },
+    { classNumber: '9' },
+    { classNumber: '10' },
+  ];
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { classNumber } = await params;
   
