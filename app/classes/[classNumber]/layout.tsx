@@ -142,7 +142,7 @@ export default async function ClassLayout({
   params: Promise<{ classNumber: string }>;
 }) {
   const { classNumber } = await params;
-  const resolvedClass = classNumber?.match(/class-(\d+)-/)?.[1] || '6';
+  const resolvedClass = classNumber || '6';
   const seoData = getClassSeoData(resolvedClass);
 
   const faqSchema = {
