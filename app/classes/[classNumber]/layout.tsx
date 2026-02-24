@@ -1,5 +1,4 @@
 import { Metadata } from 'next';
-import { getClassSeoData } from '@/app/classes-seo-data';
 
 type Props = {
   params: Promise<{ classNumber: string }>;
@@ -141,30 +140,5 @@ export default async function ClassLayout({
   children: React.ReactNode;
   params: Promise<{ classNumber: string }>;
 }) {
-  const { classNumber } = await params;
-  const resolvedClass = classNumber || '6';
-  const seoData = getClassSeoData(resolvedClass);
-
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": seoData.faqSchema.map((item) => ({
-      "@type": "Question",
-      "name": item.question,
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": item.answer,
-      },
-    })),
-  };
-
-  return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
-      {children}
-    </>
-  );
+    return <>{children}</>;
 }
