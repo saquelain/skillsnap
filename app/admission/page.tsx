@@ -54,6 +54,7 @@ const INITIAL_FORM_DATA: AdmissionFormData = {
     class: '',
     schoolName: '',
     board: '',
+    phone: '',
   },
   parent: {
     name: '',
@@ -606,6 +607,28 @@ function AdmissionForm() {
                         ))}
                       </div>
                     </div>
+                  </div>
+
+                  {/* Student Mobile Number */}
+                  <div>
+                    <label className="block text-sm font-semibold text-gray-700 mb-2">
+                      Student Mobile Number <span className="text-red-500">*</span>
+                    </label>
+                    <input
+                      type="tel"
+                      name="phone"
+                      value={formData.student.phone}
+                      onChange={handleStudentChange}
+                      required
+                      disabled={isSubmitting}
+                      pattern="[6-9][0-9]{9}"
+                      title="Please enter a valid 10-digit Indian mobile number"
+                      placeholder="Enter student's 10-digit mobile number"
+                      className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all disabled:opacity-50"
+                    />
+                    <p className="text-xs text-gray-500 mt-1">
+                      This will be used for student login via OTP
+                    </p>
                   </div>
                 </div>
               </div>

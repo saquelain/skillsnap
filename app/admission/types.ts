@@ -9,6 +9,7 @@ export interface StudentData {
   class: string;
   schoolName: string;
   board: string;
+  phone: string;
 }
 
 export interface ParentData {
