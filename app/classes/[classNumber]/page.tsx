@@ -138,51 +138,39 @@ const TESTIMONIALS = [
 // ===================================
 // PRICING PLANS DATA
 // ===================================
-const PRICING_PLANS = {
-  basic: {
-    id: 'basic',
-    name: 'Basic Learning',
-    price: 7999,
-    originalPrice: 12999,
-    discount: '38% OFF',
-    features: [
-      'English, Maths, Science',
-      'Weekly & Monthly Tests',
-      'On-Time Helpdesk Support',
-      'Class Notes & Materials'
-    ]
-  },
+const PLAN_PRICE_TABLE = {
   advanced: {
-    id: 'advanced',
-    name: 'Advanced Learning',
-    price: 17999,
-    originalPrice: 29999,
-    discount: '40% OFF',
-    features: [
-      'All Basic features',
-      'Social Studies included (4 subjects)',
-      'Daily Tests',
-      'Downloadable Study Materials',
-      '24×7 Doubt Support',
-      'Career Counselling (Every 6 months)'
-    ]
+    '6-8': {
+      full: { amount: 22999, originalAmount: 44999 },
+      partial: { amount: 26999, originalAmount: 44999 },
+    },
+    '9-10': {
+      full: { amount: 26999, originalAmount: 44999 },
+      partial: { amount: 29999, originalAmount: 44999 },
+    },
   },
   elite: {
-    id: 'elite',
-    name: 'Elite Learning',
-    price: 23999,
-    originalPrice: 39999,
-    discount: '40% OFF',
-    badge: '⭐ Best Value',
-    features: [
-      'All Advanced features',
-      'Coding & Future Tech Skills',
-      'Premium Notes & Materials',
-      'Career Counselling (Every 3 months)',
-      'Parent Dashboard & Live App',
-      '🎁 Life Skills Bundle FREE (₹34,000 value)'
-    ]
-  }
+    '6-8': {
+      full: { amount: 31999, originalAmount: 59999 },
+      partial: { amount: 35999, originalAmount: 59999 },
+    },
+    '9-10': {
+      full: { amount: 34999, originalAmount: 64999 },
+      partial: { amount: 38999, originalAmount: 64999 },
+    },
+  },
+};
+
+const getClassGroup = (cn: string) =>
+  ['6', '7', '8'].includes(cn) ? '6-8' : '9-10';
+
+const getPlanPrice = (
+  plan: 'advanced' | 'elite',
+  cn: string,
+  paymentType: 'full' | 'partial'
+) => {
+  const group = getClassGroup(cn);
+  return PLAN_PRICE_TABLE[plan][group][paymentType];
 };
 
 // ===================================
@@ -1000,157 +988,159 @@ export default function ClassLandingPage() {
       </section>
 
       {/* Pricing Plans Section */}
-      <section className="py-20 bg-white">
+        <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center mb-12">
+            <div className="text-center mb-12">
             <FadeIn>
-              <h2 className="text-3xl lg:text-4xl font-bold text-blue-950 mb-4">
+                <h2 className="text-3xl lg:text-4xl font-bold text-blue-950 mb-4">
                 Our Prices
-              </h2>
-              <p className="text-xl text-gray-600">Choose the perfect plan for your child</p>
+                </h2>
+                <p className="text-xl text-gray-600">Choose the perfect plan for your child</p>
             </FadeIn>
-          </div>
+            </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            {/* Basic Plan */}
-            <FadeIn delay={0}>
-              <div className="bg-white rounded-2xl shadow-md border border-gray-200 overflow-hidden hover:shadow-lg transition-all">
-                <div className="p-8">
-                  <h3 className="text-xl font-bold text-gray-900 mb-2">{PRICING_PLANS.basic.name}</h3>
-                  <p className="text-sm text-gray-500 mb-6">Perfect start for academics</p>
-                  
-                  <div className="mb-6">
-                    <div className="flex items-baseline gap-2">
-                      <span className="text-4xl font-extrabold text-blue-950">₹{PRICING_PLANS.basic.price.toLocaleString()}</span>
-                      <span className="text-gray-400 text-sm">/year</span>
-                    </div>
-                    <div className="flex items-center gap-2 mt-2">
-                      <span className="text-gray-400 line-through text-sm">₹{PRICING_PLANS.basic.originalPrice.toLocaleString()}</span>
-                      <span className="bg-green-100 text-green-700 text-xs font-bold px-2 py-0.5 rounded-full">{PRICING_PLANS.basic.discount}</span>
-                    </div>
-                  </div>
-
-                  <Link
-                    href={`/admission?plan=basic&class=${classNumber}`}
-                    className="block w-full text-center py-3 mb-6 rounded-xl font-bold text-gray-700 bg-gray-100 hover:bg-gray-200 transition-colors"
-                  >
-                    Enroll Now
-                  </Link>
-
-                  <div className="border-t border-gray-100 pt-6">
-                    <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-4">What's included</p>
-                    <ul className="space-y-3">
-                      {PRICING_PLANS.basic.features.map((feature, i) => (
-                        <li key={i} className="flex items-start gap-2.5 text-sm text-gray-700">
-                          <CheckCircle size={16} className="text-green-500 mt-0.5 shrink-0" />
-                          <span>{feature}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </FadeIn>
+            <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
 
             {/* Advanced Plan */}
-            <FadeIn delay={0.1}>
-              <div className="bg-white rounded-2xl shadow-md border border-gray-200 overflow-hidden hover:shadow-lg transition-all">
+            <FadeIn delay={0}>
+                <div className="bg-white rounded-2xl shadow-md border border-gray-200 overflow-hidden hover:shadow-lg transition-all">
                 <div className="p-8">
-                  <h3 className="text-xl font-bold text-gray-900 mb-2">{PRICING_PLANS.advanced.name}</h3>
-                  <p className="text-sm text-gray-500 mb-6">Complete academic support</p>
-                  
-                  <div className="mb-6">
+                    <h3 className="text-xl font-bold text-gray-900 mb-1">Advanced Learning</h3>
+                    <p className="text-sm text-gray-500 mb-6">Complete Academics + Life Skills</p>
+
+                    <div className="mb-6">
+                    <p className="text-xs text-gray-400 mb-1">Starting from</p>
                     <div className="flex items-baseline gap-2">
-                      <span className="text-4xl font-extrabold text-blue-950">₹{PRICING_PLANS.advanced.price.toLocaleString()}</span>
-                      <span className="text-gray-400 text-sm">/year</span>
+                        <span className="text-4xl font-extrabold text-blue-950">
+                        ₹{getPlanPrice('advanced', classNumber, 'full').amount.toLocaleString()}
+                        </span>
+                        <span className="text-gray-400 text-sm">/year</span>
                     </div>
                     <div className="flex items-center gap-2 mt-2">
-                      <span className="text-gray-400 line-through text-sm">₹{PRICING_PLANS.advanced.originalPrice.toLocaleString()}</span>
-                      <span className="bg-green-100 text-green-700 text-xs font-bold px-2 py-0.5 rounded-full">{PRICING_PLANS.advanced.discount}</span>
+                        <span className="text-gray-400 line-through text-sm">
+                        ₹{getPlanPrice('advanced', classNumber, 'full').originalAmount.toLocaleString()}
+                        </span>
+                        <span className="bg-green-100 text-green-700 text-xs font-bold px-2 py-0.5 rounded-full">
+                        {Math.round((1 - getPlanPrice('advanced', classNumber, 'full').amount / getPlanPrice('advanced', classNumber, 'full').originalAmount) * 100)}% OFF
+                        </span>
                     </div>
-                  </div>
+                    <p className="text-xs text-gray-500 mt-2">Easy Pay option available</p>
+                    <p className="text-xs text-blue-500 mt-1">* Price varies by class (6–8 or 9–10)</p>
+                    </div>
 
-                  <Link
+                    <Link
                     href={`/admission?plan=advanced&class=${classNumber}`}
                     className="block w-full text-center py-3 mb-6 rounded-xl font-bold text-gray-700 bg-gray-100 hover:bg-gray-200 transition-colors"
-                  >
+                    >
                     Enroll Now
-                  </Link>
+                    </Link>
 
-                  <div className="border-t border-gray-100 pt-6">
-                    <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-4">Everything in Basic, plus</p>
+                    <div className="border-t border-gray-100 pt-6">
+                    <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-4">What&apos;s included</p>
                     <ul className="space-y-3">
-                      {PRICING_PLANS.advanced.features.map((feature, i) => (
+                        {[
+                        'English, Maths, Science & Social Studies',
+                        'Daily, Weekly & Monthly Tests',
+                        'Downloadable Notes & Study Materials',
+                        '24×7 Helpdesk Support',
+                        'Career Counselling (Every 6 months)',
+                        'Life Skills Growth Bundle',
+                        'Customized Welcome Kit',
+                        'Revision Module — Handwritten Notes, Key Notes, Mock Tests & Sample Papers',
+                        ].map((feature, i) => (
                         <li key={i} className="flex items-start gap-2.5 text-sm text-gray-700">
-                          <CheckCircle size={16} className="text-green-500 mt-0.5 shrink-0" />
-                          <span>{feature}</span>
+                            <CheckCircle size={16} className="text-green-500 mt-0.5 shrink-0" />
+                            <span>{feature}</span>
                         </li>
-                      ))}
+                        ))}
                     </ul>
-                  </div>
+                    </div>
                 </div>
-              </div>
+                </div>
             </FadeIn>
 
-            {/* Elite Plan (Recommended) */}
-            <FadeIn delay={0.2}>
-              <div className="bg-white rounded-2xl shadow-xl border-2 border-orange-400 overflow-hidden relative">
+            {/* Elite Plan */}
+            <FadeIn delay={0.1}>
+                <div className="bg-white rounded-2xl shadow-xl border-2 border-orange-400 overflow-hidden relative">
                 <div className="bg-gradient-to-r from-orange-600 to-amber-500 text-white text-center py-2.5 font-bold text-sm tracking-wide">
-                  {PRICING_PLANS.elite.badge}
+                    ⭐ Best Value — Most Popular
                 </div>
-                
+
                 <div className="p-8">
-                  <h3 className="text-xl font-bold text-gray-900 mb-2">{PRICING_PLANS.elite.name}</h3>
-                  <p className="text-sm text-gray-500 mb-6">Complete learning + future skills</p>
-                  
-                  <div className="mb-6">
+                    <h3 className="text-xl font-bold text-gray-900 mb-1">Elite Learning</h3>
+                    <p className="text-sm text-gray-500 mb-6">Academics + Life Skills + Coding</p>
+
+                    <div className="mb-6">
+                    <p className="text-xs text-gray-400 mb-1">Starting from</p>
                     <div className="flex items-baseline gap-2">
-                      <span className="text-4xl font-extrabold text-blue-950">₹{PRICING_PLANS.elite.price.toLocaleString()}</span>
-                      <span className="text-gray-400 text-sm">/year</span>
+                        <span className="text-4xl font-extrabold text-blue-950">
+                        ₹{getPlanPrice('elite', classNumber, 'full').amount.toLocaleString()}
+                        </span>
+                        <span className="text-gray-400 text-sm">/year</span>
                     </div>
                     <div className="flex items-center gap-2 mt-2">
-                      <span className="text-gray-400 line-through text-sm">₹{PRICING_PLANS.elite.originalPrice.toLocaleString()}</span>
-                      <span className="bg-green-100 text-green-700 text-xs font-bold px-2 py-0.5 rounded-full">{PRICING_PLANS.elite.discount}</span>
+                        <span className="text-gray-400 line-through text-sm">
+                        ₹{getPlanPrice('elite', classNumber, 'full').originalAmount.toLocaleString()}
+                        </span>
+                        <span className="bg-green-100 text-green-700 text-xs font-bold px-2 py-0.5 rounded-full">
+                        {Math.round((1 - getPlanPrice('elite', classNumber, 'full').amount / getPlanPrice('elite', classNumber, 'full').originalAmount) * 100)}% OFF
+                        </span>
                     </div>
-                  </div>
+                    <p className="text-xs text-gray-500 mt-2">Easy Pay option available</p>
+                    <p className="text-xs text-blue-500 mt-1">* Price varies by class (6–8 or 9–10)</p>
+                    </div>
 
-                  <Link
+                    <Link
                     href={`/admission?plan=elite&class=${classNumber}`}
-                    className="block w-full text-center py-3 mb-6 rounded-xl font-bold text-white bg-gradient-to-r from-orange-600 to-amber-500 hover:shadow-lg transition-all"
-                  >
+                    className="block w-full text-center py-3 mb-4 rounded-xl font-bold text-white bg-gradient-to-r from-orange-600 to-amber-500 hover:shadow-lg transition-all"
+                    >
                     Enroll Now
-                  </Link>
+                    </Link>
 
-                  <div className="border-t border-orange-100 pt-6 bg-orange-50/30">
+                    <div className="bg-purple-50 border border-purple-200 rounded-lg px-4 py-2.5 flex items-center gap-2 mb-6">
+                    <span className="text-lg">🎁</span>
+                    <span className="text-xs font-semibold text-purple-700">Life Skills + Coding Bundle included FREE</span>
+                    </div>
+
+                    <div className="border-t border-orange-100 pt-6 bg-orange-50/30">
                     <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-4">Everything in Advanced, plus</p>
                     <ul className="space-y-3">
-                      {PRICING_PLANS.elite.features.map((feature, i) => (
+                        {[
+                        'Coding & Future Tech Skills',
+                        'Premium Notes & Special Materials',
+                        'Career Counselling (Every 3 months)',
+                        'Parent Dashboard (Daily Insights)',
+                        'Parent Live Tracking App',
+                        'Customized Welcome Kit',
+                        'Revision Module — Handwritten Notes, Key Notes, Mock Tests & Sample Papers',
+                        ].map((feature, i) => (
                         <li key={i} className="flex items-start gap-2.5 text-sm text-gray-700">
-                          <CheckCircle size={16} className="text-orange-500 mt-0.5 shrink-0" />
-                          <span>{feature}</span>
+                            <CheckCircle size={16} className="text-orange-500 mt-0.5 shrink-0" />
+                            <span>{feature}</span>
                         </li>
-                      ))}
+                        ))}
                     </ul>
-                  </div>
+                    </div>
                 </div>
-              </div>
+                </div>
             </FadeIn>
-          </div>
 
-          {/* CTA below pricing */}
-          <FadeIn delay={0.3}>
+            </div>
+
+            {/* CTA below pricing */}
+            <FadeIn delay={0.3}>
             <div className="text-center mt-12">
-              <p className="text-gray-600 mb-4">Not sure which plan is right? Let us help!</p>
-              <Link
+                <p className="text-gray-600 mb-4">Not sure which plan is right? Let us help!</p>
+                <Link
                 href={`/classes/class-${classNumber}-cbse-online-tuition#contact-form`}
                 className="inline-flex items-center gap-2 text-orange-600 font-bold hover:text-orange-700 transition-colors"
-              >
+                >
                 Talk to Our Expert <ArrowRight size={18} />
-              </Link>
+                </Link>
             </div>
-          </FadeIn>
+            </FadeIn>
         </div>
-      </section>
+        </section>
 
       {/* Testimonials Section */}
       <section className="py-20 bg-gray-50">
@@ -1206,8 +1196,8 @@ export default function ClassLandingPage() {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
               <div className="text-center">
                 <p className="text-orange-200 text-sm mb-1">Starting from</p>
-                <p className="text-4xl font-bold">₹{PRICING_PLANS.basic.price.toLocaleString()}/-</p>
-                <p className="text-orange-200 text-sm">Multiple plans available</p>
+                <p className="text-4xl font-bold">₹{getPlanPrice('advanced', classNumber, 'full').amount.toLocaleString()}/-</p>
+                <p className="text-orange-200 text-sm">Advanced & Elite plans available</p>
               </div>
             </div>
 
