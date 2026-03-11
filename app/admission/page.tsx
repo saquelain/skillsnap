@@ -134,9 +134,10 @@ function AdmissionForm() {
   const getPlanPrice = (planType: string, studentClass: string, paymentType: string) => {
     if (planType === 'lifeskills') return { amount: 15300, originalAmount: 34000 };
     if (planType === 'coding') return { amount: 9999, originalAmount: 17999 };
-    if (!PLAN_PRICE_TABLE[planType]) return null;
+    const table = PLAN_PRICE_TABLE[planType as keyof typeof PLAN_PRICE_TABLE];
+    if (!table) return null;
     const classGroup = studentClass ? getClassGroup(studentClass) : '6-8';
-    return PLAN_PRICE_TABLE[planType][classGroup]?.[paymentType] || null;
+    return (table as any)[classGroup]?.[paymentType] || null;
   };
   
   // Form State
