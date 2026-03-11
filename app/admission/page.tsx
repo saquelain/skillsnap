@@ -94,7 +94,7 @@ const FadeIn = ({ children, delay = 0 }: { children: React.ReactNode; delay?: nu
 function AdmissionForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const urlPlan = (searchParams?.get('plan') || 'elite') as 'basic' | 'advanced' | 'elite' | 'lifeskills' | 'coding';
+  const urlPlan = (searchParams?.get('plan') || 'elite') as 'advanced' | 'elite' | 'lifeskills' | 'coding';
   
   // Plan configurations
   const PLAN_CONFIG = {
@@ -153,7 +153,6 @@ function AdmissionForm() {
   // UI State
   const [submitStep, setSubmitStep] = useState<SubmitStep>('idle');
   const [message, setMessage] = useState<FormMessage>({ type: '', text: '' });
-  const selectedPlanConfig = PLAN_CONFIG[formData.planType];
 
   // =====================================
   // Form Handlers
