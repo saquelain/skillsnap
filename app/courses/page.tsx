@@ -21,38 +21,15 @@ import {
 } from 'lucide-react';
 
 const PLANS = {
-  basic: {
-    id: 'basic',
-    name: 'Basic Learning',
-    price: 7999,
-    originalPrice: 12999,
-    discount: '38% OFF',
-    tagline: 'Perfect Start for Academic Excellence',
-    color: 'blue',
-    features: {
-      subjects: ['English', 'Maths', 'Science'],
-      dailyTests: false,
-      weeklyTests: true,
-      monthlyTests: true,
-      downloadableNotes: false,
-      premiumNotes: false,
-      futureTechSkills: false,
-      helpdesk: 'On-Time',
-      helpdesk247: false,
-      careerCounselling: false,
-      parentDashboard: false,
-      parentApp: false,
-    },
-    emi: 'Emi Options available upto 12 months',
-  },
   advanced: {
     id: 'advanced',
     name: 'Advanced Learning',
-    price: 17999,
-    originalPrice: 29999,
-    discount: '40% OFF',
-    tagline: 'Complete Academic Support',
+    startingFrom: 22999,
+    originalPrice: 44999,
+    discount: '49% OFF',
+    tagline: 'Complete Academics + Life Skills',
     color: 'purple',
+    installment: { amount: 5400, months: 5 },
     features: {
       subjects: ['English', 'Maths', 'Science', 'Social Studies'],
       dailyTests: true,
@@ -67,18 +44,18 @@ const PLANS = {
       parentDashboard: false,
       parentApp: false,
     },
-    emi: 'Emi Options available upto 12 months',
   },
   elite: {
     id: 'elite',
     name: 'Elite Learning',
-    price: 23999,
-    originalPrice: 39999,
-    discount: '40% OFF',
+    startingFrom: 31999,
+    originalPrice: 59999,
+    discount: '47% OFF',
     badge: 'Best Value',
     recommended: true,
-    tagline: 'Complete Learning + Future Skills',
+    tagline: 'Academics + Life Skills + Coding',
     color: 'orange',
+    installment: { amount: 6000, months: 5 },
     features: {
       subjects: ['English', 'Maths', 'Science', 'Social Studies', 'Coding'],
       dailyTests: true,
@@ -93,7 +70,6 @@ const PLANS = {
       parentDashboard: true,
       parentApp: true,
     },
-    emi: 'No-cost EMI up to 12 months',
   },
 };
 
@@ -234,7 +210,6 @@ export default function CoursesPage() {
   const [selectedPlan, setSelectedPlan] = useState<string>('elite');
   const [selectedLifeSkill, setSelectedLifeSkill] = useState<number | null>(null);
   const { timeRemaining, isLoading } = useBatchTimer();
-  const [billingPeriod, setBillingPeriod] = useState<'monthly' | 'annual'>('monthly');
 
   const renderFeatureValue = (plan: typeof PLANS.basic | typeof PLANS.advanced | typeof PLANS.elite, feature: typeof COMPARISON_FEATURES[0]) => {
     const value = plan.features[feature.key as keyof typeof plan.features];
@@ -260,13 +235,6 @@ export default function CoursesPage() {
     }
 
     return <X size={20} className="text-gray-300 mx-auto" />;
-  };
-
-  const getDisplayPrice = (annualPrice: number) => {
-    if (billingPeriod === 'monthly') {
-      return Math.round(annualPrice / 12);
-    }
-    return annualPrice;
   };
 
   return (
@@ -324,119 +292,30 @@ export default function CoursesPage() {
       {/* Pricing Plans with Inline Features */}
       <section className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-6">
-          {/* Billing Toggle */}
-          <div className="flex justify-center mb-8">
-            <div className="inline-flex items-center bg-white rounded-full p-1.5 shadow-md border border-gray-200">
-              <button
-                onClick={() => setBillingPeriod('monthly')}
-                className={`px-6 py-2.5 rounded-full font-semibold text-sm transition-all ${
-                  billingPeriod === 'monthly'
-                    ? 'bg-gradient-to-r from-orange-600 to-amber-500 text-white shadow-md'
-                    : 'text-gray-600 hover:text-gray-900'
-                }`}
-              >
-                Monthly
-              </button>
-              <button
-                onClick={() => setBillingPeriod('annual')}
-                className={`px-6 py-2.5 rounded-full font-semibold text-sm transition-all ${
-                  billingPeriod === 'annual'
-                    ? 'bg-gradient-to-r from-orange-600 to-amber-500 text-white shadow-md'
-                    : 'text-gray-600 hover:text-gray-900'
-                }`}
-              >
-                Annual
-              </button>
-            </div>
-          </div>
-          <div className="grid md:grid-cols-3 gap-6 lg:gap-8 items-start">
-            
-            {/* Basic Plan */}
-            <FadeIn delay={0}>
-              <div className="bg-white rounded-2xl shadow-md border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow">
-                <div className="p-8">
-                  <h3 className="text-xl font-bold text-gray-900">{PLANS.basic.name}</h3>
-                  <p className="text-sm text-gray-500 mt-1">{PLANS.basic.tagline}</p>
-                  
-                  <div className="mt-6 mb-2">
-                    <div className="flex items-baseline gap-1.5">
-                      <span className="text-4xl font-extrabold text-blue-950">
-                        ₹{getDisplayPrice(PLANS.basic.price).toLocaleString()}
-                      </span>
-                      <span className="text-gray-400 text-sm">
-                        /{billingPeriod === 'monthly' ? 'month' : 'year'}
-                      </span>
-                    </div>
-                    {billingPeriod === 'annual' && (
-                      <div className="flex items-center gap-2 mt-1.5">
-                        <span className="text-gray-400 line-through text-sm">₹{PLANS.basic.originalPrice.toLocaleString()}</span>
-                        <span className="bg-green-100 text-green-700 text-xs font-bold px-2 py-0.5 rounded-full">{PLANS.basic.discount}</span>
-                      </div>
-                    )}
-                    {billingPeriod === 'monthly' && (
-                      <p className="text-xs text-gray-500 mt-1.5">Billed annually at ₹{PLANS.basic.price.toLocaleString()}</p>
-                    )}
-                    {billingPeriod === 'annual' && (
-                      <p className="text-xs text-gray-400 mt-2">{PLANS.basic.emi}</p>
-                    )}
-                  </div>
-
-                  <Link
-                    href="/admission?plan=basic"
-                    className="block w-full text-center py-3 mt-6 rounded-xl font-bold text-gray-700 bg-gray-100 hover:bg-gray-200 transition-colors"
-                  >
-                    Enroll Now
-                  </Link>
-                </div>
-
-                {/* Features */}
-                <div className="border-t border-gray-100 px-8 py-6">
-                  <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-4">What&apos;s included</p>
-                  <ul className="space-y-3">
-                    {[
-                      'English, Maths & Science',
-                      'Weekly Tests',
-                      'Monthly Tests',
-                      'On-Time Helpdesk Support',
-                    ].map((feature, i) => (
-                      <li key={i} className="flex items-start gap-2.5 text-sm text-gray-700">
-                        <CheckCircle size={16} className="text-green-500 mt-0.5 shrink-0" />
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </FadeIn>
-
+          <div className="grid md:grid-cols-2 gap-6 lg:gap-8 items-start max-w-4xl mx-auto">
             {/* Advanced Plan */}
-            <FadeIn delay={0.1}>
+            <FadeIn delay={0}>
               <div className="bg-white rounded-2xl shadow-md border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow">
                 <div className="p-8">
                   <h3 className="text-xl font-bold text-gray-900">{PLANS.advanced.name}</h3>
                   <p className="text-sm text-gray-500 mt-1">{PLANS.advanced.tagline}</p>
-                  
+
                   <div className="mt-6 mb-2">
+                    <p className="text-xs text-gray-400 mb-1">Starting from</p>
                     <div className="flex items-baseline gap-1.5">
                       <span className="text-4xl font-extrabold text-blue-950">
-                        ₹{getDisplayPrice(PLANS.advanced.price).toLocaleString()}
+                        ₹{PLANS.advanced.startingFrom.toLocaleString()}
                       </span>
-                      <span className="text-gray-400 text-sm">
-                        /{billingPeriod === 'monthly' ? 'month' : 'year'}
-                      </span>
+                      <span className="text-gray-400 text-sm">/year</span>
                     </div>
-                    {billingPeriod === 'annual' && (
-                      <div className="flex items-center gap-2 mt-1.5">
-                        <span className="text-gray-400 line-through text-sm">₹{PLANS.advanced.originalPrice.toLocaleString()}</span>
-                        <span className="bg-green-100 text-green-700 text-xs font-bold px-2 py-0.5 rounded-full">{PLANS.advanced.discount}</span>
-                      </div>
-                    )}
-                    {billingPeriod === 'monthly' && (
-                      <p className="text-xs text-gray-500 mt-1.5">Billed annually at ₹{PLANS.advanced.price.toLocaleString()}</p>
-                    )}
-                    {billingPeriod === 'annual' && (
-                      <p className="text-xs text-gray-400 mt-2">{PLANS.advanced.emi}</p>
-                    )}
+                    <div className="flex items-center gap-2 mt-1.5">
+                      <span className="text-gray-400 line-through text-sm">₹{PLANS.advanced.originalPrice.toLocaleString()}</span>
+                      <span className="bg-green-100 text-green-700 text-xs font-bold px-2 py-0.5 rounded-full">{PLANS.advanced.discount}</span>
+                    </div>
+                    <p className="text-xs text-gray-500 mt-2">
+                      Easy Pay option available
+                    </p>
+                    <p className="text-xs text-blue-500 mt-1">* Price varies by class (6–8 or 9–10)</p>
                   </div>
 
                   <Link
@@ -447,16 +326,16 @@ export default function CoursesPage() {
                   </Link>
                 </div>
 
-                {/* Features */}
                 <div className="border-t border-gray-100 px-8 py-6">
-                  <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-4">Everything in Basic, plus</p>
+                  <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-4">What&apos;s included</p>
                   <ul className="space-y-3">
                     {[
-                      'Social Studies added (4 subjects)',
-                      'Daily Tests',
+                      'English, Maths, Science & Social Studies',
+                      'Daily, Weekly & Monthly Tests',
                       'Downloadable Notes & Study Materials',
                       '24×7 Helpdesk Support',
                       'Career Counselling (Every 6 months)',
+                      'Life Skills Growth Bundle',
                     ].map((feature, i) => (
                       <li key={i} className="flex items-start gap-2.5 text-sm text-gray-700">
                         <CheckCircle size={16} className="text-green-500 mt-0.5 shrink-0" />
@@ -468,38 +347,33 @@ export default function CoursesPage() {
               </div>
             </FadeIn>
 
-            {/* Elite Plan (Recommended) */}
-            <FadeIn delay={0.2}>
+            {/* Elite Plan */}
+            <FadeIn delay={0.1}>
               <div className="bg-white rounded-2xl shadow-xl border-2 border-orange-400 overflow-hidden relative">
                 <div className="bg-gradient-to-r from-orange-600 to-amber-500 text-white text-center py-2.5 font-bold text-sm tracking-wide">
                   ⭐ Best Value — Most Popular
                 </div>
-                
+
                 <div className="p-8">
                   <h3 className="text-xl font-bold text-gray-900">{PLANS.elite.name}</h3>
                   <p className="text-sm text-gray-500 mt-1">{PLANS.elite.tagline}</p>
-                  
+
                   <div className="mt-6 mb-2">
+                    <p className="text-xs text-gray-400 mb-1">Starting from</p>
                     <div className="flex items-baseline gap-1.5">
                       <span className="text-4xl font-extrabold text-blue-950">
-                        ₹{getDisplayPrice(PLANS.elite.price).toLocaleString()}
+                        ₹{PLANS.elite.startingFrom.toLocaleString()}
                       </span>
-                      <span className="text-gray-400 text-sm">
-                        /{billingPeriod === 'monthly' ? 'month' : 'year'}
-                      </span>
+                      <span className="text-gray-400 text-sm">/year</span>
                     </div>
-                    {billingPeriod === 'annual' && (
-                      <div className="flex items-center gap-2 mt-1.5">
-                        <span className="text-gray-400 line-through text-sm">₹{PLANS.elite.originalPrice.toLocaleString()}</span>
-                        <span className="bg-green-100 text-green-700 text-xs font-bold px-2 py-0.5 rounded-full">{PLANS.elite.discount}</span>
-                      </div>
-                    )}
-                    {billingPeriod === 'monthly' && (
-                      <p className="text-xs text-gray-500 mt-1.5">Billed annually at ₹{PLANS.elite.price.toLocaleString()}</p>
-                    )}
-                    {billingPeriod === 'annual' && (
-                      <p className="text-xs text-gray-600 font-bold mt-2">{PLANS.elite.emi}</p>
-                    )}
+                    <div className="flex items-center gap-2 mt-1.5">
+                      <span className="text-gray-400 line-through text-sm">₹{PLANS.elite.originalPrice.toLocaleString()}</span>
+                      <span className="bg-green-100 text-green-700 text-xs font-bold px-2 py-0.5 rounded-full">{PLANS.elite.discount}</span>
+                    </div>
+                    <p className="text-xs text-gray-600 font-semibold mt-2">
+                      Easy Pay option available
+                    </p>
+                    <p className="text-xs text-blue-500 mt-1">* Price varies by class (6–8 or 9–10)</p>
                   </div>
 
                   <Link
@@ -509,14 +383,12 @@ export default function CoursesPage() {
                     Enroll Now
                   </Link>
 
-                  {/* Free Life Skills Badge */}
                   <div className="mt-4 bg-purple-50 border border-purple-200 rounded-lg px-4 py-2.5 flex items-center gap-2">
                     <span className="text-lg">🎁</span>
-                    <span className="text-xs font-semibold text-purple-700">Life Skills Bundle (₹34,000 value) FREE</span>
+                    <span className="text-xs font-semibold text-purple-700">Life Skills + Coding Bundle included FREE</span>
                   </div>
                 </div>
 
-                {/* Features */}
                 <div className="border-t border-orange-100 px-8 py-6 bg-orange-50/30">
                   <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-4">Everything in Advanced, plus</p>
                   <ul className="space-y-3">
@@ -526,7 +398,6 @@ export default function CoursesPage() {
                       'Career Counselling (Every 3 months)',
                       'Parent Dashboard (Daily Insights)',
                       'Parent Live Tracking App',
-                      'Life Skills Growth Bundle (8 categories)',
                     ].map((feature, i) => (
                       <li key={i} className="flex items-start gap-2.5 text-sm text-gray-700">
                         <CheckCircle size={16} className="text-orange-500 mt-0.5 shrink-0" />

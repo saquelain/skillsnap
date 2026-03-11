@@ -98,11 +98,45 @@ function AdmissionForm() {
   
   // Plan configurations
   const PLAN_CONFIG = {
-    basic: { name: 'Basic Learning', price: 7999, originalPrice: 12999 },
-    advanced: { name: 'Advanced Learning', price: 17999, originalPrice: 29999 },
-    elite: { name: 'Elite Learning', price: 23999, originalPrice: 39999 },
-    lifeskills: { name: 'Life Skills Growth Bundle', price: 15300, originalPrice: 34000 },
-    coding: { name: 'Web Development & Digital Creation', price: 9999, originalPrice: 17999 },
+    advanced: { name: 'Advanced Learning', fixedPrice: null, originalPrice: null },
+    elite: { name: 'Elite Learning', fixedPrice: null, originalPrice: null },
+    lifeskills: { name: 'Life Skills Growth Bundle', fixedPrice: 15300, originalPrice: 34000 },
+    coding: { name: 'Web Development & Digital Creation', fixedPrice: 9999, originalPrice: 17999 },
+  };
+
+  const PLAN_PRICE_TABLE = {
+    advanced: {
+      '6-8': {
+        full: { amount: 22999, originalAmount: 44999 },
+        partial: { amount: 26999, originalAmount: 44999, installment: 5400, installmentMonths: 5 },
+      },
+      '9-10': {
+        full: { amount: 26999, originalAmount: 44999 },
+        partial: { amount: 29999, originalAmount: 44999, installment: 5400, installmentMonths: 5 },
+      },
+    },
+    elite: {
+      '6-8': {
+        full: { amount: 31999, originalAmount: 59999 },
+        partial: { amount: 35999, originalAmount: 59999, installment: 6000, installmentMonths: 5 },
+      },
+      '9-10': {
+        full: { amount: 34999, originalAmount: 64999 },
+        partial: { amount: 38999, originalAmount: 64999, installment: 6000, installmentMonths: 5 },
+      },
+    },
+  };
+
+  const getClassGroup = (studentClass: string) => {
+    return ['6', '7', '8'].includes(studentClass) ? '6-8' : '9-10';
+  };
+
+  const getPlanPrice = (planType: string, studentClass: string, paymentType: string) => {
+    if (planType === 'lifeskills') return { amount: 15300, originalAmount: 34000 };
+    if (planType === 'coding') return { amount: 9999, originalAmount: 17999 };
+    if (!PLAN_PRICE_TABLE[planType]) return null;
+    const classGroup = studentClass ? getClassGroup(studentClass) : '6-8';
+    return PLAN_PRICE_TABLE[planType][classGroup]?.[paymentType] || null;
   };
   
   // Form State
@@ -111,6 +145,9 @@ function AdmissionForm() {
     planType: urlPlan,
   });
   const [whatsappSame, setWhatsappSame] = useState(true);
+  const [paymentType, setPaymentType] = useState<'full' | 'partial'>('full');
+  const currentPriceInfo = getPlanPrice(formData.planType, formData.student.class, paymentType);
+  const isClassBasedPlan = formData.planType === 'advanced' || formData.planType === 'elite';
   
   // UI State
   const [submitStep, setSubmitStep] = useState<SubmitStep>('idle');
@@ -174,6 +211,7 @@ function AdmissionForm() {
     // Prepare data - if whatsapp same, use parent phone
     const submitData = {
       ...formData,
+      paymentType,
       parent: {
         ...formData.parent,
         whatsappPhone: whatsappSame ? formData.parent.phone : formData.parent.whatsappPhone,
@@ -318,7 +356,7 @@ function AdmissionForm() {
       case 'verifying':
         return 'Verifying Payment...';
       default:
-        return `Submit & Pay ₹${selectedPlanConfig.price.toLocaleString()}`;
+        return `Submit & Pay ₹${currentPriceInfo?.amount.toLocaleString() || '...'}`;
     }
   };
 
@@ -382,6 +420,7 @@ function AdmissionForm() {
           {/* Pricing Banner */}
           <FadeIn delay={0.4}>
             <div className="bg-gradient-to-r from-blue-950 to-blue-800 text-white px-8 py-6 rounded-2xl shadow-xl max-w-3xl mx-auto">
+              
               {/* Plan Selection */}
               <div className="mb-6">
                 <p className="text-blue-200 text-sm mb-3 text-center">Select Your Plan</p>
@@ -390,7 +429,10 @@ function AdmissionForm() {
                     <button
                       key={key}
                       type="button"
-                      onClick={() => setFormData(prev => ({ ...prev, planType: key as any }))}
+                      onClick={() => {
+                        setFormData(prev => ({ ...prev, planType: key as any }));
+                        setPaymentType('full');
+                      }}
                       className={`p-4 rounded-xl transition-all ${
                         formData.planType === key
                           ? 'bg-orange-500 text-white shadow-lg scale-105'
@@ -398,7 +440,6 @@ function AdmissionForm() {
                       }`}
                     >
                       <div className="font-bold text-sm">{config.name}</div>
-                      <div className="text-xs mt-1">₹{config.price.toLocaleString()}</div>
                       {key === 'elite' && (
                         <div className="text-xs mt-1 bg-yellow-400 text-blue-900 px-2 py-0.5 rounded">Best Value</div>
                       )}
@@ -406,38 +447,91 @@ function AdmissionForm() {
                   ))}
                 </div>
               </div>
-              
-              {/* Pricing Row */}
-              <div className="flex items-center justify-center gap-4 mb-4">
-                <div className="text-left">
-                  <p className="text-blue-200 text-sm line-through">₹{selectedPlanConfig.originalPrice.toLocaleString()}/-</p>
-                  <p className="text-3xl font-bold">₹{selectedPlanConfig.price.toLocaleString()}/-</p>
-                </div>
-                <div className="h-12 w-px bg-blue-700"></div>
-                <div className="text-left">
-                  <p className="text-orange-300 font-bold text-sm">LIMITED TIME OFFER</p>
-                  <p className="text-blue-200 text-xs">
-                    {Math.round((1 - selectedPlanConfig.price / selectedPlanConfig.originalPrice) * 100)}% OFF
-                  </p>
-                </div>
-              </div>
-              
-              {/* EMI Options */}
-              <div className="border-t border-blue-700 pt-4 text-center">
-                <p className="text-sm text-blue-200 mb-2">Flexible EMI Options Available</p>
-                <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-                  {formData.planType === 'elite' && (
-                    <div className="text-green-300">
-                      <span className="font-bold">3-6 Months</span>
-                      <span className="text-xs ml-1.5">(No Cost EMI)</span>
-                    </div>
-                  )}
-                  <div className="text-blue-200">
-                    <span className="font-bold">12 Months</span>
-                    <span className="text-xs ml-1.5">(Low Cost EMI)</span>
+
+              {/* Payment Type Toggle — only for advanced/elite */}
+              {isClassBasedPlan && (
+                <div className="mb-6">
+                  <p className="text-blue-200 text-sm mb-3 text-center">Payment Type</p>
+                  <div className="flex gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setPaymentType('full')}
+                      className={`flex-1 py-3 rounded-xl font-semibold text-sm transition-all ${
+                        paymentType === 'full'
+                          ? 'bg-orange-500 text-white shadow-lg'
+                          : 'bg-blue-700 text-blue-200 hover:bg-blue-600'
+                      }`}
+                    >
+                      Full Payment
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setPaymentType('partial')}
+                      className={`flex-1 py-3 rounded-xl font-semibold text-sm transition-all ${
+                        paymentType === 'partial'
+                          ? 'bg-orange-500 text-white shadow-lg'
+                          : 'bg-blue-700 text-blue-200 hover:bg-blue-600'
+                      }`}
+                    >
+                      Easy Pay
+                    </button>
                   </div>
                 </div>
+              )}
+
+              {/* Price Display */}
+              <div className="border-t border-blue-700 pt-5">
+                {isClassBasedPlan ? (
+                  <>
+                    {paymentType === 'full' ? (
+                      <div className="text-center">
+                        <p className="text-blue-300 text-sm line-through mb-1">
+                          MRP ₹{currentPriceInfo?.originalAmount.toLocaleString()}
+                        </p>
+                        <p className="text-4xl font-bold">
+                          ₹{currentPriceInfo?.amount.toLocaleString()}
+                        </p>
+                        <p className="text-green-300 text-sm font-semibold mt-1">
+                          {currentPriceInfo ? `${Math.round((1 - currentPriceInfo.amount / currentPriceInfo.originalAmount) * 100)}% OFF` : ''}
+                        </p>
+                      </div>
+                    ) : (
+                      <div className="text-center">
+                        <p className="text-4xl font-bold">
+                          ₹{currentPriceInfo?.amount.toLocaleString()}
+                        </p>
+                        <p className="text-blue-200 text-sm mt-1">
+                          Easy Pay — total amount charged upfront
+                        </p>
+                        <p className="text-blue-300 text-sm mt-2 line-through">
+                          MRP ₹{currentPriceInfo?.originalAmount.toLocaleString()}
+                        </p>
+                      </div>
+                    )}
+                    {!formData.student.class && (
+                      <p className="text-blue-300 text-xs text-center mt-3">
+                        * Price shown for Class 6–8. Updates based on class selected below.
+                      </p>
+                    )}
+                    {formData.student.class && (
+                      <p className="text-green-300 text-xs text-center mt-3">
+                        * Price for Class {formData.student.class} (Group {getClassGroup(formData.student.class)})
+                      </p>
+                    )}
+                  </>
+                ) : (
+                  /* Fixed price for lifeskills / coding */
+                  <div className="text-center">
+                    <p className="text-blue-300 text-sm line-through mb-1">
+                      ₹{PLAN_CONFIG[formData.planType as keyof typeof PLAN_CONFIG]?.originalPrice?.toLocaleString()}
+                    </p>
+                    <p className="text-4xl font-bold">
+                      ₹{PLAN_CONFIG[formData.planType as keyof typeof PLAN_CONFIG]?.fixedPrice?.toLocaleString()}
+                    </p>
+                  </div>
+                )}
               </div>
+
             </div>
           </FadeIn>
         </div>
