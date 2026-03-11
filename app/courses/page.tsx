@@ -71,6 +71,8 @@ const PLANS = {
       parentApp: true,
     },
   },
+  welcomeKit: true,
+  revisionModule: true,
 };
 
 const COMPARISON_FEATURES = [
@@ -85,6 +87,8 @@ const COMPARISON_FEATURES = [
   { label: 'Career Counselling Sessions', key: 'careerCounselling' },
   { label: 'Parent Dashboard (Daily Insights)', key: 'parentDashboard', highlight: true },
   { label: 'Parent Live Tracking App', key: 'parentApp', highlight: true },
+  { label: 'Customized Welcome Kit', key: 'welcomeKit', highlight: false },
+  { label: 'Revision Module (Hard Copy)', key: 'revisionModule', highlight: false },
 ];
 
 const LIFE_SKILLS_BUNDLE = {
@@ -336,6 +340,8 @@ export default function CoursesPage() {
                       '24×7 Helpdesk Support',
                       'Career Counselling (Every 6 months)',
                       'Life Skills Growth Bundle',
+                      'Customized Welcome Kit',
+                      'Revision Module — Handwritten Notes, Key Notes, Mock Tests & Sample Papers',
                     ].map((feature, i) => (
                       <li key={i} className="flex items-start gap-2.5 text-sm text-gray-700">
                         <CheckCircle size={16} className="text-green-500 mt-0.5 shrink-0" />
@@ -398,6 +404,8 @@ export default function CoursesPage() {
                       'Career Counselling (Every 3 months)',
                       'Parent Dashboard (Daily Insights)',
                       'Parent Live Tracking App',
+                      'Customized Welcome Kit',
+                      'Revision Module — Handwritten Notes, Key Notes, Mock Tests & Sample Papers',
                     ].map((feature, i) => (
                       <li key={i} className="flex items-start gap-2.5 text-sm text-gray-700">
                         <CheckCircle size={16} className="text-orange-500 mt-0.5 shrink-0" />
