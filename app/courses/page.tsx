@@ -211,7 +211,7 @@ export default function CoursesPage() {
   const [selectedLifeSkill, setSelectedLifeSkill] = useState<number | null>(null);
   const { timeRemaining, isLoading } = useBatchTimer();
 
-  const renderFeatureValue = (plan: typeof PLANS.basic | typeof PLANS.advanced | typeof PLANS.elite, feature: typeof COMPARISON_FEATURES[0]) => {
+  const renderFeatureValue = (plan: typeof PLANS.advanced | typeof PLANS.elite, feature: typeof COMPARISON_FEATURES[0]) => {
     const value = plan.features[feature.key as keyof typeof plan.features];
 
     if (Array.isArray(value)) {
