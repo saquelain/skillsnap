@@ -272,12 +272,8 @@ export default function SkillsnapLanding() {
 
       if (!response.ok) throw new Error(data.message || 'Something went wrong');
 
-      setFormState({ 
-        data: { name: '', phone: '', email: '', class: '', board: '', stateBoardName: '' },
-        isSubmitting: false,
-        message: { type: 'success', text: data.message || 'Thank you! We will contact you soon.' },
-        highlightForm: false
-      });
+      const params = new URLSearchParams({ name: formState.data.name });
+      window.location.href = `/thank-you?${params}`;
     } catch (error: any) {
       setFormState(prev => ({ 
         ...prev, 

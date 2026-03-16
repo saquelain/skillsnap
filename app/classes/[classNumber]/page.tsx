@@ -399,9 +399,9 @@ export default function ClassLandingPage() {
       const data = await response.json();
       if (!response.ok) throw new Error(data.message || 'Something went wrong');
 
-      setFormData({ name: '', phone: '', email: '', class: classNumber, board: '', stateBoardName: '' });
       setIsSubmitting(false);
-      setFormMessage({ type: 'success', text: data.message || 'Thank you! We will contact you soon.' });
+      const params = new URLSearchParams({ name: formData.name });
+      window.location.href = `/thank-you?${params}`;
     } catch (error: any) {
       setIsSubmitting(false);
       setFormMessage({ type: 'error', text: error.message || 'Failed to submit. Please try again.' });
