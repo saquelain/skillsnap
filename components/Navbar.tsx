@@ -162,7 +162,7 @@ export default function Navbar() {
               <img
                 src="/skillsnap-logo.svg"
                 alt="SkillSnap Learning"
-                className="w-auto object-contain h-[36px] sm:h-[40px] lg:h-[50px] xl:h-[80px]"
+                className="w-auto object-contain h-[36px] sm:h-[40px] lg:h-[50px] xl:h-[80px] xl:mr-10 xl:ml-[-80px]"
               />
             </Link>
           </div>
@@ -206,7 +206,7 @@ export default function Navbar() {
           </div>
 
           {/* RIGHT: CTA Buttons */}
-          <div className="flex items-center gap-6">
+          <div className="flex items-center gap-6 xl:ml-10 xl:mr-1">
             <Link
               href="/download"
               className="flex items-center justify-center rounded-[10px] flex-shrink-0 bg-[#042F87] hover:bg-[#031f5c] transition-colors px-3 py-2 text-sm sm:px-[30px] sm:py-3 sm:text-base xl:px-10 xl:py-4"
@@ -216,7 +216,7 @@ export default function Navbar() {
             </Link>
             <Link
               href="/contact"
-              className="hidden xl:flex items-center justify-center rounded-[10px] bg-[#FE6006] hover:bg-[#d94f00] transition-colors px-10 py-4"
+              className="hidden md:flex lg:flex items-center xl:flex items-center justify-center rounded-[10px] bg-[#FE6006] hover:bg-[#d94f00] transition-colors px-10 py-4"
               style={{ fontFamily: "Poppins, sans-serif", fontWeight: 600, fontSize: "16px", lineHeight: "24px", color: "#E2E0E5", whiteSpace: "nowrap", textDecoration: "none" }}
             >
               Contact Us
