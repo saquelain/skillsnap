@@ -11,6 +11,13 @@ const ChevronDown = ({ rotated = false }: { rotated?: boolean }) => (
   </svg>
 );
 
+const ChevronRight = ({ color = "#666885" }: { color?: string }) => (
+  <svg width="6" height="10" viewBox="0 0 6 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M5.76831 5C5.76858 5.46944 5.58239 5.91977 5.25067 6.25195L1.50191 10L0 8.49738L3.49738 5L0 1.50262L1.50191 -1.19209e-06L5.24997 3.74805C5.41434 3.91247 5.54472 4.10766 5.63366 4.32247C5.7226 4.53728 5.76835 4.76751 5.76831 5Z" fill={color} />
+  </svg>
+);
+
+
 const HamburgerIcon = () => (
   <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
     <path d="M5.41463 9.33242H26.7064C27.4543 9.33242 28.0606 8.73546 28.0606 7.99908C28.0606 7.26271 27.4543 6.66575 26.7064 6.66575H5.41463C4.66679 6.66575 4.06055 7.26271 4.06055 7.99908C4.06055 8.73546 4.66679 9.33242 5.41463 9.33242Z" fill="#202E3F" />
@@ -24,6 +31,29 @@ const CloseIcon = () => (
     <path d="M8 8L24 24M24 8L8 24" stroke="#202E3F" strokeWidth="2" strokeLinecap="round" />
   </svg>
 );
+
+const resourceCategories = [
+  { label: "NCERT E-BOOKS", slug: "ncert-ebooks" },
+  { label: "CBSE",          slug: "cbse"         },
+];
+
+const resourceClasses = [
+  { label: "CLASS 6",  image: "/assets/class-icons/class-6.png",  href: (cat: string) => `/resources/${cat}/class-6`  },
+  { label: "CLASS 7",  image: "/assets/class-icons/class-7.png",  href: (cat: string) => `/resources/${cat}/class-7`  },
+  { label: "CLASS 8",  image: "/assets/class-icons/class-8.png",  href: (cat: string) => `/resources/${cat}/class-8`  },
+  { label: "CLASS 9",  image: "/assets/class-icons/class-9.png",  href: (cat: string) => `/resources/${cat}/class-9`  },
+  { label: "CLASS 10", image: "/assets/class-icons/class-10.png", href: (cat: string) => `/resources/${cat}/class-10` },
+];
+
+const moreItems = [
+  { label: "ABOUT US",       href: "/about"          },
+  { label: "FAQ'S",          href: "/faqs"           },
+  { label: "NEWS FEED",      href: "/news"           },
+  { label: "OUR CULTURE",    href: "/culture"        },
+  { label: "CAREERS",        href: "/careers"        },
+  { label: "STUDENT CORNER", href: "/student-corner" },
+  { label: "PARENT CORNER",  href: "/parent-corner"  },
+];
 
 const courseItems = [
   { label: "CBSE CLASS 6",  href: "/courses/cbse-class-6"  },
@@ -117,17 +147,253 @@ function CourseAccordion({ onClose }: { onClose: () => void }) {
   );
 }
 
+/* ─── Desktop floating more dropdown ────────────────────────────────────── */
+function MoreDropdown({ onClose }: { onClose: () => void }) {
+  return (
+    <div
+      className="absolute top-full left-0 mt-2 z-50 rounded-xl p-3"
+      style={{
+        width: 240,
+        background: "white",
+        boxShadow: "0px 10px 20px rgba(0,0,0,0.10), -2px -2px 20px rgba(0,0,0,0.06)",
+      }}
+    >
+      {moreItems.map((item, i) => (
+        <Link
+          key={item.label}
+          href={item.href}
+          onClick={onClose}
+          className="block w-full px-4 py-3 rounded-md transition-colors hover:bg-[#042F87] group"
+          style={{
+            backgroundColor: i === 0 ? "#042F87" : "transparent",
+            opacity: 0.9,
+            textDecoration: "none",
+          }}
+        >
+          <span
+            style={{
+              color: i === 0 ? "#F2F2F7" : "#666885",
+              fontSize: 16,
+              fontFamily: "Poppins, sans-serif",
+              fontWeight: 500,
+              lineHeight: "24px",
+            }}
+            className="group-hover:text-[#F2F2F7]"
+          >
+            {item.label}
+          </span>
+        </Link>
+      ))}
+    </div>
+  );
+}
+
+/* ─── Mobile/tablet inline more accordion ───────────────────────────────── */
+function MoreAccordion({ onClose }: { onClose: () => void }) {
+  return (
+    <div className="pl-4 flex flex-col gap-1 mt-1">
+      {moreItems.map((item, i) => (
+        <Link
+          key={item.label}
+          href={item.href}
+          onClick={onClose}
+          className="block w-full px-4 py-3 rounded-md transition-colors hover:bg-[#042F87] group"
+          style={{
+            backgroundColor: i === 0 ? "#042F87" : "transparent",
+            opacity: 0.9,
+            textDecoration: "none",
+          }}
+        >
+          <span
+            style={{
+              color: i === 0 ? "#F2F2F7" : "#666885",
+              fontSize: 16,
+              fontFamily: "Poppins, sans-serif",
+              fontWeight: 500,
+              lineHeight: "24px",
+            }}
+            className="group-hover:text-[#F2F2F7]"
+          >
+            {item.label}
+          </span>
+        </Link>
+      ))}
+    </div>
+  );
+}
+
+/* ─── Desktop floating resources dropdown ───────────────────────────────── */
+function ResourcesDropdown({ onClose }: { onClose: () => void }) {
+  const [activeCategory, setActiveCategory] = useState(resourceCategories[0].slug);
+
+  return (
+    <div
+      className="absolute top-full left-0 mt-2 z-50 rounded-xl p-3 flex gap-3"
+      style={{
+        background: "white",
+        boxShadow: "0px 10px 20px rgba(0,0,0,0.10), -2px -2px 20px rgba(0,0,0,0.06)",
+      }}
+    >
+      {/* Left: category list */}
+      <div style={{ width: 200 }} className="flex flex-col">
+        {resourceCategories.map((cat) => {
+          const isActive = activeCategory === cat.slug;
+          return (
+            <button
+              key={cat.slug}
+              onClick={() => setActiveCategory(cat.slug)}
+              className="w-full flex items-center justify-between px-4 py-3 rounded-md transition-colors border-none cursor-pointer"
+              style={{
+                backgroundColor: isActive ? "#042F87" : "transparent",
+                opacity: 0.9,
+                fontFamily: "Poppins, sans-serif",
+                fontWeight: 500,
+                fontSize: 16,
+                lineHeight: "24px",
+                color: isActive ? "#F2F2F7" : "#666885",
+              }}
+            >
+              {cat.label}
+              <ChevronRight color={isActive ? "white" : "#666885"} />
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Divider */}
+      <div style={{ width: 1, background: "#E5E7EB", alignSelf: "stretch" }} />
+
+      {/* Right: class grid */}
+      <div className="flex flex-col gap-3">
+        <div className="flex gap-3">
+          {resourceClasses.slice(0, 2).map((cls) => (
+            <Link
+              key={cls.label}
+              href={cls.href(activeCategory)}
+              onClick={onClose}
+              className="flex flex-col items-center gap-2 px-1 py-1 rounded-md hover:bg-gray-50 transition-colors"
+              style={{ textDecoration: "none", width: 80 }}
+            >
+              <img src={cls.image} alt={cls.label} width={40} height={40} style={{ borderRadius: 8, objectFit: "cover" }} />
+              <span style={{ color: "#262626", fontSize: 12, fontFamily: "Poppins, sans-serif", fontWeight: 400, lineHeight: "18px", textAlign: "center" }}>
+                {cls.label}
+              </span>
+            </Link>
+          ))}
+        </div>
+        <div className="flex gap-3">
+          {resourceClasses.slice(2, 4).map((cls) => (
+            <Link
+              key={cls.label}
+              href={cls.href(activeCategory)}
+              onClick={onClose}
+              className="flex flex-col items-center gap-2 px-1 py-1 rounded-md hover:bg-gray-50 transition-colors"
+              style={{ textDecoration: "none", width: 80 }}
+            >
+              <img src={cls.image} alt={cls.label} width={40} height={40} style={{ borderRadius: 8, objectFit: "cover" }} />
+              <span style={{ color: "#262626", fontSize: 12, fontFamily: "Poppins, sans-serif", fontWeight: 400, lineHeight: "18px", textAlign: "center" }}>
+                {cls.label}
+              </span>
+            </Link>
+          ))}
+        </div>
+        <div className="flex gap-3">
+          {resourceClasses.slice(4).map((cls) => (
+            <Link
+              key={cls.label}
+              href={cls.href(activeCategory)}
+              onClick={onClose}
+              className="flex flex-col items-center gap-2 px-1 py-1 rounded-md hover:bg-gray-50 transition-colors"
+              style={{ textDecoration: "none", width: 80 }}
+            >
+              <img src={cls.image} alt={cls.label} width={40} height={40} style={{ borderRadius: 8, objectFit: "cover" }} />
+              <span style={{ color: "#262626", fontSize: 12, fontFamily: "Poppins, sans-serif", fontWeight: 400, lineHeight: "18px", textAlign: "center" }}>
+                {cls.label}
+              </span>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ─── Mobile/tablet inline resources accordion ───────────────────────────── */
+function ResourcesAccordion({ onClose }: { onClose: () => void }) {
+  const [activeCategory, setActiveCategory] = useState(resourceCategories[0].slug);
+
+  return (
+    <div className="pl-4 flex flex-col gap-2 mt-1">
+      {/* Category selector */}
+      <div className="flex flex-col gap-1">
+        {resourceCategories.map((cat) => {
+          const isActive = activeCategory === cat.slug;
+          return (
+            <button
+              key={cat.slug}
+              onClick={() => setActiveCategory(cat.slug)}
+              className="w-full flex items-center justify-between px-4 py-3 rounded-md transition-colors border-none cursor-pointer"
+              style={{
+                backgroundColor: isActive ? "#042F87" : "transparent",
+                opacity: 0.9,
+                fontFamily: "Poppins, sans-serif",
+                fontWeight: 500,
+                fontSize: 15,
+                lineHeight: "24px",
+                color: isActive ? "#F2F2F7" : "#666885",
+              }}
+            >
+              {cat.label}
+              <ChevronRight color={isActive ? "white" : "#666885"} />
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Class grid */}
+      <div className="flex flex-wrap gap-3 px-2 py-2">
+        {resourceClasses.map((cls) => (
+          <Link
+            key={cls.label}
+            href={cls.href(activeCategory)}
+            onClick={onClose}
+            className="flex flex-col items-center gap-2 px-1 py-1 rounded-md hover:bg-gray-50 transition-colors"
+            style={{ textDecoration: "none", width: 72 }}
+          >
+            <img src={cls.image} alt={cls.label} width={40} height={40} style={{ borderRadius: 8, objectFit: "cover" }} />
+            <span style={{ color: "#262626", fontSize: 12, fontFamily: "Poppins, sans-serif", fontWeight: 400, lineHeight: "18px", textAlign: "center" }}>
+              {cls.label}
+            </span>
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 /* ─── Main Navbar ────────────────────────────────────────────────────────── */
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [desktopCoursesOpen, setDesktopCoursesOpen] = useState(false);
   const [mobileCoursesOpen, setMobileCoursesOpen] = useState(false);
+  const [desktopResourcesOpen, setDesktopResourcesOpen] = useState(false);
+  const [mobileResourcesOpen, setMobileResourcesOpen] = useState(false);
+  const [desktopMoreOpen, setDesktopMoreOpen] = useState(false);
+  const [mobileMoreOpen, setMobileMoreOpen] = useState(false);
   const desktopCoursesRef = useRef<HTMLDivElement>(null);
+  const desktopResourcesRef = useRef<HTMLDivElement>(null);
+  const desktopMoreRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handle = (e: MouseEvent) => {
       if (desktopCoursesRef.current && !desktopCoursesRef.current.contains(e.target as Node)) {
         setDesktopCoursesOpen(false);
+      }
+      if (desktopResourcesRef.current && !desktopResourcesRef.current.contains(e.target as Node)) {
+        setDesktopResourcesOpen(false);
+      }
+      if (desktopMoreRef.current && !desktopMoreRef.current.contains(e.target as Node)) {
+        setDesktopMoreOpen(false);
       }
     };
     document.addEventListener("mousedown", handle);
@@ -135,7 +401,11 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    if (!menuOpen) setMobileCoursesOpen(false);
+    if (!menuOpen) {
+      setMobileCoursesOpen(false);
+      setMobileResourcesOpen(false);
+      setMobileMoreOpen(false);
+    }
   }, [menuOpen]);
 
   return (
@@ -185,6 +455,44 @@ export default function Navbar() {
                     </button>
                     {desktopCoursesOpen && (
                       <CourseDropdown onClose={() => setDesktopCoursesOpen(false)} />
+                    )}
+                  </div>
+                );
+              }
+              if (link.label === "FREE STUDY RESOURCES") {
+                return (
+                  <div key="FREE STUDY RESOURCES" className="relative" ref={desktopResourcesRef}>
+                    <button
+                      onClick={() => setDesktopResourcesOpen((o) => !o)}
+                      className={`flex items-center gap-1 px-[10px] py-[6px] transition-colors bg-transparent border-none cursor-pointer ${
+                        link.active ? "border-b-2 border-[#042F87] text-[#042F87]" : "text-[#343654] hover:text-[#042F87]"
+                      }`}
+                      style={{ fontFamily: "Poppins, sans-serif", fontWeight: 600, fontSize: "18px", lineHeight: "27px" }}
+                    >
+                      {link.label}
+                      <ChevronDown rotated={desktopResourcesOpen} />
+                    </button>
+                    {desktopResourcesOpen && (
+                      <ResourcesDropdown onClose={() => setDesktopResourcesOpen(false)} />
+                    )}
+                  </div>
+                );
+              }
+              if (link.label === "MORE") {
+                return (
+                  <div key="MORE" className="relative" ref={desktopMoreRef}>
+                    <button
+                      onClick={() => setDesktopMoreOpen((o) => !o)}
+                      className={`flex items-center gap-1 px-[10px] py-[6px] transition-colors bg-transparent border-none cursor-pointer ${
+                        link.active ? "border-b-2 border-[#042F87] text-[#042F87]" : "text-[#343654] hover:text-[#042F87]"
+                      }`}
+                      style={{ fontFamily: "Poppins, sans-serif", fontWeight: 600, fontSize: "18px", lineHeight: "27px" }}
+                    >
+                      {link.label}
+                      <ChevronDown rotated={desktopMoreOpen} />
+                    </button>
+                    {desktopMoreOpen && (
+                      <MoreDropdown onClose={() => setDesktopMoreOpen(false)} />
                     )}
                   </div>
                 );
@@ -250,6 +558,44 @@ export default function Navbar() {
                   </div>
                 );
               }
+              if (link.label === "FREE STUDY RESOURCES") {
+                return (
+                  <div key="FREE STUDY RESOURCES">
+                    <button
+                      onClick={() => setMobileResourcesOpen((o) => !o)}
+                      className={`w-full flex items-center justify-between px-3 py-3 rounded-lg transition-colors bg-transparent border-none cursor-pointer ${
+                        link.active ? "bg-blue-50 text-[#042F87]" : "text-[#343654] hover:bg-gray-50 hover:text-[#042F87]"
+                      }`}
+                      style={{ fontFamily: "Poppins, sans-serif", fontWeight: 600, fontSize: "16px", lineHeight: "24px" }}
+                    >
+                      {link.label}
+                      <ChevronDown rotated={mobileResourcesOpen} />
+                    </button>
+                    {mobileResourcesOpen && (
+                      <ResourcesAccordion onClose={() => setMenuOpen(false)} />
+                    )}
+                  </div>
+                );
+              }
+              if (link.label === "MORE") {
+                return (
+                  <div key="MORE">
+                    <button
+                      onClick={() => setMobileMoreOpen((o) => !o)}
+                      className={`w-full flex items-center justify-between px-3 py-3 rounded-lg transition-colors bg-transparent border-none cursor-pointer ${
+                        link.active ? "bg-blue-50 text-[#042F87]" : "text-[#343654] hover:bg-gray-50 hover:text-[#042F87]"
+                      }`}
+                      style={{ fontFamily: "Poppins, sans-serif", fontWeight: 600, fontSize: "16px", lineHeight: "24px" }}
+                    >
+                      {link.label}
+                      <ChevronDown rotated={mobileMoreOpen} />
+                    </button>
+                    {mobileMoreOpen && (
+                      <MoreAccordion onClose={() => setMenuOpen(false)} />
+                    )}
+                  </div>
+                );
+              }
               return (
                 <Link
                   key={link.label}
@@ -270,7 +616,7 @@ export default function Navbar() {
               <Link
                 href="/contact"
                 onClick={() => setMenuOpen(false)}
-                className="flex items-center justify-center w-full rounded-[10px] bg-[#FE6006] hover:bg-[#d94f00] transition-colors py-3"
+                className="md:hidden flex items-center justify-center w-full rounded-[10px] bg-[#FE6006] hover:bg-[#d94f00] transition-colors py-3"
                 style={{ fontFamily: "Poppins, sans-serif", fontWeight: 600, fontSize: "16px", lineHeight: "24px", color: "#E2E0E5", textDecoration: "none" }}
               >
                 Contact Us
