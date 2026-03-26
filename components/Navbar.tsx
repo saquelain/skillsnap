@@ -1,327 +1,287 @@
-'use client';
+"use client";
+import { useState, useRef, useEffect } from "react";
+import Link from "next/link";
 
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import Link from 'next/link';
-import Image from 'next/image';
-import { Download } from 'lucide-react';
+const ChevronDown = ({ rotated = false }: { rotated?: boolean }) => (
+  <svg
+    width="20" height="20" viewBox="0 0 20 20" fill="none"
+    className={`transition-transform duration-200 ${rotated ? "rotate-180" : ""}`}
+  >
+    <path d="M5 7.5L10 12.5L15 7.5" stroke="#666885" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
 
-interface NavbarProps {
-  activePage?: 'home' | 'students' | 'parents' | 'courses';
-  showEnrollButton?: boolean;
-  showExpertButton?: boolean;
-  ctaText?: string;
-  ctaHref?: string;
-  // New props for special pages
-  customCta?: {
-    type: 'download' | 'link';
-    text: string;
-    href: string;
-    downloadFilename?: string;
-  };
-  showMobileMenu?: boolean;
+const HamburgerIcon = () => (
+  <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+    <path d="M5.41463 9.33242H26.7064C27.4543 9.33242 28.0606 8.73546 28.0606 7.99908C28.0606 7.26271 27.4543 6.66575 26.7064 6.66575H5.41463C4.66679 6.66575 4.06055 7.26271 4.06055 7.99908C4.06055 8.73546 4.66679 9.33242 5.41463 9.33242Z" fill="#202E3F" />
+    <path d="M5.4159 17.3337H26.6413C27.4231 17.3337 28.0568 16.7368 28.0568 16.0004C28.0568 15.264 27.4231 14.6671 26.6413 14.6671H5.4159C4.6342 14.6671 4.00049 15.264 4.00049 16.0004C4.00049 16.7368 4.6342 17.3337 5.4159 17.3337Z" fill="#202E3F" />
+    <path d="M26.7483 25.3333H5.39462C4.66942 25.3333 4.08154 24.7364 4.08154 24C4.08154 23.2636 4.66942 22.6667 5.39462 22.6667H26.7483C27.4735 22.6667 28.0613 23.2636 28.0613 24C28.0613 24.7364 27.4735 25.3333 26.7483 25.3333Z" fill="#202E3F" />
+  </svg>
+);
+
+const CloseIcon = () => (
+  <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+    <path d="M8 8L24 24M24 8L8 24" stroke="#202E3F" strokeWidth="2" strokeLinecap="round" />
+  </svg>
+);
+
+const courseItems = [
+  { label: "CBSE CLASS 6",  href: "/courses/cbse-class-6"  },
+  { label: "CBSE CLASS 7",  href: "/courses/cbse-class-7"  },
+  { label: "CBSE CLASS 8",  href: "/courses/cbse-class-8"  },
+  { label: "CBSE CLASS 9",  href: "/courses/cbse-class-9"  },
+  { label: "CBSE CLASS 10", href: "/courses/cbse-class-10" },
+  { label: "CODING COURSE", href: "/courses/coding"        },
+];
+
+const navLinks = [
+  { label: "Home",                 href: "/",          hasDropdown: false, active: true  },
+  { label: "COURSES",              href: "/courses",   hasDropdown: true,  active: false },
+  { label: "FREE STUDY RESOURCES", href: "/resources", hasDropdown: true,  active: false },
+  { label: "BLOG",                 href: "/blog",      hasDropdown: false, active: false },
+  { label: "MORE",                 href: "#",          hasDropdown: true,  active: false },
+];
+
+/* ─── Desktop floating course dropdown ──────────────────────────────────── */
+function CourseDropdown({ onClose }: { onClose: () => void }) {
+  return (
+    <div
+      className="absolute top-full left-0 mt-2 z-50 rounded-xl p-3"
+      style={{
+        width: 240,
+        background: "white",
+        boxShadow: "0px 10px 20px rgba(0,0,0,0.10), -2px -2px 20px rgba(0,0,0,0.06)",
+      }}
+    >
+      {courseItems.map((item, i) => (
+        <Link
+          key={item.label}
+          href={item.href}
+          onClick={onClose}
+          className="block w-full px-4 py-3 rounded-md transition-colors hover:bg-[#042F87] group"
+          style={{
+            backgroundColor: i === 0 ? "#042F87" : "transparent",
+            opacity: 0.9,
+            textDecoration: "none",
+          }}
+        >
+          <span
+            style={{
+              color: i === 0 ? "#F2F2F7" : "#666885",
+              fontSize: 16,
+              fontFamily: "Poppins, sans-serif",
+              fontWeight: 500,
+              lineHeight: "24px",
+            }}
+            className="group-hover:text-[#F2F2F7]"
+          >
+            {item.label}
+          </span>
+        </Link>
+      ))}
+    </div>
+  );
 }
 
-export default function Navbar({ 
-  activePage = 'home', 
-  showEnrollButton = true,
-  showExpertButton = true,
-  ctaText = 'Enroll Now',
-  ctaHref = '/admission',
-  customCta,
-  showMobileMenu = true
-}: NavbarProps) {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isClassesDropdownOpen, setIsClassesDropdownOpen] = useState(false); // ADD THIS LINE
+/* ─── Mobile/tablet inline course accordion ─────────────────────────────── */
+function CourseAccordion({ onClose }: { onClose: () => void }) {
+  return (
+    <div className="pl-4 flex flex-col gap-1 mt-1">
+      {courseItems.map((item, i) => (
+        <Link
+          key={item.label}
+          href={item.href}
+          onClick={onClose}
+          className="block w-full px-4 py-3 rounded-md transition-colors hover:bg-[#042F87] group"
+          style={{
+            backgroundColor: i === 0 ? "#042F87" : "transparent",
+            opacity: 0.9,
+            textDecoration: "none",
+          }}
+        >
+          <span
+            style={{
+              color: i === 0 ? "#F2F2F7" : "#666885",
+              fontSize: 16,
+              fontFamily: "Poppins, sans-serif",
+              fontWeight: 500,
+              lineHeight: "24px",
+            }}
+            className="group-hover:text-[#F2F2F7]"
+          >
+            {item.label}
+          </span>
+        </Link>
+      ))}
+    </div>
+  );
+}
 
-  const classLinks = [
-    { number: '6', label: 'Class 6', href: '/classes/class-6-cbse-online-tuition' },
-    { number: '7', label: 'Class 7', href: '/classes/class-7-cbse-online-tuition' },
-    { number: '8', label: 'Class 8', href: '/classes/class-8-cbse-online-tuition' },
-    { number: '9', label: 'Class 9', href: '/classes/class-9-cbse-online-tuition' },
-    { number: '10', label: 'Class 10', href: '/classes/class-10-cbse-online-tuition' },
-  ];
+/* ─── Main Navbar ────────────────────────────────────────────────────────── */
+export default function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [desktopCoursesOpen, setDesktopCoursesOpen] = useState(false);
+  const [mobileCoursesOpen, setMobileCoursesOpen] = useState(false);
+  const desktopCoursesRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handle = (e: MouseEvent) => {
+      if (desktopCoursesRef.current && !desktopCoursesRef.current.contains(e.target as Node)) {
+        setDesktopCoursesOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handle);
+    return () => document.removeEventListener("mousedown", handle);
+  }, []);
+
+  useEffect(() => {
+    if (!menuOpen) setMobileCoursesOpen(false);
+  }, [menuOpen]);
 
   return (
-    <nav className="fixed top-0 w-full bg-white/60 backdrop-blur-md z-50 border-b border-gray-100">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
-        {/* Logo */}
-        <Link href="/" className="flex items-center gap-2">
-          <Image 
-            src="/skillsnaplogotransparent.png" 
-            alt="SkillSnap Logo" 
-            width={200}
-            height={100}
-            className="h-[100px] sm:h-[120px] md:h-[150px] w-auto object-contain mt-4"
-            priority
-          />
-        </Link>
-
-        {/* Desktop Menu */}
-        <div className="hidden lg:flex items-center gap-8 text-sm font-medium text-blue-900">
-          {/* Classes Dropdown */}
-          <div className="relative">
+    <>
+      <nav
+        className="fixed top-0 left-0 right-0 z-50 w-full"
+        style={{ background: "rgba(255, 255, 255, 0.50)", backdropFilter: "blur(8px)" }}
+      >
+        {/* Main bar */}
+        <div
+          className="flex items-center justify-between w-full h-[80px] px-4 lg:h-[88px] xl:h-[112px] xl:px-[180px]"
+          style={{ maxWidth: "1920px", margin: "0 auto" }}
+        >
+          {/* LEFT: Hamburger + Logo */}
+          <div className="flex items-center gap-3 flex-1 xl:flex-none">
             <button
-              onMouseEnter={() => setIsClassesDropdownOpen(true)}
-              onMouseLeave={() => setIsClassesDropdownOpen(false)}
-              className={`hover:text-orange-600 transition-colors flex items-center gap-1 ${
-                activePage === 'courses' ? 'text-orange-600 font-bold' : ''
-              }`}
+              className="xl:hidden flex items-center justify-center w-12 h-12 rounded-full hover:bg-black/5 transition-colors flex-shrink-0"
+              onClick={() => setMenuOpen(!menuOpen)}
+              aria-label="Toggle menu"
             >
-              Classes
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-              </svg>
+              {menuOpen ? <CloseIcon /> : <HamburgerIcon />}
             </button>
-
-            {/* Dropdown Menu */}
-            <AnimatePresence>
-              {isClassesDropdownOpen && (
-                <motion.div
-                  initial={{ opacity: 0, y: -10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.2 }}
-                  onMouseEnter={() => setIsClassesDropdownOpen(true)}
-                  onMouseLeave={() => setIsClassesDropdownOpen(false)}
-                  className="absolute top-full left-0 mt-2 w-56 bg-white rounded-lg shadow-xl border border-gray-100 py-2 z-50"
-                >
-                  {classLinks.map((classItem) => (
-                    <Link
-                      key={classItem.number}
-                      href={classItem.href}
-                      className="block px-4 py-2.5 text-blue-900 hover:bg-orange-50 hover:text-orange-600 transition-colors"
-                    >
-                      {classItem.label}
-                    </Link>
-                  ))}
-                </motion.div>
-              )}
-            </AnimatePresence>
+            <Link href="/" className="flex-shrink-0">
+              <img
+                src="/skillsnap-logo.svg"
+                alt="SkillSnap Learning"
+                className="w-auto object-contain h-[36px] sm:h-[40px] lg:h-[50px] xl:h-[80px]"
+              />
+            </Link>
           </div>
 
-          <Link 
-            href="/students" 
-            className={`hover:text-orange-600 transition-colors ${
-              activePage === 'students' ? 'text-orange-600 font-bold' : ''
-            }`}
-          >
-            Student's Corner
-          </Link>
-          <Link 
-            href="/parents" 
-            className={`hover:text-orange-600 transition-colors ${
-              activePage === 'parents' ? 'text-orange-600 font-bold' : ''
-            }`}
-          >
-            Parent's Corner
-          </Link>
-          <Link 
-            href="/courses" 
-            className={`hover:text-orange-600 transition-colors ${
-              activePage === 'courses' ? 'text-orange-600 font-bold' : ''
-            }`}
-          >
-            Our Courses
-          </Link>
-          <Link href="/contact" className="hover:text-orange-600 transition-colors">
-            Contact Us
-          </Link>
+          {/* CENTER: Nav links — desktop only (xl+) */}
+          <div className="hidden xl:flex items-center gap-1">
+            {navLinks.map((link) => {
+              if (link.label === "COURSES") {
+                return (
+                  <div key="COURSES" className="relative" ref={desktopCoursesRef}>
+                    <button
+                      onClick={() => setDesktopCoursesOpen((o) => !o)}
+                      className={`flex items-center gap-1 px-[10px] py-[6px] transition-colors bg-transparent border-none cursor-pointer ${
+                        link.active ? "border-b-2 border-[#042F87] text-[#042F87]" : "text-[#343654] hover:text-[#042F87]"
+                      }`}
+                      style={{ fontFamily: "Poppins, sans-serif", fontWeight: 600, fontSize: "18px", lineHeight: "27px" }}
+                    >
+                      {link.label}
+                      <ChevronDown rotated={desktopCoursesOpen} />
+                    </button>
+                    {desktopCoursesOpen && (
+                      <CourseDropdown onClose={() => setDesktopCoursesOpen(false)} />
+                    )}
+                  </div>
+                );
+              }
+              return (
+                <Link
+                  key={link.label}
+                  href={link.href}
+                  className={`flex items-center gap-1 px-[10px] py-[6px] transition-colors ${
+                    link.active ? "border-b-2 border-[#042F87] text-[#042F87]" : "text-[#343654] hover:text-[#042F87]"
+                  }`}
+                  style={{ fontFamily: "Poppins, sans-serif", fontWeight: 600, fontSize: "18px", lineHeight: "27px", textDecoration: "none" }}
+                >
+                  {link.label}
+                  {link.hasDropdown && <ChevronDown />}
+                </Link>
+              );
+            })}
+          </div>
+
+          {/* RIGHT: CTA Buttons */}
+          <div className="flex items-center gap-6">
+            <Link
+              href="/download"
+              className="flex items-center justify-center rounded-[10px] flex-shrink-0 bg-[#042F87] hover:bg-[#031f5c] transition-colors px-3 py-2 text-sm sm:px-[30px] sm:py-3 sm:text-base xl:px-10 xl:py-4"
+              style={{ fontFamily: "Poppins, sans-serif", fontWeight: 600, lineHeight: "24px", color: "#E2E0E5", whiteSpace: "nowrap", textDecoration: "none" }}
+            >
+              Download App
+            </Link>
+            <Link
+              href="/contact"
+              className="hidden xl:flex items-center justify-center rounded-[10px] bg-[#FE6006] hover:bg-[#d94f00] transition-colors px-10 py-4"
+              style={{ fontFamily: "Poppins, sans-serif", fontWeight: 600, fontSize: "16px", lineHeight: "24px", color: "#E2E0E5", whiteSpace: "nowrap", textDecoration: "none" }}
+            >
+              Contact Us
+            </Link>
+          </div>
         </div>
 
-        {/* Desktop CTAs */}
-        {customCta ? (
-          // Custom CTA (for legal pages, payment success, etc.)
-          customCta.type === 'download' ? (
-            <a 
-              href={customCta.href}
-              download={customCta.downloadFilename}
-              className="bg-blue-950 text-white px-6 py-2.5 rounded-full font-semibold hover:bg-blue-900 transition-all hover:scale-105 shadow-lg shadow-blue-200 flex items-center gap-2"
-            >
-              <Download size={18} />
-              <span className="hidden sm:inline">{customCta.text}</span>
-            </a>
-          ) : (
-            <Link 
-              href={customCta.href}
-              className="bg-blue-950 text-white px-6 py-2.5 rounded-full font-semibold hover:bg-blue-900 transition-all hover:scale-105 shadow-lg shadow-blue-200"
-            >
-              {customCta.text}
-            </Link>
-          )
-        ) : (
-          // Default CTAs
-          <div className="hidden lg:flex items-center gap-3">
-            {showEnrollButton && (
-              <Link 
-                href={ctaHref}
-                className="bg-gradient-to-r from-orange-600 to-amber-500 text-white px-6 py-2.5 rounded-full font-semibold hover:shadow-xl transition-all hover:scale-105 shadow-lg shadow-orange-200"
+        {/* Mobile / Tablet Hamburger Menu */}
+        {menuOpen && (
+          <div
+            className="xl:hidden border-t border-gray-100 px-4 py-4 flex flex-col gap-1"
+            style={{ background: "rgba(255, 255, 255, 0.97)", backdropFilter: "blur(8px)" }}
+          >
+            {navLinks.map((link) => {
+              if (link.label === "COURSES") {
+                return (
+                  <div key="COURSES">
+                    <button
+                      onClick={() => setMobileCoursesOpen((o) => !o)}
+                      className={`w-full flex items-center justify-between px-3 py-3 rounded-lg transition-colors bg-transparent border-none cursor-pointer ${
+                        link.active ? "bg-blue-50 text-[#042F87]" : "text-[#343654] hover:bg-gray-50 hover:text-[#042F87]"
+                      }`}
+                      style={{ fontFamily: "Poppins, sans-serif", fontWeight: 600, fontSize: "16px", lineHeight: "24px" }}
+                    >
+                      {link.label}
+                      <ChevronDown rotated={mobileCoursesOpen} />
+                    </button>
+                    {mobileCoursesOpen && (
+                      <CourseAccordion onClose={() => setMenuOpen(false)} />
+                    )}
+                  </div>
+                );
+              }
+              return (
+                <Link
+                  key={link.label}
+                  href={link.href}
+                  onClick={() => setMenuOpen(false)}
+                  className={`flex items-center justify-between px-3 py-3 rounded-lg transition-colors ${
+                    link.active ? "bg-blue-50 text-[#042F87]" : "text-[#343654] hover:bg-gray-50 hover:text-[#042F87]"
+                  }`}
+                  style={{ fontFamily: "Poppins, sans-serif", fontWeight: 600, fontSize: "16px", lineHeight: "24px", textDecoration: "none" }}
+                >
+                  {link.label}
+                  {link.hasDropdown && <ChevronDown />}
+                </Link>
+              );
+            })}
+
+            <div className="mt-3 pt-3 border-t border-gray-100">
+              <Link
+                href="/contact"
+                onClick={() => setMenuOpen(false)}
+                className="flex items-center justify-center w-full rounded-[10px] bg-[#FE6006] hover:bg-[#d94f00] transition-colors py-3"
+                style={{ fontFamily: "Poppins, sans-serif", fontWeight: 600, fontSize: "16px", lineHeight: "24px", color: "#E2E0E5", textDecoration: "none" }}
               >
-                {ctaText}
+                Contact Us
               </Link>
-            )}
-            {showExpertButton && (
-              <Link 
-                href="/#contact-form"
-                className="bg-blue-950 text-white px-6 py-2.5 rounded-full font-semibold hover:bg-blue-900 transition-all hover:scale-105 shadow-lg shadow-blue-200"
-              >
-                Talk to an Expert
-              </Link>
-            )}
+            </div>
           </div>
         )}
+      </nav>
 
-        {/* Mobile Menu Button */}
-        {showMobileMenu && (
-          <button 
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="lg:hidden p-2 text-blue-950"
-            aria-label="Toggle menu"
-          >
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              {isMenuOpen ? (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              ) : (
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-              )}
-            </svg>
-          </button>
-        )}
-      </div>
-
-      {/* Mobile Menu */}
-      {showMobileMenu && (
-        <AnimatePresence>
-          {isMenuOpen && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              className="lg:hidden bg-white border-t border-gray-100"
-            >
-              <div className="px-4 py-4 space-y-3">
-              {/* Classes Dropdown Mobile */}
-              <div>
-                <button
-                  onClick={() => setIsClassesDropdownOpen(!isClassesDropdownOpen)}
-                  className="w-full flex items-center justify-between py-2 text-blue-900 hover:text-orange-600 font-medium"
-                >
-                  Classes
-                  <svg 
-                    className={`w-4 h-4 transition-transform ${isClassesDropdownOpen ? 'rotate-180' : ''}`}
-                    fill="none" 
-                    stroke="currentColor" 
-                    viewBox="0 0 24 24"
-                  >
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                  </svg>
-                </button>
-                
-                <AnimatePresence>
-                  {isClassesDropdownOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.2 }}
-                      className="overflow-hidden pl-4 space-y-2 mt-2"
-                    >
-                      {classLinks.map((classItem) => (
-                        <Link
-                          key={classItem.number}
-                          href={classItem.href}
-                          className="block py-2 text-sm text-blue-800 hover:text-orange-600"
-                          onClick={() => {
-                            setIsMenuOpen(false);
-                            setIsClassesDropdownOpen(false);
-                          }}
-                        >
-                          {classItem.label}
-                        </Link>
-                      ))}
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-
-              <Link 
-                href="/students" 
-                className="block py-2 text-blue-900 hover:text-orange-600 font-medium"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Student's Corner
-              </Link>
-                <Link 
-                  href="/parents" 
-                  className="block py-2 text-blue-900 hover:text-orange-600 font-medium"
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  Parent's Corner
-                </Link>
-                <Link 
-                  href="/courses" 
-                  className="block py-2 text-blue-900 hover:text-orange-600 font-medium"
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  Our Courses
-                </Link>
-                <Link 
-                  href="/contact" 
-                  className="block py-2 text-blue-900 hover:text-orange-600 font-medium"
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  Contact Us
-                </Link>
-                
-                {customCta ? (
-                  <div className="pt-3">
-                    {customCta.type === 'download' ? (
-                      <a 
-                        href={customCta.href}
-                        download={customCta.downloadFilename}
-                        className="block text-center bg-blue-950 text-white px-6 py-2.5 rounded-full font-semibold flex items-center justify-center gap-2"
-                        onClick={() => setIsMenuOpen(false)}
-                      >
-                        <Download size={18} />
-                        {customCta.text}
-                      </a>
-                    ) : (
-                      <Link 
-                        href={customCta.href}
-                        className="block text-center bg-blue-950 text-white px-6 py-2.5 rounded-full font-semibold"
-                        onClick={() => setIsMenuOpen(false)}
-                      >
-                        {customCta.text}
-                      </Link>
-                    )}
-                  </div>
-                ) : (
-                  <div className="pt-3 space-y-2">
-                    {showEnrollButton && (
-                      <Link 
-                        href={ctaHref}
-                        className="block text-center bg-gradient-to-r from-orange-600 to-amber-500 text-white px-6 py-2.5 rounded-full font-semibold"
-                        onClick={() => setIsMenuOpen(false)}
-                      >
-                        {ctaText}
-                      </Link>
-                    )}
-                    {showExpertButton && (
-                      <Link 
-                        href="/#contact-form"
-                        className="block text-center bg-blue-950 text-white px-6 py-2.5 rounded-full font-semibold"
-                        onClick={() => setIsMenuOpen(false)}
-                      >
-                        Talk to an Expert
-                      </Link>
-                    )}
-                  </div>
-                )}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      )}
-    </nav>
+      {/* Spacer */}
+      <div className="h-[80px] lg:h-[88px] xl:h-[112px]" />
+    </>
   );
 }
