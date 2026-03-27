@@ -147,6 +147,7 @@ export default function Footer() {
   const [email, setEmail] = useState("");
 
   return (
+    <>
     <footer className="w-full" style={{ backgroundColor: "#E0DEDE" }}>
 
       {/* ── DESKTOP (xl+): 5-column row, icons in 4-col grid (2 rows) ── */}
@@ -185,5 +186,19 @@ export default function Footer() {
       </div>
 
     </footer>
+
+    {/* Copyright Bar */}
+    <div className="w-full bg-[#FA7D37] flex flex-col sm:flex-row items-center justify-between gap-3 px-4 sm:px-6 xl:px-[180px] py-8">
+      <div className="flex items-center gap-2">
+        <img src="/assets/copyright.svg" alt="Copyright" className="w-[21px] h-[21px] flex-shrink-0" />
+        <span className="text-[#262626] text-base font-normal leading-6">
+          2026 Skillsnap Learning Pvt. Ltd. All rights reserved.
+        </span>
+      </div>
+      <span className="text-[#262626] text-base font-normal leading-6 sm:text-right">
+        Privacy Policy &nbsp;|&nbsp; Terms of Use
+      </span>
+    </div>
+    </>
   );
 }
