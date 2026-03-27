@@ -148,7 +148,18 @@ export default function Footer() {
 
   return (
     <>
-    <footer className="w-full" style={{ backgroundColor: "#E0DEDE" }}>
+    <footer className="relative w-full overflow-hidden" style={{ backgroundColor: "#E0DEDE" }}>
+
+      {/* Centered background image */}
+      <img
+        src="/assets/footer-bg.png"
+        alt=""
+        aria-hidden="true"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none select-none"
+      />
+
+      {/* Content sits above bg image */}
+      <div className="relative z-10">
 
       {/* ── DESKTOP (xl+): 5-column row, icons in 4-col grid (2 rows) ── */}
       <div className="hidden xl:flex flex-row gap-10 items-start px-[180px] py-[72px]">
@@ -185,6 +196,7 @@ export default function Footer() {
         <SubscribeBlock email={email} setEmail={setEmail} />
       </div>
 
+      </div>{/* end relative z-10 */}
     </footer>
 
     {/* Copyright Bar */}
