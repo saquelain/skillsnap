@@ -1,7 +1,16 @@
 import React from "react";
-const banner = "/assets/home-banner.jpg";
 
-export default function HeroSection() {
+const HOME_BANNER = "/assets/home-banner.jpg";
+
+export default function HeroSection({
+  bannerImage,
+  hideFeatureCard = false,
+}: {
+  bannerImage?: string;
+  hideFeatureCard?: boolean;
+}) {
+  const banner = bannerImage ?? HOME_BANNER;
+
   return (
 <section className="relative w-full bg-white">
       {/* BACKGROUND IMAGE */}
@@ -14,6 +23,7 @@ export default function HeroSection() {
       </div>
 
       {/* FLOATING CARD WRAPPER */}
+      {!hideFeatureCard && (
       <div className="relative z-10 px-3 sm:px-6 md:px-10 lg:px-20
                       mt-6 md:mt-8 lg:-mt-10">
 
@@ -55,6 +65,7 @@ export default function HeroSection() {
 
         </div>
       </div>
+      )}
     </section>
   );
 }
