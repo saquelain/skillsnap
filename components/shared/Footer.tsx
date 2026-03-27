@@ -1,14 +1,14 @@
 import { useState } from "react";
 
 const socialIcons = [
-  { src: "/assets/fi_15047435.png", alt: "Facebook" },
-  { src: "/assets/fi_3955024.png", alt: "Instagram" },
-  { src: "/assets/fi_5969020.png", alt: "X" },
-  { src: "/assets/fi_3670147.png", alt: "YouTube" },
-  { src: "/assets/fi_145808.png", alt: "Pinterest" },
-  { src: "/assets/fi_145807.png", alt: "LinkedIn" },
-  { src: "/assets/fi_3670051.png", alt: "WhatsApp" },
-  { src: "/assets/fi_5968804.png", alt: "Telegram" },
+  { src: "/assets/fi_15047435.png", alt: "Facebook", link: "https://www.facebook.com/profile.php?id=61586000617763" },
+  { src: "/assets/fi_3955024.png", alt: "Instagram", link: "https://www.instagram.com/skillsnaplearning" },
+  { src: "/assets/fi_5969020.png", alt: "X", link: "https://x.com/skillsnaplearn" },
+  { src: "/assets/fi_3670147.png", alt: "YouTube", link: "https://www.youtube.com/@skillsnaplearn" },
+  { src: "/assets/fi_145808.png", alt: "Pinterest", link: "https://www.pinterest.com/skillsnaplearning" },
+  { src: "/assets/fi_145807.png", alt: "LinkedIn", link: "https://www.linkedin.com/company/skillsnap-learning-pvt-ltd/posts/?feedView=all" },
+  { src: "/assets/fi_3670051.png", alt: "WhatsApp", link: "https://wa.me/919876543210" },
+  { src: "/assets/fi_5968804.png", alt: "Telegram", link: "https://t.me/skillsnaplearn" },
 ];
 
 const companyLinks = [
@@ -39,7 +39,7 @@ function BrandBlock({ layout }: { layout: "grid" | "flex" }) {
       {layout === "grid" ? (
         <div className="grid grid-cols-4 gap-2">
           {socialIcons.map((icon) => (
-            <a key={icon.alt} href="#" aria-label={icon.alt}>
+            <a key={icon.alt} href={icon.link} target="_blank" rel="noopener noreferrer" aria-label={icon.alt}>
               <img src={icon.src} alt={icon.alt} className="w-9 h-9 object-contain" />
             </a>
           ))}
@@ -47,7 +47,7 @@ function BrandBlock({ layout }: { layout: "grid" | "flex" }) {
       ) : (
         <div className="flex flex-row flex-wrap gap-3">
           {socialIcons.map((icon) => (
-            <a key={icon.alt} href="#" aria-label={icon.alt}>
+            <a key={icon.alt} href={icon.link} target="_blank" rel="noopener noreferrer" aria-label={icon.alt}>
               <img src={icon.src} alt={icon.alt} className="w-9 h-9 object-contain" />
             </a>
           ))}
