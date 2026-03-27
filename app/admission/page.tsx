@@ -6,7 +6,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Suspense } from 'react';
-import Navbar from '@/components/Navbar';
+import Navbar from '@/components/shared/Navbar';
 import { 
   ArrowLeft,
   User,

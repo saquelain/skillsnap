@@ -1,5 +1,5 @@
 import React from "react";
-const banner = "/assets/banner.jpg";
+const banner = "/assets/home-banner.jpg";
 
 export default function HeroSection() {
   return (

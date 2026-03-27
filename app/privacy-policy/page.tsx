@@ -4,7 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowLeft, Download } from 'lucide-react';
-import Navbar from '@/components/Navbar';
+import Navbar from '@/components/shared/Navbar';
 
 export default function PrivacyPolicy() {
   return (

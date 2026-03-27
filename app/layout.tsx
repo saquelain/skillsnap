@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Montserrat, Poppins } from "next/font/google";
 import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google';
 import "./globals.css";
-import { OrganizationSchema } from '@/components/StructuredData';
+import { OrganizationSchema } from '@/components/shared/StructuredData';
 
 
 const geistSans = Geist({

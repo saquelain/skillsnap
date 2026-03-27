@@ -4,7 +4,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import Image from 'next/image';
-import Navbar from '@/components/Navbar';
+import Navbar from '@/components/shared/Navbar';
 import { 
   Heart, 
   BookOpen, 

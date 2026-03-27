@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import { Phone, Mail, MessageCircle, MapPin, ChevronDown, ChevronUp, Facebook, Instagram, Linkedin, Youtube, Users, BookOpen, Shield } from 'lucide-react';
-import Navbar from '@/components/Navbar';
+import Navbar from '@/components/shared/Navbar';
 
 // — same FadeIn pattern used across your project —
 const FadeIn = ({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) => (

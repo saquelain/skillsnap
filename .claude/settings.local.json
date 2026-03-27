@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mv Navbar.tsx Footer.tsx StructuredData.tsx FAQSection.tsx shared/)",
+      "Bash(mv HeroSection.tsx TeachingFlow.tsx ExploreCourses.tsx WhyStudents.tsx WhyParents.tsx WhyChooseUs.tsx TeamSection.tsx FounderSection.tsx ContactSection.tsx LearningJourney.tsx AppDownload.tsx home/)",
+      "Bash(cd:*)",
+      "Bash(sed -i \"s|from ''@/components/StructuredData''|from ''@/components/shared/StructuredData''|g\" app/layout.tsx)",
+      "Bash(sed -i \"s|from ''@/components/Footer''|from ''@/components/shared/Footer''|g\" app/page.tsx)",
+      "Bash(sed -i \"s|from ''@/components/FAQSection''|from ''@/components/shared/FAQSection''|g\" app/page.tsx)",
+      "Bash(sed -i \"s|from ''@/components/HeroSection''|from ''@/components/home/HeroSection''|g\" app/page.tsx)",
+      "Bash(sed -i \"s|from ''@/components/TeachingFlow''|from ''@/components/home/TeachingFlow''|g\" app/page.tsx)",
+      "Bash(sed -i \"s|import\\(''@/components/LearningJourney''\\)|import\\(''@/components/home/LearningJourney''\\)|g\" /c/Users/Abcom/Downloads/ss3/app/page.tsx)",
+      "Bash(sed -i \"s|import\\(''@/components/AppDownload''\\)|import\\(''@/components/home/AppDownload''\\)|g\" /c/Users/Abcom/Downloads/ss3/app/page.tsx)"
+    ]
+  }
+}

@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useParams } from 'next/navigation';
-import Navbar from '@/components/Navbar';
+import Navbar from '@/components/shared/Navbar';
 import { getClassData } from '@/app/classes-data';
 import { CURRICULUM_DATA } from '@/app/curriculum';
 import { getClassSeoData } from '@/app/classes-seo-data';

@@ -22,7 +22,7 @@ import {
   ChevronRight,
   Quote,
 } from 'lucide-react';
-import Navbar from '@/components/Navbar';
+import Navbar from '@/components/shared/Navbar';
 import { CURRICULUM_DATA } from '../curriculum';
 
 const BATCH_PLANS = {

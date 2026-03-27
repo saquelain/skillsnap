@@ -6,7 +6,7 @@ import Image from 'next/image';
 import dynamic from 'next/dynamic';
 import { CURRICULUM_DATA } from './curriculum';
 import { FAQ_DATA } from './faqs-data';
-import Navbar from '@/components/Navbar';
+import Navbar from '@/components/shared/Navbar';
 import { 
   CheckCircle, 
   BookOpen, 
@@ -36,19 +36,19 @@ import {
   ArrowRight
 } from 'lucide-react';
 import Link from 'next/link';
-import HeroSection from '@/components/HeroSection';
-import TeachingFlow from '@/components/TeachingFlow';
-import ExploreCourses from '@/components/ExploreCourses';
-import WhyStudents from '@/components/WhyStudents';
-import WhyParents from '@/components/WhyParents';
-import WhyChooseUs from '@/components/WhyChooseUs';
-import FAQSection from '@/components/FAQSection';
-import TeamSection from '@/components/TeamSection';
-import FounderSection from '@/components/FounderSection';
-import ContactSection from '@/components/ContactSection';
-import Footer from '@/components/Footer';
+import HeroSection from '@/components/home/HeroSection';
+import TeachingFlow from '@/components/home/TeachingFlow';
+import ExploreCourses from '@/components/home/ExploreCourses';
+import WhyStudents from '@/components/home/WhyStudents';
+import WhyParents from '@/components/home/WhyParents';
+import WhyChooseUs from '@/components/home/WhyChooseUs';
+import FAQSection from '@/components/shared/FAQSection';
+import TeamSection from '@/components/home/TeamSection';
+import FounderSection from '@/components/home/FounderSection';
+import ContactSection from '@/components/home/ContactSection';
+import Footer from '@/components/shared/Footer';
 
-const LearningJourney = dynamic(() => import('@/components/LearningJourney'), {
+const LearningJourney = dynamic(() => import('@/components/home/LearningJourney'), {
   loading: () => (
     <div className="py-24 bg-white border-t border-gray-100">
       <div className="max-w-7xl mx-auto px-6 text-center">
@@ -62,7 +62,7 @@ const LearningJourney = dynamic(() => import('@/components/LearningJourney'), {
   ssr: false
 });
 
-const AppDownload = dynamic(() => import('@/components/AppDownload'), {
+const AppDownload = dynamic(() => import('@/components/home/AppDownload'), {
   loading: () => (
     <div className="bg-blue-950 py-24">
       <div className="max-w-7xl mx-auto px-6 text-center">
