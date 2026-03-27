@@ -149,7 +149,7 @@ export default function FAQSection() {
                 left: "50%",
                 transform: "translateX(-50%)",
                 borderRadius: "50%",
-                background: "#D4A843",
+                background: "#F2C855",
                 zIndex: 0,
               }}
             />
