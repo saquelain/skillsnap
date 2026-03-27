@@ -43,15 +43,17 @@ export default function FAQSection() {
   return (
     <section className="w-full overflow-hidden bg-[#F2F2F7] py-16 sm:py-20 px-4 sm:px-6 lg:px-10">
       <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-10 lg:gap-14">
-
+        
         {/* Left: Circle + Image */}
-        <div className="relative flex-shrink-0 flex items-end justify-center w-full max-w-[320px] sm:max-w-[380px] lg:max-w-[440px]">
-          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[220px] h-[220px] sm:w-[280px] sm:h-[280px] lg:w-[380px] lg:h-[380px] bg-[#F2C855] rounded-full" />
-          <img
-            src={kidImage}
-            alt="Student with skateboard"
-            className="relative z-10 w-full h-auto object-contain"
-          />
+        <div className="relative flex-shrink-0 flex items-end justify-center w-full max-w-[380px] sm:max-w-[440px] lg:max-w-[520px]">
+          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[280px] h-[280px] sm:w-[340px] sm:h-[340px] lg:w-[440px] lg:h-[440px] bg-[#F2C855] rounded-full" />
+          <div className="relative z-10" style={{ clipPath: 'inset(0 0 0 0 round 0 0 50% 50%)' }}>
+            <img
+              src={kidImage}
+              alt="Student with skateboard"
+              className="w-full h-auto object-contain"
+            />
+          </div>
         </div>
 
         {/* Right: FAQ Content */}
