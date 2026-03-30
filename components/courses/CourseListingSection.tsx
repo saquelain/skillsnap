@@ -10,8 +10,10 @@ export interface Course {
   title: string;
   description: string;
   subject: string;
+  subjectLabel?: string;      // e.g. "Math, English, Science & Social Science"
   price: number;
-  badge?: "CORE" | "ACHIEVER";
+  originalPrice?: number;     // e.g. 19999 (for strikethrough)
+  badge?: "CORE" | "ACHIEVER" | "FUTURE PLUS";
   image: string;
   facultyAvatar?: string;
   sessionCount?: number;
@@ -45,81 +47,118 @@ function CourseCard({
   onViewDetails?: (c: Course) => void;
   onEnroll?: (c: Course) => void;
 }) {
-  return (
-    <div className="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-md transition-shadow duration-200 flex flex-col">
-      {/* Thumbnail */}
-      <div className="relative w-full h-52 shrink-0">
-        <Image
-          src={course.image}
-          alt={course.title}
-          fill
-          className="object-cover"
-        />
+  const discount =
+    course.originalPrice && course.originalPrice > course.price
+      ? Math.round(((course.originalPrice - course.price) / course.originalPrice) * 100)
+      : null;
 
-        {/* Badge */}
+  return (
+    <div className="bg-white rounded-3xl overflow-hidden flex flex-col gap-5 p-4" style={{ outline: "1px solid #E2E0E5" }}>
+
+      {/* ── Thumbnail ── */}
+      <div className="relative w-full h-[230px] rounded-xl flex flex-col justify-end pb-3 px-4" style={{ backgroundColor: "#FF5E54" }}>
+        <Image src={course.image} alt={course.title} fill className="object-cover" />
+
+        {/* CORE / ACHIEVER badge — top-left diagonal ribbon */}
         {course.badge && (
-          <span
-            className={`absolute top-3 left-3 text-xs font-bold tracking-widest uppercase px-2.5 py-1 rounded-full ${
-              BADGE_STYLES[course.badge] ?? "bg-gray-100 text-gray-700"
-            }`}
+          <div
+            className="absolute flex items-center justify-center px-6 py-1 z-10"
+            style={{
+              top: -16,
+              left: -16,
+              background: "linear-gradient(324deg, #F16022 0%, #FFDED0 100%)",
+              borderRadius: "0px 0px 0px 0px",
+            }}
           >
-            {course.badge}
-          </span>
+            <span className="text-white text-base font-medium leading-6">{course.badge}</span>
+          </div>
         )}
 
-        {/* Subject + Price pills */}
-        <div className="absolute bottom-0 left-0 right-0 flex items-end justify-between px-3 pb-3">
-          <span className="bg-white/90 backdrop-blur-sm text-gray-800 text-xs font-semibold px-3 py-1 rounded-full shadow-sm">
-            {course.subject}
-          </span>
-          <span className="bg-[#F97316] text-white text-xs font-bold px-3 py-1 rounded-full shadow-sm">
-            {formatPrice(course.price)}
-          </span>
-        </div>
-      </div>
-
-      {/* Content */}
-      <div className="flex flex-col flex-1 p-4 gap-2">
-        <h3 className="text-base font-bold text-gray-900 leading-snug">
-          {course.title}
-        </h3>
-        <p className="text-sm text-gray-500 leading-relaxed line-clamp-2 flex-1">
-          {course.description}
-        </p>
-
-        {/* Meta row */}
-        <div className="flex items-center gap-4 mt-1">
-          <div className="flex items-center gap-1.5">
-            <div className="relative w-5 h-5 rounded-full overflow-hidden shrink-0">
-              <Image
-                src={course.facultyAvatar ?? "/assets/avatars/faculty-default.png"}
-                alt="Faculty"
-                fill
-                className="object-cover"
-              />
-            </div>
-            <span className="text-xs text-gray-500">By Expert Faculty</span>
-          </div>
-
-          <div className="flex items-center gap-1.5">
-            <Clock size={14} className="text-gray-400 shrink-0" />
-            <span className="text-xs text-gray-500">
-              {course.sessionCount ?? 100}+ Sessions
+        {/* Subject label pill — bottom */}
+        <div className="relative z-10 self-stretch">
+          <div className="bg-white rounded-full px-3 flex items-center justify-center h-[30px]">
+            <span className="text-[#262626] text-sm font-medium leading-[21px] text-center">
+              {course.subjectLabel ?? course.subject}
             </span>
           </div>
         </div>
+      </div>
 
-        {/* CTA buttons */}
-        <div className="flex gap-2 mt-3">
+      {/* ── Content ── */}
+      <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-4">
+
+          {/* Price row + title + description */}
+          <div className="flex flex-col gap-3">
+            {/* Price */}
+            <div className="flex items-end gap-3">
+              <span className="text-[#000929] text-[28px] font-semibold leading-[42px]">
+                {formatPrice(course.price)}
+              </span>
+              {course.originalPrice && (
+                <span className="text-[#555555] text-xl font-normal leading-[30px] line-through">
+                  {formatPrice(course.originalPrice)}
+                </span>
+              )}
+              {discount && (
+                <span className="text-[#555555] text-xl font-medium leading-[30px]">
+                  {discount}% off
+                </span>
+              )}
+            </div>
+
+            {/* Title */}
+            <h3 className="text-[#262626] text-2xl font-semibold leading-9" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+              {course.title}
+            </h3>
+
+            {/* Description */}
+            <p className="text-[#474967] text-base font-normal leading-6" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+              {course.description}
+            </p>
+          </div>
+
+          {/* Meta pills */}
+          <div className="flex items-center gap-[5px]">
+            {/* By Expert Faculty */}
+            <div className="flex items-center gap-2 px-2 py-2 rounded-full" style={{ outline: "1px solid #E2E0E5" }}>
+              <div className="relative w-5 h-5 rounded-full overflow-hidden shrink-0">
+                <Image
+                  src={course.facultyAvatar ?? "/assets/avatars/faculty-default.png"}
+                  alt="Faculty"
+                  fill
+                  className="object-cover"
+                />
+              </div>
+              <span className="text-[#262626] text-xs font-medium leading-[18px]" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+                By Expert Faculty
+              </span>
+            </div>
+
+            {/* Sessions */}
+            <div className="flex items-center gap-2 px-2 py-2 rounded-full" style={{ outline: "1px solid #E2E0E5" }}>
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0">
+                <circle cx="10" cy="10" r="10" fill="#9899B3" fillOpacity="1" />
+                <path d="M8 7L14 10L8 13V7Z" fill="#FFFFFF" />
+              </svg>
+              <span className="text-[#262626] text-xs font-medium leading-[18px]" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
+                {course.sessionCount ?? 100}+ Sessions
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* Buttons */}
+        <div className="flex items-center gap-4">
           <button
             onClick={() => onViewDetails?.(course)}
-            className="flex-1 py-2.5 rounded-lg border-2 border-[#1E3A8A] text-[#1E3A8A] text-sm font-semibold hover:bg-[#1E3A8A] hover:text-white transition-colors duration-150"
+            className="flex-1 py-3 px-[30px] bg-[#042F87] rounded-[10px] text-[#E2E0E5] text-base font-semibold leading-6 text-center hover:bg-[#031f5a] transition-colors"
           >
             View Details
           </button>
           <button
             onClick={() => onEnroll?.(course)}
-            className="flex-1 py-2.5 rounded-lg bg-[#F97316] text-white text-sm font-semibold hover:bg-[#EA6C0A] transition-colors duration-150"
+            className="flex-1 py-3 px-[30px] bg-[#FE6006] rounded-[10px] text-[#E2E0E5] text-base font-semibold leading-6 text-center hover:bg-[#d94f00] transition-colors"
           >
             Enroll Now
           </button>
@@ -145,7 +184,7 @@ export default function CourseListingSection({
           {classLabel} Courses
         </h2>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {courses.map((course) => (
             <CourseCard
               key={course.id}
