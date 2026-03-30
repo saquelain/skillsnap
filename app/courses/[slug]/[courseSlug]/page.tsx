@@ -9,6 +9,7 @@ import CourseDetailsSection from "@/components/courses/CourseDetailsSection";
 import EmiOptionsSection from "@/components/courses/EmiOptionsSection";
 import FAQSection, { type FaqItem } from "@/components/shared/FAQSection";
 import { type Course } from "@/components/courses/CourseListingSection";
+import BatchScheduleSection from "@/components/courses/BatchScheduleSection";
 
 /* ── Reuse the same course data — single source of truth ─────── */
 const ALL_COURSES: Record<string, Course & { detailDescription?: string }> = {
@@ -187,6 +188,17 @@ export default function CourseDetailPage() {
           "Access from mobile",
         ]}
         enrollHref="/admission"
+      />
+      <BatchScheduleSection
+        courseLabel="Skillsnap 6 Course (2026-27)"
+        latestBatch="06 Apr 2026"
+        nextBatch="Coming Soon"
+        subjects={[
+          { label: "Maths", href: "#" },
+          { label: "English", href: "#" },
+          { label: "Science", href: "#" },
+          { label: "Social Science", href: "#" },
+        ]}
       />
       <EmiOptionsSection enrollHref="/admission" />
       <FAQSection hideImage faqs={COURSE_FAQS} />
