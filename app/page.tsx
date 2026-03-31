@@ -11,7 +11,7 @@ import WhyChooseUs from '@/components/home/WhyChooseUs';
 import FAQSection from '@/components/shared/FAQSection';
 import TeamSection from '@/components/home/TeamSection';
 import FounderSection from '@/components/home/FounderSection';
-import ContactSection from '@/components/home/ContactSection';
+import ContactSection from '@/components/shared/ContactSection';
 import Footer from '@/components/shared/Footer';
 
 
