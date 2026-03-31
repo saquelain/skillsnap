@@ -146,14 +146,16 @@ export default function CourseDetailPage() {
         ]}
         highlightsFooter="This course offers a fun and engaging approach to learning, blending essential skills with creative activities. It focuses on building confidence, critical thinking, and life skills, providing a supportive environment where children can thrive while parents enjoy the learning journey together."
         price={course.price}
-        priceSubtitle="Navigating the world of education can feel overwhelming for parents, but it doesn't have to be!"
+        originalPrice={course?.originalPrice}
+        priceSubtitle="Structured learning that builds consistency, clarity and confidence."
         features={[
-          "300+ Video Lessons",
-          "100+ Tests",
-          "Doubt Support",
-          "Performance Reports",
-          "12 Months Access",
-          "Access from mobile",
+          "300+ Concept Video Lectures",
+          "Daily MCQ Practice (15 per session)",
+          "Complete Chapter Notes (PDF)",
+          "Chapter Tests & Monthly Assessments",
+          "AI Doubt Solving + Discussion Forum",
+          "Smart Timetable & Progress Tracking",
+          "Full Academic Year Access",
         ]}
         enrollHref="/admission"
       />
@@ -168,7 +170,7 @@ export default function CourseDetailPage() {
           { label: "Social Science", href: "#" },
         ]}
       />
-      <EmiOptionsSection enrollHref="/admission" />
+      {/* <EmiOptionsSection enrollHref="/admission" /> */}
       <FAQSection hideImage faqs={COURSE_FAQS} />
       <Footer />
     </>

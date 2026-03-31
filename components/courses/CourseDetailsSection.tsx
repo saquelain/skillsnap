@@ -18,6 +18,7 @@ interface CourseDetailsSectionProps {
   highlights: Highlight[];
   highlightsFooter: string;
   price: number;
+  originalPrice?: number;
   priceSubtitle: string;
   features: string[];
   enrollHref?: string;
@@ -37,10 +38,17 @@ export default function CourseDetailsSection({
   highlights,
   highlightsFooter,
   price,
+  originalPrice,
   priceSubtitle,
   features,
   enrollHref = "/admission",
 }: CourseDetailsSectionProps) {
+
+  const discount =
+    originalPrice && originalPrice > price
+      ? Math.round(((originalPrice - price) / originalPrice) * 100)
+      : null;
+
   return (
     <section className="w-full py-16 sm:py-20 px-4 sm:px-6 lg:px-10">
       <div className="max-w-7xl mx-auto flex flex-col xl:flex-row items-start gap-14 lg:gap-20">
@@ -124,14 +132,35 @@ export default function CourseDetailsSection({
         >
           <div className="flex flex-col gap-5">
             {/* Price */}
-            <div className="flex flex-col gap-[18px]">
-              <h3 className="text-[#262626] text-3xl sm:text-[36px] font-bold leading-tight">
+            <div className="flex flex-row gap-[18px]">
+              <span className="text-[#262626] text-3xl sm:text-[36px] font-bold leading-tight">
                 {formatPrice(price)}
-              </h3>
-              <p className="text-[#474967] text-base font-normal leading-6">
-                {priceSubtitle}
-              </p>
+              </span>
+              {originalPrice && (
+                <span className="text-[#555555] text-xl font-normal leading-[30px] line-through">
+                  {formatPrice(originalPrice)}
+                </span>
+              )}
+              {discount && (
+                <span className="text-[#555555] text-xl font-medium leading-[30px]">
+                  {discount}% off
+                </span>
+              )}
             </div>
+            {/* EMI badges */}
+            <div className="flex flex-wrap gap-4">
+              <div className="flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#FE6006] shrink-0" />
+                <span className="text-[#FE6006] text-base font-semibold leading-6">No cost EMI available</span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#FE6006] shrink-0" />
+                <span className="text-[#FE6006] text-base font-semibold leading-6">Customize EMI option</span>
+              </div>
+            </div>
+            <p className="text-[#474967] text-base font-normal leading-6">
+              {priceSubtitle}
+            </p>
 
             <hr className="border-[#D0D0DD]" />
 
