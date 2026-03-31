@@ -3,7 +3,7 @@
 import React from "react";
 import Navbar from "@/components/shared/Navbar";
 import Footer from "@/components/shared/Footer";
-import BlogHero from "@/components/blog/BlogDetailHero";
+import BlogHero from "@/components/blog/BlogListingHero";
 import BlogListingSection from "@/components/blog/BlogListingSection";
 import ContactSection from "@/components/shared/ContactSection";
 
