@@ -2,7 +2,11 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useState, useRef, useEffect } from "react";
 const contactImg = "/assets/contact.jpg";
 
-export default function ContactSection() {
+interface ContactSectionProps {
+  bgColor?: string;
+}
+
+export default function ContactSection({ bgColor }: ContactSectionProps) {
   const [classOpen, setClassOpen] = useState(false);
   const [boardOpen, setBoardOpen] = useState(false);
   const [selectedClass, setSelectedClass] = useState("");
@@ -31,12 +35,8 @@ export default function ContactSection() {
   const boards = ["CBSE", "ICSE", "State Board"];
 
   return (
-    <section className="bg-white w-full py-16 sm:py-20 px-4 sm:px-6 lg:px-10 relative overflow-hidden">
+    <section className={`${bgColor ? bgColor : 'bg-white'} w-full py-16 sm:py-20 px-4 sm:px-6 lg:px-10 relative overflow-hidden`}>
 
-      {/* Decorative stars */}
-      <svg className="absolute top-8 left-6 opacity-70" width="24" height="24" viewBox="0 0 24 24" fill="none">
-        <path d="M12 2L13.8 8.2H20.4L15 11.8L16.8 18L12 14.4L7.2 18L9 11.8L3.6 8.2H10.2L12 2Z" fill="#FF5E54"/>
-      </svg>
       <svg className="absolute top-16 right-10 opacity-50" width="16" height="16" viewBox="0 0 24 24" fill="none">
         <path d="M12 2L13.8 8.2H20.4L15 11.8L16.8 18L12 14.4L7.2 18L9 11.8L3.6 8.2H10.2L12 2Z" fill="#FF5E54"/>
       </svg>

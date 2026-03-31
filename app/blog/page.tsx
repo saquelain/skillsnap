@@ -16,7 +16,9 @@ export default function BlogPage() {
         description="Anyone who isn't embarrassed of who they were last year probably isn't learning enough."
         />
       <BlogListingSection />
-      <ContactSection />
+      <ContactSection 
+        bgColor="bg-gray-100"
+        />
 
       <Footer />
     </>
