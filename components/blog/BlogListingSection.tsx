@@ -342,7 +342,7 @@ export default function BlogListingSection() {
 
         {/* ── Blog Grid ── */}
         {paginated.length > 0 ? (
-          <div className="flex flex-wrap gap-6">
+          <div className="flex flex-wrap gap-10">
             {paginated.map((post) => (
               <BlogCard key={post.id} post={post} />
             ))}
