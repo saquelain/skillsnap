@@ -28,7 +28,6 @@ export default function AboutWhatWeOffer() {
 
         {/* ── Left: Text ── */}
         <div className="flex-1 flex flex-col gap-10 min-w-0">
-          {/* Title + subtitle */}
           <div className="flex flex-col gap-4">
             <h2
               className="text-[#262626] font-bold text-3xl sm:text-4xl lg:text-[48px]"
@@ -44,7 +43,6 @@ export default function AboutWhatWeOffer() {
             </p>
           </div>
 
-          {/* Offering items */}
           <div className="flex flex-col gap-[18px]">
             {offerings.map((item, i) => (
               <div key={i} className="flex items-start gap-2">
@@ -61,50 +59,54 @@ export default function AboutWhatWeOffer() {
         {/* ── Right: Images ── */}
         <div className="relative shrink-0 w-[320px] sm:w-[400px] lg:w-[480px] h-[420px] sm:h-[500px] lg:h-[560px]">
 
-          {/* Yellow circle */}
+          {/* Yellow circle — clipping container for big image */}
           <div
-            className="absolute right-0 top-1/2"
+            className="absolute right-0 z-10"
             style={{
               width: "329px",
               height: "329px",
               background: "#F2C855",
               borderRadius: "50%",
-              transform: "translateY(-20%) translateX(0%)",
+              top: "50%",
+              transform: "translateY(-20%)",
             }}
-          />
-
-          {/* Big image — child with notebook hat */}
-          <img
-            src="/assets/about/offer-kid-1.png"
-            alt="Child learning"
-            className="absolute right-0 bottom-0 object-contain z-10"
-            style={{ width: "352px", height: "541px" }}
-          />
+          >
+            <img
+              src="/assets/about/offer-kid-1.png"
+              alt="Child learning"
+              className="absolute bottom-0 left-1/2 object-contain object-bottom"
+              style={{
+                width: "352px",
+                height: "541px",
+                transform: "translateX(-50%)",
+              }}
+            />
+          </div>
 
           {/* Small frame — arch shape with second kid */}
-        <div
-        className="absolute bottom-0 left-0 overflow-hidden z-20"
-        style={{
-            width: "194px",
-            height: "230px",
-            borderTopLeftRadius: "168px",
-            borderTopRightRadius: "168px",
-            outline: "6.7px solid #F5CB58",
-            transform: "rotate(-12deg)",
-            transformOrigin: "top left",
-            background: "#61B0A8",
-        }}
-        >
-        <img
-            src="/assets/about/offer-kid-2.png"
-            alt="Child with books"
-            className="absolute inset-0 w-full h-full object-cover object-[120%_80%] scale-120"
-            style={{ 
-                objectPosition: "120% center",
-                transform: "translateY(20px)"  // negative = up, positive = down
+          <div
+            className="absolute bottom-0 left-0 overflow-hidden z-20"
+            style={{
+              width: "194px",
+              height: "230px",
+              borderTopLeftRadius: "168px",
+              borderTopRightRadius: "168px",
+              outline: "6.7px solid #F5CB58",
+              transform: "rotate(-12deg)",
+              transformOrigin: "top left",
+              background: "#61B0A8",
             }}
-        />
-        </div>
+          >
+            <img
+              src="/assets/about/offer-kid-2.png"
+              alt="Child with books"
+              className="absolute inset-0 w-full h-full object-cover"
+              style={{
+                objectPosition: "120% center",
+                transform: "translateY(20px)",
+              }}
+            />
+          </div>
 
         </div>
       </div>
