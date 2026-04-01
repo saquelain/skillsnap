@@ -12,9 +12,16 @@ const socialIcons = [
 ];
 
 const companyLinks = [
-  "About us", "Contact us", "SkillSnap Blog", "News",
-  "Child safety", "Why SkillSnap", "Careers", "Our Culture",
+  { label: "About us", href: "/about" },
+  { label: "Contact us", href: "/contact" },
+  { label: "SkillSnap Blog", href: "/blog" },
+  { label: "News", href: "/news" },
+  { label: "Child safety", href: "/child-safety" },
+  { label: "Why SkillSnap", href: "/why-skillsnap" },
+  { label: "Careers", href: "/careers" },
+  { label: "Our Culture", href: "/culture" },
 ];
+
 const subjectLinks = ["English", "Math", "Science", "Social Science", "Coding"];
 const productLinks = ["Pricing", "What's New", "FAQ's", "Student's Corner", "Parent's Corner"];
 
@@ -62,9 +69,15 @@ function CompanyBlock() {
     <div className="flex flex-col gap-6">
       <h3 className="text-lg font-bold" style={{ color: "#042F87", fontFamily: "'Poppins', sans-serif" }}>Company</h3>
       <ul className="flex flex-col gap-5">
-        {companyLinks.map((link) => (
-          <li key={link}>
-            <a href="#" className="text-base font-medium transition hover:opacity-70" style={{ color: "#042F87", fontFamily: "'Poppins', sans-serif" }}>{link}</a>
+        {companyLinks.map((item) => (
+          <li key={item.label}>
+            <a
+              href={item.href}
+              className="text-base font-medium transition hover:opacity-70"
+              style={{ color: "#042F87", fontFamily: "'Poppins', sans-serif" }}
+            >
+              {item.label}
+            </a>
           </li>
         ))}
       </ul>

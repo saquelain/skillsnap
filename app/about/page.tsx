@@ -1,0 +1,23 @@
+"use client";
+
+import React from "react";
+import Navbar from "@/components/shared/Navbar";
+import Footer from "@/components/shared/Footer";
+import AboutHero from "@/components/about/AboutHero";
+import AboutWhoWeAre from "@/components/about/AboutWhoWeAre";
+import AboutWhatWeOffer from "@/components/about/AboutWhatWeOffer";
+
+export default function AboutPage() {
+  return (
+    <>
+      <Navbar />
+      <AboutHero
+        title="About Us"
+        description="We’re building a smarter way for students to learn — structured, engaging, and designed for real academic results."
+        />
+      <AboutWhoWeAre />
+      <AboutWhatWeOffer />
+      <Footer />
+    </>
+  );
+}
