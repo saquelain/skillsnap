@@ -9,6 +9,7 @@ import AboutWhatWeOffer from "@/components/about/AboutWhatWeOffer";
 import AboutWhySkillSnap from "@/components/about/AboutWhySkillSnap";
 import AboutCommitment from "@/components/about/AboutCommitment";
 import FounderSection from "@/components/shared/FounderSection";
+import ContactSection from "@/components/shared/ContactSection";
 
 export default function AboutPage() {
   return (
@@ -23,6 +24,7 @@ export default function AboutPage() {
       <AboutWhySkillSnap />
       <AboutCommitment />
       <FounderSection />
+      <ContactSection />
       <Footer />
     </>
   );
