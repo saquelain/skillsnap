@@ -57,58 +57,62 @@ export default function AboutWhatWeOffer() {
         </div>
 
         {/* ── Right: Images ── */}
-        <div className="relative shrink-0 w-[320px] sm:w-[400px] lg:w-[480px] h-[420px] sm:h-[500px] lg:h-[560px]">
+<div
+  className="relative shrink-0 mx-auto lg:mx-0"
+  style={{
+    width: "clamp(220px, 40vw, 480px)",
+    height: "clamp(300px, 55vw, 560px)",
+  }}
+>
+  {/* Yellow circle */}
+  <div
+    className="absolute right-0 top-1/2"
+    style={{
+      width: "clamp(180px, 32vw, 329px)",
+      height: "clamp(180px, 32vw, 329px)",
+      background: "#F2C855",
+      borderRadius: "50%",
+      transform: "translateY(-20%)",
+    }}
+  />
 
-          {/* Yellow circle — clipping container for big image */}
-          <div
-            className="absolute right-0 z-10"
-            style={{
-              width: "329px",
-              height: "329px",
-              background: "#F2C855",
-              borderRadius: "50%",
-              top: "50%",
-              transform: "translateY(-20%)",
-            }}
-          >
-            <img
-              src="/assets/about/offer-kid-1.png"
-              alt="Child learning"
-              className="absolute bottom-0 left-1/2 object-contain object-bottom"
-              style={{
-                width: "352px",
-                height: "541px",
-                transform: "translateX(-50%)",
-              }}
-            />
-          </div>
+  {/* Big image */}
+  <img
+    src="/assets/about/offer-kid-1.png"
+    alt="Child learning"
+    className="absolute right-0 bottom-0 object-contain z-10"
+    style={{
+      width: "clamp(180px, 32vw, 352px)",
+      height: "clamp(277px, 49vw, 541px)",
+    }}
+  />
 
-          {/* Small frame — arch shape with second kid */}
-          <div
-            className="absolute bottom-0 left-0 overflow-hidden z-20"
-            style={{
-              width: "194px",
-              height: "230px",
-              borderTopLeftRadius: "168px",
-              borderTopRightRadius: "168px",
-              outline: "6.7px solid #F5CB58",
-              transform: "rotate(-12deg)",
-              transformOrigin: "top left",
-              background: "#61B0A8",
-            }}
-          >
-            <img
-              src="/assets/about/offer-kid-2.png"
-              alt="Child with books"
-              className="absolute inset-0 w-full h-full object-cover"
-              style={{
-                objectPosition: "120% center",
-                transform: "translateY(20px)",
-              }}
-            />
-          </div>
+  {/* Small frame */}
+  <div
+    className="absolute bottom-0 left-0 overflow-hidden z-20"
+    style={{
+      width: "clamp(100px, 18vw, 194px)",
+      height: "clamp(118px, 21vw, 230px)",
+      borderTopLeftRadius: "168px",
+      borderTopRightRadius: "168px",
+      outline: "6.7px solid #F5CB58",
+      transform: "rotate(-12deg) translateX(-15%)",
+      transformOrigin: "top left",
+      background: "#61B0A8",
+    }}
+  >
+    <img
+      src="/assets/about/offer-kid-2.png"
+      alt="Child with books"
+      className="absolute w-full h-full object-cover"
+      style={{
+        objectPosition: "120% center",
+        transform: "translateY(20px)",
+      }}
+    />
+  </div>
 
-        </div>
+</div>
       </div>
     </section>
   );
