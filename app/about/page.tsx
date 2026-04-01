@@ -6,6 +6,7 @@ import Footer from "@/components/shared/Footer";
 import AboutHero from "@/components/about/AboutHero";
 import AboutWhoWeAre from "@/components/about/AboutWhoWeAre";
 import AboutWhatWeOffer from "@/components/about/AboutWhatWeOffer";
+import AboutWhySkillSnap from "@/components/about/AboutWhySkillSnap";
 
 export default function AboutPage() {
   return (
@@ -17,6 +18,7 @@ export default function AboutPage() {
         />
       <AboutWhoWeAre />
       <AboutWhatWeOffer />
+      <AboutWhySkillSnap />
       <Footer />
     </>
   );
