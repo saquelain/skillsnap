@@ -13,7 +13,7 @@ export default function AboutHero({
 }: ContactHeroProps) {
 
   return (
-    <section className="w-full bg-[#FDF5EE] py-12 sm:py-16 px-4 sm:px-6 lg:px-10">
+    <section className="w-full bg-[#FFF0E7] py-20 sm:py-20 px-4 sm:px-6 lg:px-10 h-[350px]">
       <div className="max-w-7xl mx-auto relative flex flex-col items-center text-center gap-4">
 
         {/* Bottom-left star */}
