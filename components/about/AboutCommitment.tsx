@@ -29,14 +29,20 @@ export default function AboutCommitment() {
       <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-16 lg:gap-24">
 
         {/* ── Left: Images ── */}
-        <div className="relative shrink-0 w-[320px] sm:w-[380px] h-[440px] sm:h-[520px]">
-
+        <div
+          className="relative shrink-0 mx-auto lg:mx-0"
+          style={{
+            width: "clamp(220px, 40vw, 380px)",
+            height: "clamp(300px, 55vw, 520px)",
+            transform: "translateX(30%)",
+          }}
+        >
           {/* Big frame — full circle */}
           <div
-            className="absolute top-0 left-8 overflow-hidden"
+            className="absolute top-0 left-4 overflow-hidden"
             style={{
-              width: "280px",
-              height: "380px",
+              width: "clamp(170px, 32vw, 280px)",
+              height: "clamp(230px, 43vw, 380px)",
               borderRadius: "300px",
               outline: "8px solid #F2C855",
               transform: "rotate(11deg)",
@@ -46,7 +52,7 @@ export default function AboutCommitment() {
             <img
               src="/assets/about/commitment-kid-1.jpg"
               alt="Student"
-              className="absolute inset-0 w-full h-full object-cover  brightness-110"
+              className="absolute inset-0 w-full h-full object-cover brightness-110"
             />
           </div>
 
@@ -54,22 +60,21 @@ export default function AboutCommitment() {
           <div
             className="absolute bottom-0 left-0 overflow-hidden z-10"
             style={{
-              width: "200px",
-              height: "275px",
+              width: "clamp(120px, 22vw, 200px)",
+              height: "clamp(165px, 30vw, 275px)",
               borderTopLeftRadius: "200px",
               borderTopRightRadius: "200px",
               outline: "8px solid #00C9B7",
-              transform: "rotate(-27deg) translateX(-70%) translateY(-28%)",
+              transform: "rotate(-27deg) translateX(-100%) translateY(-20%)",
               transformOrigin: "top left",
             }}
           >
             <img
               src="/assets/about/commitment-kid-2.jpg"
               alt="Student"
-              className="absolute inset-0 w-full h-full object-cover object-center brightness-120"
+              className="absolute inset-0 w-full h-full object-cover object-center brightness-110"
             />
           </div>
-
         </div>
 
         {/* ── Right: Text ── */}
@@ -79,7 +84,7 @@ export default function AboutCommitment() {
           <div className="flex flex-col gap-4">
             <h2
               className="text-[#262626] font-bold text-3xl sm:text-4xl lg:text-[48px]"
-              style={{ lineHeight: "57.6px", fontFamily: "Poppins, sans-serif" }}
+              style={{ lineHeight: "1.2", fontFamily: "Poppins, sans-serif" }}
             >
               Our Commitment
             </h2>
