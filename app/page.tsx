@@ -10,7 +10,7 @@ import WhyParents from '@/components/home/WhyParents';
 import WhyChooseUs from '@/components/home/WhyChooseUs';
 import FAQSection from '@/components/shared/FAQSection';
 import TeamSection from '@/components/home/TeamSection';
-import FounderSection from '@/components/home/FounderSection';
+import FounderSection from '@/components/shared/FounderSection';
 import ContactSection from '@/components/shared/ContactSection';
 import Footer from '@/components/shared/Footer';
 
