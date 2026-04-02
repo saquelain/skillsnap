@@ -9,15 +9,17 @@ import { getBlogs } from "@/lib/api";
 export default async function BlogPage({
   searchParams,
 }: {
-  searchParams: { page?: string; category?: string; search?: string };
+  searchParams: Promise<{ page?: string; category?: string; search?: string }>;
 }) {
+  const { page, category, search } = await searchParams;
+
   let blogsData = { blogs: [], pagination: { total: 0, page: 1, limit: 6, totalPages: 1 } };
 
   try {
     blogsData = await getBlogs({
-      page: searchParams.page ? parseInt(searchParams.page) : 1,
-      category: searchParams.category,
-      search: searchParams.search,
+      page: page ? parseInt(page) : 1,
+      category,
+      search,
     });
   } catch (error) {
     console.error("Failed to fetch blogs:", error);
@@ -33,8 +35,8 @@ export default async function BlogPage({
       <BlogListingSection
         blogs={blogsData.blogs}
         pagination={blogsData.pagination}
-        initialCategory={searchParams.category || "All"}
-        initialSearch={searchParams.search || ""}
+        initialCategory={category || "All"}
+        initialSearch={search || ""}
       />
       <ContactSection bgColor="bg-gray-100" />
       <Footer />
