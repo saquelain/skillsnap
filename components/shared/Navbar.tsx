@@ -372,7 +372,12 @@ function ResourcesAccordion({ onClose }: { onClose: () => void }) {
 }
 
 /* ─── Main Navbar ────────────────────────────────────────────────────────── */
-export default function Navbar() {
+interface NavbarProps {
+  activePage?: string;
+  showEnrollButton?: boolean;
+}
+
+export default function Navbar({ activePage, showEnrollButton = true }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [desktopCoursesOpen, setDesktopCoursesOpen] = useState(false);
   const [mobileCoursesOpen, setMobileCoursesOpen] = useState(false);
