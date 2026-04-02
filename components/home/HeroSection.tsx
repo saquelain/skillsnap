@@ -71,7 +71,7 @@ export default function HeroSection({
 }
 
 /* FEATURE CARD */
-function FeatureItem({ title, desc }) {
+function FeatureItem({ title, desc }: { title: string; desc: string }) {
   return (
     <div className="flex flex-col items-center text-center w-full group">
 
