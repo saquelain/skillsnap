@@ -375,9 +375,15 @@ function ResourcesAccordion({ onClose }: { onClose: () => void }) {
 interface NavbarProps {
   activePage?: string;
   showEnrollButton?: boolean;
+  showMobileMenu?: boolean;
+  customCta?: {
+    type: string;
+    text: string;
+    href: string;
+  };
 }
 
-export default function Navbar({ activePage, showEnrollButton = true }: NavbarProps) {
+export default function Navbar({ activePage, showEnrollButton = true, showMobileMenu, customCta }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [desktopCoursesOpen, setDesktopCoursesOpen] = useState(false);
   const [mobileCoursesOpen, setMobileCoursesOpen] = useState(false);
