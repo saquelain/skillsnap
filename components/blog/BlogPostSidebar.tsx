@@ -18,6 +18,7 @@ interface RelatedPost {
   excerpt: string;
   image: string;
   linkLabel?: string;
+  baseUrl?: string;
 }
 
 interface BlogPostSidebarProps {
@@ -90,7 +91,7 @@ export default function BlogPostSidebar({ newsItems = [], relatedPosts = [] }: B
                 <h4 className="text-[#262626] text-lg font-bold leading-snug">{post.title}</h4>
                 <p className="text-[#474967] text-sm font-normal leading-5 line-clamp-2">{post.excerpt}</p>
                 <Link
-                  href={`/blog/${post.slug}`}
+                  href={`${post.baseUrl ?? "/blog"}/${post.slug}`}
                   className="text-[#FE6006] text-sm font-medium underline"
                 >
                   {post.linkLabel ?? "Explore Further"}

@@ -5,7 +5,7 @@ import Footer from "@/components/shared/Footer";
 import BlogPostHero from "@/components/blog/BlogPostHero";
 import BlogPostContent from "@/components/blog/BlogPostContent";
 import BlogPostSidebar from "@/components/blog/BlogPostSidebar";
-import { getBlogBySlug, getBlogs } from "@/lib/api";
+import { getBlogBySlug, getNewsList } from "@/lib/api";
 
 export default async function BlogDetailPage({
   params,
@@ -14,7 +14,7 @@ export default async function BlogDetailPage({
 }) {
   const { slug } = await params;
   let blog = null;
-  let latestBlogs: any[] = [];
+  let latestNews: any[] = [];
 
   try {
     blog = await getBlogBySlug(slug);
@@ -23,13 +23,11 @@ export default async function BlogDetailPage({
   }
 
   try {
-    const data = await getBlogs({ limit: 3 });
-    latestBlogs = data.blogs.filter((b: any) => b.slug !== slug);
+    const data = await getNewsList({ limit: 3 });
+    latestNews = data.news.filter((n: any) => n.slug !== slug);
   } catch (error) {
-    console.error("Failed to fetch latest blogs:", error);
+    console.error("Failed to fetch latest news:", error);
   }
-
-  // rest of the file stays exactly the same
 
   const relatedPosts = (blog.relatedPosts || []).map((post: any) => ({
     slug: post.slug,
@@ -42,14 +40,15 @@ export default async function BlogDetailPage({
     excerpt: post.excerpt,
     image: post.coverImage || "/blogs/blogImage.png",
     linkLabel: "Explore Further",
+    baseUrl: "/blog",
   }));
 
-  const newsItems = latestBlogs.map((post: any) => ({
-    title: post.title,
-    excerpt: post.excerpt,
-    tags: post.tags || [],
-    readTime: post.readTime || "5 min read",
-    image: post.coverImage || "/blogs/blogImage.png",
+  const newsItems = latestNews.map((item: any) => ({
+    title: item.title,
+    excerpt: item.excerpt,
+    tags: item.tags || [],
+    readTime: item.readTime || "5 min read",
+    image: item.coverImage || "/blogs/blogImage.png",
   }));
 
   return (

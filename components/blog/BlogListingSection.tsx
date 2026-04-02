@@ -29,13 +29,14 @@ interface BlogListingSectionProps {
   pagination: Pagination;
   initialCategory: string;
   initialSearch: string;
+  baseUrl?: string;
 }
 
 const TABS = ["All", "Featured", "New", "Hot"] as const;
 type Tab = typeof TABS[number];
 
 /* ── Blog Card ── */
-function BlogCard({ post }: { post: BlogPost }) {
+function BlogCard({ post, baseUrl }: { post: BlogPost; baseUrl: string }) {
   const date = new Date(post.publishedAt).toLocaleDateString("en-US", {
     year: "numeric",
     month: "long",
@@ -68,7 +69,7 @@ function BlogCard({ post }: { post: BlogPost }) {
           </div>
         </div>
         <Link
-          href={`/blog/${post.slug}`}
+          href={`${baseUrl}/${post.slug}`}
           className="text-[#042F87] text-base font-medium leading-6 underline"
         >
           Read More
@@ -150,6 +151,7 @@ export default function BlogListingSection({
   pagination,
   initialCategory,
   initialSearch,
+  baseUrl = "/blog",
 }: BlogListingSectionProps) {
   const router = useRouter();
   const pathname = usePathname();
@@ -241,7 +243,7 @@ export default function BlogListingSection({
         ) : blogs.length > 0 ? (
           <div className="flex flex-wrap gap-10">
             {blogs.map((post) => (
-              <BlogCard key={post._id} post={post} />
+              <BlogCard key={post._id} post={post} baseUrl={baseUrl} />
             ))}
           </div>
         ) : (
