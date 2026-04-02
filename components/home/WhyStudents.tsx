@@ -25,9 +25,9 @@ const problemsData = [
 ];
 
 export default function WhyStudents() {
-  const [activeIndex, setActiveIndex] = useState(1);
+  const [activeIndex, setActiveIndex] = useState<number | null>(1);
 
-  const handleClick = (index) => {
+  const handleClick = (index: number | null) => {
     setActiveIndex(activeIndex === index ? null : index);
   };
 
