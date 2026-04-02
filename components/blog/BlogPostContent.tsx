@@ -77,9 +77,6 @@ function renderBlock(block: ContentBlock, i: number) {
 export default function BlogPostContent({ title, blocks }: BlogPostContentProps) {
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="text-[#262626] text-2xl sm:text-3xl font-bold leading-snug">
-        {title}
-      </h1>
       {blocks.map((block, i) => renderBlock(block, i))}
     </div>
   );
