@@ -35,9 +35,9 @@ const features = [
 ];
 
 export default function SkillSnapSection() {
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [activeIndex, setActiveIndex] = useState<number | null>(0);
 
-  const handleClick = (index) => {
+  const handleClick = (index: number | null) => {
     setActiveIndex(index === activeIndex ? null : index);
   };
 
