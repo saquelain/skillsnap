@@ -527,7 +527,7 @@ export default function Navbar({ activePage, showEnrollButton = true, showMobile
           </div>
 
           {/* RIGHT: CTA Buttons */}
-          <div className="flex items-center gap-6 xl:ml-10 xl:mr-1">
+          <div className="flex items-center gap-6 xl:ml-10 xl:mr-[-120px]">
             <Link
               href="/download"
               className="flex items-center justify-center rounded-[10px] flex-shrink-0 bg-[#042F87] hover:bg-[#031f5c] transition-colors px-3 py-2 text-sm sm:px-[30px] sm:py-3 sm:text-base xl:px-10 xl:py-4"
