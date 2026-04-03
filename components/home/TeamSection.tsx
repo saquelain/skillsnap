@@ -1,8 +1,12 @@
+"use client";
+
 import React, { useState } from "react";
+
 const team1 = "/assets/team1.png";
 const team2 = "/assets/team2.png";
 const team3 = "/assets/team3.png";
 const team4 = "/assets/team4.png";
+const team5 = "/assets/team5.png";
 
 const team = [
   {
@@ -29,6 +33,12 @@ const team = [
     desc: "With 5 years teaching, he makes coding simple and practical, focusing on logic and future tech skills.",
     image: team4,
   },
+  {
+    name: "Varsha Kumari",
+    role: "Science",
+    desc: "With 6 years of teaching experience, she simplifies science concepts and makes learning practical and engaging for students.",
+    image: team5,
+  },
 ];
 
 export default function TeamSection() {
@@ -53,64 +63,39 @@ export default function TeamSection() {
 
       {/* Cards */}
       <div className="max-w-7xl mx-auto">
-        
-        <div className="
-          flex gap-4 overflow-x-auto pb-2
-          sm:grid sm:grid-cols-2
-          lg:grid-cols-3
-          xl:grid-cols-4
-          scrollbar-hide
-          px-2 py-2
-        ">
+        <div className="flex gap-4 overflow-x-auto pb-4 scrollbar-hide px-2">
           {team.map((item, index) => {
             const isActive = index === activeIndex;
-
             return (
               <div
                 key={index}
                 onClick={() => handleClick(index)}
                 className={`
-                  min-w-[240px] sm:min-w-0
-                  rounded-3xl p-4 sm:p-5 lg:p-6 cursor-pointer
-                  border transition-all duration-300
-                  flex flex-col items-center text-center overflow-hidden
-                  ${
-                    isActive
-                      ? "bg-blue-900 text-white border-blue-900 shadow-xl scale-[1.02]"
-                      : "bg-gray-100 text-gray-900 border-gray-200 hover:shadow-lg"
+                  min-w-[240px] rounded-3xl p-4 cursor-pointer
+                  border transition-all duration-300 flex flex-col items-center text-center overflow-hidden
+                  ${isActive 
+                    ? "bg-blue-900 text-white border-blue-900 shadow-xl"
+                    : "bg-gray-100 text-gray-900 border-gray-200 hover:shadow-lg"
                   }
                 `}
               >
-                
                 {/* Image */}
-                <div className="w-full rounded-3xl bg-white mb-4 flex items-center justify-center overflow-hidden h-[150px] sm:h-[160px] lg:h-[180px]">
+                <div className={`w-full rounded-3xl bg-white mb-4 flex items-center justify-center overflow-hidden h-[150px] transition-transform duration-300 ${isActive ? "scale-105" : "scale-100"}`}>
                   <img
                     src={item.image}
                     alt={item.name}
-                    className={`object-contain transition-all duration-300 ${
-                      isActive
-                        ? "h-[150px] sm:h-[160px] lg:h-[180px] scale-110"
-                        : "h-[120px] sm:h-[130px] lg:h-[150px]"
-                    }`}
+                    className={`object-contain transition-all duration-300 h-full`}
                   />
                 </div>
 
                 {/* Content */}
-                <h3 className={`text-base sm:text-lg font-semibold mb-1 ${
-                  isActive ? "text-white" : "text-gray-900"
-                }`}>
+                <h3 className={`text-base font-semibold mb-1 ${isActive ? "text-white" : "text-gray-900"}`}>
                   {item.name}
                 </h3>
-
-                <p className={`text-xs sm:text-sm mb-2 ${
-                  isActive ? "text-gray-200" : "text-gray-500"
-                }`}>
+                <p className={`text-xs mb-2 ${isActive ? "text-gray-200" : "text-gray-500"}`}>
                   {item.role}
                 </p>
-
-                <p className={`text-xs sm:text-sm leading-relaxed ${
-                  isActive ? "text-gray-200" : "text-gray-600"
-                }`}>
+                <p className={`text-xs leading-relaxed ${isActive ? "text-gray-200" : "text-gray-600"}`}>
                   {item.desc}
                 </p>
               </div>
