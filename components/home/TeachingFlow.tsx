@@ -36,6 +36,23 @@ const getRadius = (width: number) => {
 };
 
 /* =======================
+   Types
+======================= */
+interface Step {
+  title: string;
+  desc: string;
+  icon: React.ElementType;
+}
+
+interface OrbitCardProps {
+  step: Step;
+  index: number;
+  total: number;
+  radius: number;
+  rotation: number;
+}
+
+/* =======================
    Orbit Card (memoized)
 ======================= */
 const OrbitCard = React.memo(function OrbitCard({
@@ -44,7 +61,7 @@ const OrbitCard = React.memo(function OrbitCard({
   total,
   radius,
   rotation,
-}) {
+}: OrbitCardProps) {
   const Icon = step.icon;
 
   const baseAngle = (index / total) * 2 * Math.PI - Math.PI / 2;
