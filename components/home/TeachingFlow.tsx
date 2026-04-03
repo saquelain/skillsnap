@@ -125,7 +125,7 @@ export default function TeachingFlow() {
 
   /* Smooth animation */
   useEffect(() => {
-    let frame;
+    let frame: number;
 
     const animate = () => {
       rotationRef.current += 0.001; // smooth orbit
