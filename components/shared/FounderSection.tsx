@@ -12,7 +12,7 @@ export default function FounderSection() {
             <img
               src={founder}
               alt="Founder"
-              className="rounded-3xl w-full h-auto object-cover max-h-[500px]"
+              className="rounded-3xl w-full h-auto object-cover max-h-[350px]"
             />
           </div>
         </div>
