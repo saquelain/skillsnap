@@ -2,6 +2,9 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useRef, useEffect } from "react";
+import { submitContactForm } from "@/lib/api";
+
+
 const contactImg = "/assets/contact.jpg";
 
 interface ContactSectionProps {
@@ -20,6 +23,9 @@ export default function ContactSection({ bgColor }: ContactSectionProps) {
   const classRef = useRef<HTMLDivElement>(null);
   const boardRef = useRef<HTMLDivElement>(null);
 
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle");
+
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       if (classRef.current && !classRef.current.contains(e.target as Node)) {
@@ -35,6 +41,32 @@ export default function ContactSection({ bgColor }: ContactSectionProps) {
 
   const classes = ["Class 6", "Class 7", "Class 8", "Class 9", "Class 10"];
   const boards = ["CBSE", "ICSE", "State Board"];
+
+  const handleSubmit = async () => {
+    if (!name || !phone) return;
+
+    setIsSubmitting(true);
+    setSubmitStatus("idle");
+
+    try {
+      await submitContactForm({
+        name,
+        phone,
+        board: selectedBoard || undefined,
+        source: "contact_form",
+      });
+      setSubmitStatus("success");
+      setName("");
+      setPhone("");
+      setSelectedClass("");
+      setSelectedBoard("");
+      setSaveInfo(false);
+    } catch (error) {
+      setSubmitStatus("error");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   return (
     <section className={`${bgColor ? bgColor : 'bg-white'} w-full py-16 sm:py-20 px-4 sm:px-6 lg:px-10 relative overflow-hidden`}>
@@ -214,13 +246,26 @@ export default function ContactSection({ bgColor }: ContactSectionProps) {
             </label>
 
             {/* Submit */}
+            {submitStatus === "success" && (
+              <p className="text-sm text-green-600 font-medium text-center">
+                Thank you! We will contact you soon.
+              </p>
+            )}
+            {submitStatus === "error" && (
+              <p className="text-sm text-red-500 font-medium text-center">
+                Something went wrong. Please try again.
+              </p>
+            )}
+
             <motion.button
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              className="w-full py-4 rounded-xl text-white font-bold text-base sm:text-lg shadow-md transition"
+              onClick={handleSubmit}
+              disabled={isSubmitting}
+              whileHover={{ scale: isSubmitting ? 1 : 1.02 }}
+              whileTap={{ scale: isSubmitting ? 1 : 0.98 }}
+              className="w-full py-4 rounded-xl text-white font-bold text-base sm:text-lg shadow-md transition disabled:opacity-60 disabled:cursor-not-allowed"
               style={{ backgroundColor: "#042F87", fontFamily: "'Poppins', sans-serif" }}
             >
-              Submit Now
+              {isSubmitting ? "Submitting..." : "Submit Now"}
             </motion.button>
           </motion.div>
 
