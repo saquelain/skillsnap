@@ -29,7 +29,7 @@ const steps = [
 /* =======================
    Utils
 ======================= */
-const getRadius = (width) => {
+const getRadius = (width: number) => {
   if (width >= 1280) return 42;
   if (width >= 1024) return 45;
   return 48;
