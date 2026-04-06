@@ -54,16 +54,16 @@ function BlogCard({ post, baseUrl }: { post: BlogPost; baseUrl: string }) {
         className="w-full rounded-xl object-cover"
         style={{ height: "222px" }}
       />
-      <div className="flex flex-col gap-5">
-        <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-5 flex-1">
+        <div className="flex flex-col gap-4 flex-1">
           <span className="text-[#666885] text-base font-normal leading-6">
             {date}
           </span>
           <div className="flex flex-col gap-3">
-            <h3 className="text-[#262626] text-[28px] font-bold leading-[33.6px]">
+            <h3 className="text-[#262626] text-[28px] font-bold leading-[33.6px] line-clamp-2">
               {post.title}
             </h3>
-            <p className="text-[#474967] text-base font-normal leading-6">
+            <p className="text-[#474967] text-base font-normal leading-6 line-clamp-3">
               {post.excerpt}
             </p>
           </div>
