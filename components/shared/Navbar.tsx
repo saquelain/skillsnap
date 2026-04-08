@@ -37,12 +37,26 @@ const resourceCategories = [
   { label: "CBSE",          slug: "cbse"         },
 ];
 
-const resourceClasses = [
-  { label: "CLASS 6",  image: "/assets/class-icons/class-6.png",  href: (cat: string) => `/resources/${cat}/class-6`  },
-  { label: "CLASS 7",  image: "/assets/class-icons/class-7.png",  href: (cat: string) => `/resources/${cat}/class-7`  },
-  { label: "CLASS 8",  image: "/assets/class-icons/class-8.png",  href: (cat: string) => `/resources/${cat}/class-8`  },
-  { label: "CLASS 9",  image: "/assets/class-icons/class-9.png",  href: (cat: string) => `/resources/${cat}/class-9`  },
-  { label: "CLASS 10", image: "/assets/class-icons/class-10.png", href: (cat: string) => `/resources/${cat}/class-10` },
+const resourceClassList = [
+  { label: "CLASS 6",  slug: "class-6"  },
+  { label: "CLASS 7",  slug: "class-7"  },
+  { label: "CLASS 8",  slug: "class-8"  },
+  { label: "CLASS 9",  slug: "class-9"  },
+  { label: "CLASS 10", slug: "class-10" },
+];
+
+const ncertSubjects = [
+  { label: "MATH",          slug: "math"          },
+  { label: "SCIENCE",       slug: "science"       },
+  { label: "SOCIAL SCIENCE",slug: "social-science"},
+  { label: "ENGLISH",       slug: "english"       },
+];
+
+const cbseTypes = [
+  { label: "NOTES",          slug: "notes"          },
+  { label: "ASSIGNMENTS",    slug: "assignments"    },
+  { label: "SAMPLE PAPERS",  slug: "sample-papers"  },
+  { label: "PREVIOUS PAPERS",slug: "previous-papers"},
 ];
 
 const moreItems = [
@@ -225,6 +239,16 @@ function MoreAccordion({ onClose }: { onClose: () => void }) {
 /* ─── Desktop floating resources dropdown ───────────────────────────────── */
 function ResourcesDropdown({ onClose }: { onClose: () => void }) {
   const [activeCategory, setActiveCategory] = useState(resourceCategories[0].slug);
+  const [activeClass, setActiveClass] = useState(resourceClassList[0].slug);
+
+  const thirdColumnItems = activeCategory === "ncert-ebooks" ? ncertSubjects : cbseTypes;
+
+  const getHref = (itemSlug: string) => {
+    if (activeCategory === "ncert-ebooks") {
+      return `/resources/ncert-ebooks/${activeClass}/${itemSlug}`;
+    }
+    return `/resources/cbse/${activeClass}/${itemSlug}`;
+  };
 
   return (
     <div
@@ -234,18 +258,17 @@ function ResourcesDropdown({ onClose }: { onClose: () => void }) {
         boxShadow: "0px 10px 20px rgba(0,0,0,0.10), -2px -2px 20px rgba(0,0,0,0.06)",
       }}
     >
-      {/* Left: category list */}
+      {/* Column 1: Category */}
       <div style={{ width: 200 }} className="flex flex-col">
         {resourceCategories.map((cat) => {
           const isActive = activeCategory === cat.slug;
           return (
             <button
               key={cat.slug}
-              onClick={() => setActiveCategory(cat.slug)}
+              onClick={() => { setActiveCategory(cat.slug); setActiveClass(resourceClassList[0].slug); }}
               className="w-full flex items-center justify-between px-4 py-3 rounded-md transition-colors border-none cursor-pointer"
               style={{
                 backgroundColor: isActive ? "#042F87" : "transparent",
-                opacity: 0.9,
                 fontFamily: "Poppins, sans-serif",
                 fontWeight: 500,
                 fontSize: 16,
@@ -263,56 +286,61 @@ function ResourcesDropdown({ onClose }: { onClose: () => void }) {
       {/* Divider */}
       <div style={{ width: 1, background: "#E5E7EB", alignSelf: "stretch" }} />
 
-      {/* Right: class grid */}
-      <div className="flex flex-col gap-3">
-        <div className="flex gap-3">
-          {resourceClasses.slice(0, 2).map((cls) => (
-            <Link
-              key={cls.label}
-              href={cls.href(activeCategory)}
-              onClick={onClose}
-              className="flex flex-col items-center gap-2 px-1 py-1 rounded-md hover:bg-gray-50 transition-colors"
-              style={{ textDecoration: "none", width: 80 }}
+      {/* Column 2: Class */}
+      <div style={{ width: 160 }} className="flex flex-col">
+        {resourceClassList.map((cls) => {
+          const isActive = activeClass === cls.slug;
+          return (
+            <button
+              key={cls.slug}
+              onClick={() => setActiveClass(cls.slug)}
+              className="w-full flex items-center justify-between px-4 py-3 rounded-md transition-colors border-none cursor-pointer"
+              style={{
+                backgroundColor: isActive ? "#6B7DB3" : "transparent",
+                fontFamily: "Poppins, sans-serif",
+                fontWeight: 500,
+                fontSize: 15,
+                lineHeight: "24px",
+                color: isActive ? "#F2F2F7" : "#666885",
+              }}
             >
-              <img src={cls.image} alt={cls.label} width={40} height={40} style={{ borderRadius: 8, objectFit: "cover" }} />
-              <span style={{ color: "#262626", fontSize: 12, fontFamily: "Poppins, sans-serif", fontWeight: 400, lineHeight: "18px", textAlign: "center" }}>
-                {cls.label}
-              </span>
-            </Link>
-          ))}
-        </div>
-        <div className="flex gap-3">
-          {resourceClasses.slice(2, 4).map((cls) => (
-            <Link
-              key={cls.label}
-              href={cls.href(activeCategory)}
-              onClick={onClose}
-              className="flex flex-col items-center gap-2 px-1 py-1 rounded-md hover:bg-gray-50 transition-colors"
-              style={{ textDecoration: "none", width: 80 }}
+              {cls.label}
+              <ChevronRight color={isActive ? "white" : "#666885"} />
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Divider */}
+      <div style={{ width: 1, background: "#E5E7EB", alignSelf: "stretch" }} />
+
+      {/* Column 3: Subjects / Types */}
+      <div style={{ width: 200 }} className="flex flex-col">
+        {thirdColumnItems.map((item, i) => (
+          <Link
+            key={item.slug}
+            href={getHref(item.slug)}
+            onClick={onClose}
+            className="block w-full px-4 py-3 rounded-md transition-colors hover:bg-[#6B7DB3] group"
+            style={{
+              backgroundColor: i === 0 ? "#6B7DB3" : "transparent",
+              textDecoration: "none",
+            }}
+          >
+            <span
+              style={{
+                color: i === 0 ? "#F2F2F7" : "#666885",
+                fontSize: 15,
+                fontFamily: "Poppins, sans-serif",
+                fontWeight: 500,
+                lineHeight: "24px",
+              }}
+              className="group-hover:text-[#F2F2F7]"
             >
-              <img src={cls.image} alt={cls.label} width={40} height={40} style={{ borderRadius: 8, objectFit: "cover" }} />
-              <span style={{ color: "#262626", fontSize: 12, fontFamily: "Poppins, sans-serif", fontWeight: 400, lineHeight: "18px", textAlign: "center" }}>
-                {cls.label}
-              </span>
-            </Link>
-          ))}
-        </div>
-        <div className="flex gap-3">
-          {resourceClasses.slice(4).map((cls) => (
-            <Link
-              key={cls.label}
-              href={cls.href(activeCategory)}
-              onClick={onClose}
-              className="flex flex-col items-center gap-2 px-1 py-1 rounded-md hover:bg-gray-50 transition-colors"
-              style={{ textDecoration: "none", width: 80 }}
-            >
-              <img src={cls.image} alt={cls.label} width={40} height={40} style={{ borderRadius: 8, objectFit: "cover" }} />
-              <span style={{ color: "#262626", fontSize: 12, fontFamily: "Poppins, sans-serif", fontWeight: 400, lineHeight: "18px", textAlign: "center" }}>
-                {cls.label}
-              </span>
-            </Link>
-          ))}
-        </div>
+              {item.label}
+            </span>
+          </Link>
+        ))}
       </div>
     </div>
   );
@@ -321,21 +349,31 @@ function ResourcesDropdown({ onClose }: { onClose: () => void }) {
 /* ─── Mobile/tablet inline resources accordion ───────────────────────────── */
 function ResourcesAccordion({ onClose }: { onClose: () => void }) {
   const [activeCategory, setActiveCategory] = useState(resourceCategories[0].slug);
+  const [activeClass, setActiveClass] = useState(resourceClassList[0].slug);
+
+  const thirdColumnItems = activeCategory === "ncert-ebooks" ? ncertSubjects : cbseTypes;
+
+  const getHref = (itemSlug: string) => {
+    if (activeCategory === "ncert-ebooks") {
+      return `/resources/ncert-ebooks/${activeClass}/${itemSlug}`;
+    }
+    return `/resources/cbse/${activeClass}/${itemSlug}`;
+  };
 
   return (
     <div className="pl-4 flex flex-col gap-2 mt-1">
-      {/* Category selector */}
+
+      {/* Column 1: Category */}
       <div className="flex flex-col gap-1">
         {resourceCategories.map((cat) => {
           const isActive = activeCategory === cat.slug;
           return (
             <button
               key={cat.slug}
-              onClick={() => setActiveCategory(cat.slug)}
+              onClick={() => { setActiveCategory(cat.slug); setActiveClass(resourceClassList[0].slug); }}
               className="w-full flex items-center justify-between px-4 py-3 rounded-md transition-colors border-none cursor-pointer"
               style={{
                 backgroundColor: isActive ? "#042F87" : "transparent",
-                opacity: 0.9,
                 fontFamily: "Poppins, sans-serif",
                 fontWeight: 500,
                 fontSize: 15,
@@ -350,23 +388,66 @@ function ResourcesAccordion({ onClose }: { onClose: () => void }) {
         })}
       </div>
 
-      {/* Class grid */}
-      <div className="flex flex-wrap gap-3 px-2 py-2">
-        {resourceClasses.map((cls) => (
-          <Link
-            key={cls.label}
-            href={cls.href(activeCategory)}
-            onClick={onClose}
-            className="flex flex-col items-center gap-2 px-1 py-1 rounded-md hover:bg-gray-50 transition-colors"
-            style={{ textDecoration: "none", width: 72 }}
-          >
-            <img src={cls.image} alt={cls.label} width={40} height={40} style={{ borderRadius: 8, objectFit: "cover" }} />
-            <span style={{ color: "#262626", fontSize: 12, fontFamily: "Poppins, sans-serif", fontWeight: 400, lineHeight: "18px", textAlign: "center" }}>
+      {/* Divider */}
+      <div style={{ height: 1, background: "#E5E7EB" }} />
+
+      {/* Column 2: Class */}
+      <div className="flex flex-col gap-1">
+        {resourceClassList.map((cls) => {
+          const isActive = activeClass === cls.slug;
+          return (
+            <button
+              key={cls.slug}
+              onClick={() => setActiveClass(cls.slug)}
+              className="w-full flex items-center justify-between px-4 py-3 rounded-md transition-colors border-none cursor-pointer"
+              style={{
+                backgroundColor: isActive ? "#6B7DB3" : "transparent",
+                fontFamily: "Poppins, sans-serif",
+                fontWeight: 500,
+                fontSize: 15,
+                lineHeight: "24px",
+                color: isActive ? "#F2F2F7" : "#666885",
+              }}
+            >
               {cls.label}
+              <ChevronRight color={isActive ? "white" : "#666885"} />
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Divider */}
+      <div style={{ height: 1, background: "#E5E7EB" }} />
+
+      {/* Column 3: Subjects / Types */}
+      <div className="flex flex-col gap-1">
+        {thirdColumnItems.map((item, i) => (
+          <Link
+            key={item.slug}
+            href={getHref(item.slug)}
+            onClick={onClose}
+            className="block w-full px-4 py-3 rounded-md transition-colors hover:bg-[#6B7DB3] group"
+            style={{
+              backgroundColor: i === 0 ? "#6B7DB3" : "transparent",
+              textDecoration: "none",
+            }}
+          >
+            <span
+              style={{
+                color: i === 0 ? "#F2F2F7" : "#666885",
+                fontSize: 15,
+                fontFamily: "Poppins, sans-serif",
+                fontWeight: 500,
+                lineHeight: "24px",
+              }}
+              className="group-hover:text-[#F2F2F7]"
+            >
+              {item.label}
             </span>
           </Link>
         ))}
       </div>
+
     </div>
   );
 }
