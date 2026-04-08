@@ -1,118 +1,71 @@
-"use client";
-
 import React from "react";
-import { useParams } from "next/navigation";
+import { notFound } from "next/navigation";
 import Navbar from "@/components/shared/Navbar";
 import HeroSection from "@/components/home/HeroSection";
 import Footer from "@/components/shared/Footer";
-import CourseListingSection, {
-  type Course,
-} from "@/components/courses/CourseListingSection";
+import CourseListingSection from "@/components/courses/CourseListingSection";
+import { getCoursesByClass } from "@/lib/api";
 
-/* ── Per-class config ─────────────────────────────────────────── */
-const CLASS_DATA: Record<
-  string,
-  { label: string; classLabel: string; bannerImage: string; courses: Course[] }
-> = {
-  "cbse-class-6": {
-    label: "CBSE Class 6",
-    classLabel: "CBSE CLASS 6",
-    bannerImage: "/assets/courses/cbse-class-6-banner.jpg",
-    courses: [
-      {
-        id: "c6-all-core",
-        title: "CBSE Class 6 | Future for Learning | 2026–27",
-        description: "Covers all subjects with structured learning, tests & doubt solving",
-        subject: "All Subjects",
-        subjectLabel: "Math, English, Science & Social Science",
-        price: 11999,
-        originalPrice: 19999,
-        badge: "CORE",
-        image: "/assets/courses/class6-all.jpg",
-        facultyAvatar: "/assets/avatars/faculty-default.png",
-        sessionCount: 100,
-        slug: "complete-class-6-program-core",
-      },
-      {
-        id: "c6-all-achiever",
-        title: "CBSE Class 6 | Future for Learning | 2026–27",
-        description: "Covers all subjects with structured learning, tests & doubt solving",
-        subject: "All Subjects",
-        subjectLabel: "Math, English, Science & Social Science",
-        price: 22999,
-        originalPrice: 44999,
-        badge: "ACHIEVER",
-        image: "/assets/courses/class6-all.jpg",
-        facultyAvatar: "/assets/avatars/faculty-default.png",
-        sessionCount: 100,
-        slug: "complete-class-6-program-achiever",
-      },
-      {
-        id: "c6-all-future-plus",
-        title: "CBSE Class 6 | Future for Learning | 2026–27",
-        description: "Covers all subjects with structured learning, tests & doubt solving",
-        subject: "All Subjects",
-        subjectLabel: "Math, English, Science & Social Science",
-        price: 31999,
-        originalPrice: 59999,
-        badge: "FUTURE PLUS",
-        image: "/assets/courses/class6-all.jpg",
-        facultyAvatar: "/assets/avatars/faculty-default.png",
-        sessionCount: 100,
-        slug: "complete-class-6-program-future-plus",
-      },
-    ],
-  },
-  "cbse-class-7": {
-    label: "CBSE Class 7",
-    classLabel: "CBSE CLASS 7",
-    bannerImage: "/assets/courses/cbse-class-7-banner.jpg",
-    courses: [], // populate similarly
-  },
-  "cbse-class-8": {
-    label: "CBSE Class 8",
-    classLabel: "CBSE CLASS 8",
-    bannerImage: "/assets/courses/cbse-class-8-banner.jpg",
-    courses: [],
-  },
-  "cbse-class-9": {
-    label: "CBSE Class 9",
-    classLabel: "CBSE CLASS 9",
-    bannerImage: "/assets/courses/cbse-class-9-banner.jpg",
-    courses: [],
-  },
-  "cbse-class-10": {
-    label: "CBSE Class 10",
-    classLabel: "CBSE CLASS 10",
-    bannerImage: "/assets/courses/cbse-class-10-banner.jpg",
-    courses: [],
-  },
+// Map URL slug → class number + banner image
+const CLASS_CONFIG: Record<string, { cls: string; classLabel: string; bannerImage: string }> = {
+  "cbse-class-6":  { cls: "6",  classLabel: "CBSE CLASS 6",  bannerImage: "/assets/courses/cbse-class-6-banner.jpg"  },
+  "cbse-class-7":  { cls: "7",  classLabel: "CBSE CLASS 7",  bannerImage: "/assets/courses/cbse-class-7-banner.jpg"  },
+  "cbse-class-8":  { cls: "8",  classLabel: "CBSE CLASS 8",  bannerImage: "/assets/courses/cbse-class-8-banner.jpg"  },
+  "cbse-class-9":  { cls: "9",  classLabel: "CBSE CLASS 9",  bannerImage: "/assets/courses/cbse-class-9-banner.jpg"  },
+  "cbse-class-10": { cls: "10", classLabel: "CBSE CLASS 10", bannerImage: "/assets/courses/cbse-class-10-banner.jpg" },
 };
 
-export default function ClassCoursePage() {
-  const { slug } = useParams<{ slug: string }>();
-  const data = CLASS_DATA[slug];
+// Map planType → badge label
+const PLAN_BADGE: Record<string, "CORE" | "ACHIEVER" | "FUTURE PLUS"> = {
+  core: "CORE",
+  achiever: "ACHIEVER",
+  "future-plus": "FUTURE PLUS",
+};
 
-  if (!data) return null;
+export default async function ClassCoursePage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const config = CLASS_CONFIG[slug];
+
+  if (!config) notFound();
+
+  let courses: any[] = [];
+
+  try {
+    const data = await getCoursesByClass(config.cls);
+    courses = data ?? [];
+  } catch (error) {
+    console.error("Failed to fetch courses:", error);
+  }
+
+  // Map API course shape → CourseListingSection Course shape
+  const mappedCourses = courses.map((course: any) => ({
+    id: course._id,
+    title: course.title,
+    description: course.tagline ?? "",
+    subject: "All Subjects",
+    subjectLabel: course.subjectTags.join(", "),
+    price: course.price,
+    originalPrice: course.originalPrice,
+    badge: PLAN_BADGE[course.planType],
+    image: course.coverImage ?? "/assets/courses/class6-all.jpg",
+    facultyAvatar: "/assets/avatars/faculty-default.png",
+    sessionCount: 100,
+    slug: course.slug,
+  }));
 
   return (
     <>
       <Navbar />
-      <HeroSection bannerImage={data.bannerImage} hideFeatureCard />
-
+      <HeroSection bannerImage={config.bannerImage} hideFeatureCard />
       <CourseListingSection
-        classLabel={data.classLabel}
-        courses={data.courses}
-        onViewDetails={(course) => {
-          // Navigate to course detail page
-          window.location.href = `/courses/${slug}/${course.slug}`;
-        }}
-        onEnroll={(course) => {
-          // Navigate to enrollment / checkout
-          window.location.href = `/enroll/${course.slug}`;
-        }}
+        classLabel={config.classLabel}
+        courses={mappedCourses}
+        classSlug={slug}
       />
-
       <Footer />
     </>
   );

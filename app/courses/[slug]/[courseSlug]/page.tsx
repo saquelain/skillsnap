@@ -1,177 +1,146 @@
-"use client";
-
 import React from "react";
-import { useParams } from "next/navigation";
+import { notFound } from "next/navigation";
 import Navbar from "@/components/shared/Navbar";
 import Footer from "@/components/shared/Footer";
 import CourseDetailHero from "@/components/courses/CourseDetailHero";
 import CourseDetailsSection from "@/components/courses/CourseDetailsSection";
-import EmiOptionsSection from "@/components/courses/EmiOptionsSection";
-import FAQSection, { type FaqItem } from "@/components/shared/FAQSection";
-import { type Course } from "@/components/courses/CourseListingSection";
 import BatchScheduleSection from "@/components/courses/BatchScheduleSection";
+import FAQSection from "@/components/shared/FAQSection";
+import BlogPostContent from "@/components/blog/BlogPostContent";
+import { getCourseBySlug } from "@/lib/api";
 
-/* ── Reuse the same course data — single source of truth ─────── */
-const ALL_COURSES: Record<string, Course & { detailDescription?: string }> = {
-  "complete-class-6-program-core": {
-    id: "c6-all-core",
-    title: "CBSE Class 6 | Future for Learning | 2026–27",
-    description: "Covers all subjects with structured learning, tests & doubt solving",
-    subject: "All Subjects",
-    subjectLabel: "Math, English, Science & Social Science",
-    price: 11999,
-    originalPrice: 19999,
-    badge: "CORE",
-    image: "/assets/courses/class6-all.jpg",
-    facultyAvatar: "/assets/avatars/faculty-default.png",
-    sessionCount: 100,
-    slug: "complete-class-6-program-core",
-  },
-  "complete-class-6-program-achiever": {
-    id: "c6-all-achiever",
-    title: "CBSE Class 6 | Future for Learning | 2026–27",
-    description: "Covers all subjects with structured learning, tests & doubt solving",
-    subject: "All Subjects",
-    subjectLabel: "Math, English, Science & Social Science",
-    price: 22999,
-    originalPrice: 44999,
-    badge: "ACHIEVER",
-    image: "/assets/courses/class6-all.jpg",
-    facultyAvatar: "/assets/avatars/faculty-default.png",
-    sessionCount: 100,
-    slug: "complete-class-6-program-achiever",
-  },
-  "complete-class-6-program-future-plus": {
-    id: "c6-all-future-plus",
-    title: "CBSE Class 6 | Future for Learning | 2026–27",
-    description: "Covers all subjects with structured learning, tests & doubt solving",
-    subject: "All Subjects",
-    subjectLabel: "Math, English, Science & Social Science",
-    price: 31999,
-    originalPrice: 59999,
-    badge: "FUTURE PLUS",
-    image: "/assets/courses/class6-all.jpg",
-    facultyAvatar: "/assets/avatars/faculty-default.png",
-    sessionCount: 100,
-    slug: "complete-class-6-program-future-plus",
-  },
+const CLASS_SLUG_MAP: Record<string, string> = {
+  "6":  "cbse-class-6",
+  "7":  "cbse-class-7",
+  "8":  "cbse-class-8",
+  "9":  "cbse-class-9",
+  "10": "cbse-class-10",
 };
 
-const COURSE_FAQS: FaqItem[] = [
-  {
-    question: "Is Skillsnap suitable for my child's grade and level?",
-    answer: "Yes. Our learning paths are personalized based on the student's class, learning speed, and understanding level.",
-  },
-  {
-    question: "How is Skillsnap different from tuition or other learning apps?",
-    answer: "We combine structured learning, smart practice, and mentorship to ensure real progress — not just video lectures.",
-  },
-  {
-    question: "Will my child get downloadable notes and revision material?",
-    answer: "Yes, every concept includes structured notes and revision-ready material your child can download anytime.",
-  },
-  {
-    question: "How do parents track their child's progress?",
-    answer: "Parents get real-time insights and progress reports through dedicated dashboards and regular updates.",
-  },
-  {
-    question: "What subjects are covered in the Skillsnap program?",
-    answer: "We cover English, Mathematics, Science, and Social Science for Classes 6–10, along with optional Coding.",
-  },
-  {
-    question: "Are there any live sessions or interactive components?",
-    answer: "Yes, we offer live doubt-clearing sessions and interactive quizzes alongside recorded lessons.",
-  },
-  {
-    question: "Can parents communicate with instructors directly?",
-    answer: "Parents can reach out via our helpdesk and receive regular performance updates through the parent dashboard.",
-  },
-  {
-    question: "Is there a free trial or demo available for new users?",
-    answer: "Yes, new users can access a free demo session to explore the platform before enrolling.",
-  },
-  {
-    question: "What age group is Skillsnap designed for?",
-    answer: "Skillsnap is designed for students in Classes 6 to 10, typically aged 11–16 years.",
-  },
-  {
-    question: "How does Skillsnap ensure the quality of its content?",
-    answer: "All content is developed by subject-matter experts and reviewed regularly to align with the latest CBSE curriculum.",
-  },
-  {
-    question: "What payment options are available for subscriptions?",
-    answer: "We accept UPI, credit/debit cards, net banking, and offer no-cost EMI options through leading banks.",
-  },
-];
+export default async function CourseDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string; courseSlug: string }>;
+}) {
+  const { courseSlug } = await params;
 
-export default function CourseDetailPage() {
-  const { courseSlug } = useParams<{ slug: string; courseSlug: string }>();
-  const course = ALL_COURSES[courseSlug];
+  let course: any = null;
 
-  if (!course) return null;
+  try {
+    course = await getCourseBySlug(courseSlug);
+  } catch (error) {
+    notFound();
+  }
+
+  if (!course) notFound();
+
+  const faqs = (course.faqs ?? []).map((f: any) => ({
+    question: f.question,
+    answer: f.answer,
+  }));
+
+  const classSlug = CLASS_SLUG_MAP[course.class] ?? "cbse-class-6";
+
+  const subjects = (course.subjectTags ?? []).map((tag: string) => ({
+    label: tag,
+    href: "#",
+  }));
 
   return (
     <>
       <Navbar />
+
       <CourseDetailHero
         title={course.title}
-        description={course.description}
-        thumbnailImage={course.image}
+        description={course.tagline ?? ""}
+        thumbnailImage={course.coverImage ?? "/assets/courses/class6-all.jpg"}
       />
-      <CourseDetailsSection
-        aboutText="Bright Beginnings, Bold Futures is a thoughtfully designed course aimed at empowering young learners with essential skills and a love for learning. The program blends creativity, problem-solving, and foundational academics to encourage curiosity and confidence in every child. With engaging activities, interactive lessons, and a supportive environment, the course helps children build critical thinking abilities, communication skills, and resilience. Whether it's sparking a passion for discovery or preparing for future challenges, this course ensures every child takes bold steps toward a bright and promising future."
-        whatYouLearnIntro="In the Bright Beginnings, Bold Futures course, children will explore a variety of essential skills and concepts, including:"
-        whatYouLearnPoints={[
-          "Interactive exercises to develop listening, speaking, and teamwork abilities.",
-          "Activities that encourage self-expression and boost self-esteem.",
-          "Basic math, reading, and writing skills to build a strong learning base.",
-          "Strategies to overcome challenges and embrace new experiences.",
-        ]}
-        whatYouLearnFooter="Education plays a pivotal role in shaping a child's future. For parents, the journey can sometimes feel overwhelming. That's why we're here to help. This blog serves as your reliable companion, providing tips, effective strategies, and innovative ideas to make learning a more enjoyable experience for both you and your child."
-        highlightsSubtitle="Bright Beginnings, Bold Futures combines fun learning, skills, confidence and critical thinking, helping children grow and succeed in a positive environment."
-        highlightsImage="/assets/courses/course-highlights.jpg"
-        highlights={[
-          {
-            label: "Experienced Educators",
-            description: "Guidance from trained professionals who are passionate about nurturing young minds and fostering a love for learning.",
-          },
-          {
-            label: "Child-Centered Approach",
-            description: "A focus on each child's individual learning style and pace, ensuring they get the most out of their education.",
-          },
-          {
-            label: "Life Skills Development",
-            description: "Lessons that teach valuable skills such as teamwork, resilience, and effective communication.",
-          },
-        ]}
-        highlightsFooter="This course offers a fun and engaging approach to learning, blending essential skills with creative activities. It focuses on building confidence, critical thinking, and life skills, providing a supportive environment where children can thrive while parents enjoy the learning journey together."
-        price={course.price}
-        originalPrice={course?.originalPrice}
-        priceSubtitle="Structured learning that builds consistency, clarity and confidence."
-        features={[
-          "300+ Concept Video Lectures",
-          "Daily MCQ Practice (15 per session)",
-          "Complete Chapter Notes (PDF)",
-          "Chapter Tests & Monthly Assessments",
-          "AI Doubt Solving + Discussion Forum",
-          "Smart Timetable & Progress Tracking",
-          "Full Academic Year Access",
-        ]}
-        enrollHref="/admission"
-      />
+
+      {/* Main content + enroll sidebar */}
+      <section className="w-full py-16 sm:py-20 px-4 sm:px-6 lg:px-10">
+        <div className="max-w-7xl mx-auto flex flex-col xl:flex-row items-start gap-14 lg:gap-20">
+
+          {/* ── Left: Dynamic blocks ── */}
+          <div className="flex-1 min-w-0">
+            {course.blocks && course.blocks.length > 0 ? (
+              <BlogPostContent title={course.title} blocks={course.blocks} />
+            ) : (
+              <p className="text-[#474967] text-base">Course content coming soon.</p>
+            )}
+          </div>
+
+          {/* ── Right: Enroll sidebar ── */}
+          <div
+            className="w-full xl:w-[400px] xl:flex-shrink-0 bg-white rounded-3xl flex flex-col gap-8 px-8 pt-12 pb-8"
+            style={{ boxShadow: "0px 8px 12px rgba(150, 140, 165, 0.12)" }}
+          >
+            <div className="flex flex-col gap-5">
+              {/* Price */}
+              <div className="flex flex-row gap-[18px] flex-wrap">
+                <span className="text-[#262626] text-3xl sm:text-[36px] font-bold leading-tight">
+                  ₹{course.price.toLocaleString("en-IN")}
+                </span>
+                {course.originalPrice > course.price && (
+                  <>
+                    <span className="text-[#555555] text-xl font-normal leading-[30px] line-through">
+                      ₹{course.originalPrice.toLocaleString("en-IN")}
+                    </span>
+                    <span className="text-[#555555] text-xl font-medium leading-[30px]">
+                      {Math.round(((course.originalPrice - course.price) / course.originalPrice) * 100)}% off
+                    </span>
+                  </>
+                )}
+              </div>
+
+              {/* EMI badges */}
+              <div className="flex flex-wrap gap-4">
+                <div className="flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#FE6006] shrink-0" />
+                  <span className="text-[#FE6006] text-base font-semibold leading-6">No cost EMI available</span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#FE6006] shrink-0" />
+                  <span className="text-[#FE6006] text-base font-semibold leading-6">Customize EMI option</span>
+                </div>
+              </div>
+
+              <hr className="border-[#D0D0DD]" />
+
+              {/* Enroll points */}
+              {course.enrollPoints && course.enrollPoints.length > 0 && (
+                <ul className="flex flex-col gap-2">
+                  {course.enrollPoints.map((point: string, i: number) => (
+                    <li key={i} className="text-black text-base font-medium leading-6 flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-black flex-shrink-0" />
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              <hr className="border-[#D0D0DD]" />
+            </div>
+
+            {/* Enroll button */}
+            <a
+              href="/admission"
+              className="w-full text-center py-3 px-8 bg-[#FE6006] hover:bg-[#d94f00] transition-colors rounded-[10px] text-[#E2E0E5] text-base font-semibold leading-6"
+            >
+              Enroll Now
+            </a>
+          </div>
+        </div>
+      </section>
+
       <BatchScheduleSection
-        courseLabel="Skillsnap 6 Course (2026-27)"
+        courseLabel={`${course.title}`}
         latestBatch="06 Apr 2026"
         nextBatch="Coming Soon"
-        subjects={[
-          { label: "Maths", href: "#" },
-          { label: "English", href: "#" },
-          { label: "Science", href: "#" },
-          { label: "Social Science", href: "#" },
-        ]}
+        subjects={subjects}
       />
-      {/* <EmiOptionsSection enrollHref="/admission" /> */}
-      <FAQSection hideImage faqs={COURSE_FAQS} />
+
+      {faqs.length > 0 && <FAQSection hideImage faqs={faqs} />}
+
       <Footer />
     </>
   );
