@@ -64,7 +64,7 @@ export default async function NewsDetailPage({
           <div className="flex-1 min-w-0">
             <BlogPostContent
               title={news.title}
-              blocks={news.blocks || []}
+              content={news.content || ""}
             />
           </div>
           <BlogPostSidebar
