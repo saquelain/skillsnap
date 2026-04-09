@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 
 const socialIcons = [
   { src: "/assets/fi_15047435.png", alt: "Facebook", link: "https://www.facebook.com/profile.php?id=61586000617763" },
@@ -223,7 +224,9 @@ export default function Footer() {
         </span>
       </div>
       <span className="text-[#262626] text-base font-normal leading-6 sm:text-right">
-        Privacy Policy &nbsp;|&nbsp; Terms of Use
+        <Link href="/privacy-policy" className="hover:underline">Privacy Policy</Link>
+        &nbsp;|&nbsp;
+        <Link href="/terms-of-use" className="hover:underline">Terms of Use</Link>
       </span>
     </div>
     </>
