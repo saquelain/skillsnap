@@ -54,6 +54,7 @@ export default function ContactSection({ bgColor }: ContactSectionProps) {
         phone,
         board: selectedBoard || undefined,
         source: "contact_form",
+        consent: saveInfo,
       });
       setSubmitStatus("success");
       setName("");
@@ -241,7 +242,7 @@ export default function ContactSection({ bgColor }: ContactSectionProps) {
                 className="text-sm leading-relaxed"
                 style={{ color: "#666885", fontFamily: "'Plus Jakarta Sans', sans-serif" }}
               >
-                Save my name and website in this browser for the next time I comment.
+                I authorise SkillSnap & its representatives to contact me with updates and notifications via Email/SMS/What&apos;sApp/Call. This will override DND/NDNC.
               </span>
             </label>
 
