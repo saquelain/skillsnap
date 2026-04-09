@@ -63,7 +63,34 @@ export default async function CourseDetailPage({
           {/* ── Left: Dynamic blocks ── */}
           <div className="flex-1 min-w-0">
             {course.blocks && course.blocks.length > 0 ? (
-              <BlogPostContent title={course.title} blocks={course.blocks} />
+              <div className="flex flex-col gap-6">
+                {course.blocks.map((block: any, i: number) => {
+                  if (block.type === "paragraph") return <p key={i} className="text-[#474967] text-base leading-7">{block.text}</p>;
+                  if (block.type === "heading") return <h2 key={i} className="text-[#262626] text-2xl font-bold leading-snug mt-4">{block.text}</h2>;
+                  if (block.type === "quote") return <blockquote key={i} className="border-l-4 border-[#FE6006] pl-4 text-[#474967] italic leading-7">{block.text}</blockquote>;
+                  if (block.type === "image") return <img key={i} src={block.src} alt={block.alt ?? ""} className="w-full rounded-2xl object-cover" />;
+                  if (block.type === "bullets") return (
+                    <ul key={i} className="flex flex-col gap-2 pl-2">
+                      {block.items.map((item: string, j: number) => (
+                        <li key={j} className="text-[#474967] text-base leading-7 flex items-start gap-2">
+                          <span className="mt-2.5 w-1.5 h-1.5 rounded-full bg-[#474967] shrink-0" />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  );
+                  if (block.type === "numbered") return (
+                    <ol key={i} className="flex flex-col gap-3 pl-2 list-none">
+                      {block.items.map((item: string, j: number) => (
+                        <li key={j} className="text-[#474967] text-base leading-7">
+                          <span className="font-semibold text-[#262626]">{j + 1}. </span>{item}
+                        </li>
+                      ))}
+                    </ol>
+                  );
+                  return null;
+                })}
+              </div>
             ) : (
               <p className="text-[#474967] text-base">Course content coming soon.</p>
             )}
