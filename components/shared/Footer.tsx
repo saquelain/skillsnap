@@ -26,7 +26,7 @@ const companyLinks = [
 ];
 
 const subjectLinks = ["English", "Math", "Science", "Social Science", "Coding"];
-const productLinks = ["Pricing", "What's New", "FAQ's", "Student's Corner", "Parent's Corner"];
+const productLinks = ["Pricing", "FAQ's", "Student's Corner", "Parent's Corner"];
 
 /* ─── Reusable sub-components ─────────────────────────────────────────────── */
 
