@@ -65,8 +65,8 @@ const moreItems = [
   { label: "NEWS FEED",      href: "/news"           },
   { label: "OUR CULTURE",    href: "/culture"        },
   { label: "CAREERS",        href: "/careers"        },
-  { label: "STUDENT CORNER", href: "/student-corner" },
-  { label: "PARENT CORNER",  href: "/parent-corner"  },
+  { label: "STUDENT CORNER", href: "/students" },
+  { label: "PARENT CORNER",  href: "/parents"  },
 ];
 
 const courseItems = [
