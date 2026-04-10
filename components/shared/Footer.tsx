@@ -357,6 +357,11 @@ export default function Footer() {
           Privacy Policy &nbsp;|&nbsp; Terms of Use
         </span>
       </div>
+      <span className="text-[#262626] text-base font-normal leading-6 sm:text-right">
+        <Link href="/privacy-policy" className="hover:underline">Privacy Policy</Link>
+        &nbsp;|&nbsp;
+        <Link href="/terms-of-use" className="hover:underline">Terms of Use</Link>
+      </span>
     </>
   );
 }

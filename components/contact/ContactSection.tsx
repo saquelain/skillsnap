@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { submitContactForm } from "@/lib/api";
 
 const LocationIcon = () => (
   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -71,9 +72,36 @@ export default function ContactSection() {
   const [saveInfo, setSaveInfo] = useState(false);
   const [classOpen, setClassOpen] = useState(false);
   const [boardOpen, setBoardOpen] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle");
 
   const classes = ["Class 6", "Class 7", "Class 8", "Class 9", "Class 10"];
   const boards = ["CBSE", "ICSE", "State Board"];
+
+  const handleSubmit = async () => {
+    if (!name || !phone) return;
+    setIsSubmitting(true);
+    setSubmitStatus("idle");
+    try {
+      await submitContactForm({
+        name,
+        phone,
+        board: selectedBoard || undefined,
+        source: "other",
+        consent: saveInfo,
+      });
+      setSubmitStatus("success");
+      setName("");
+      setPhone("");
+      setSelectedClass("");
+      setSelectedBoard("");
+      setSaveInfo(false);
+    } catch {
+      setSubmitStatus("error");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   const inputClass = "w-full h-[75px] px-5 text-lg font-normal leading-[27px] rounded-lg text-[#262626] placeholder-[#9899B3] outline-none focus:outline-[#042F87] transition-all";
   const inputStyle = { outline: "1px solid #E2E0E5", fontFamily: "Poppins, sans-serif" };
@@ -205,17 +233,31 @@ export default function ContactSection() {
                   className="w-4 h-4 rounded border-[#666885] cursor-pointer"
                 />
                 <label htmlFor="saveInfo" className="text-[#666885] text-base font-normal leading-6 cursor-pointer" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-                  Save my name and website in this browser for the next time I comment.
+                  I authorise SkillSnap & its representatives to contact me with updates and notifications via Email/SMS/What&apos;sApp/Call. This will override DND/NDNC.
                 </label>
               </div>
             </div>
 
+            {/* Submit status */}
+            {submitStatus === "success" && (
+              <p className="text-sm text-green-600 font-medium text-center" style={{ fontFamily: "Poppins, sans-serif" }}>
+                Thank you! We will contact you soon.
+              </p>
+            )}
+            {submitStatus === "error" && (
+              <p className="text-sm text-red-500 font-medium text-center" style={{ fontFamily: "Poppins, sans-serif" }}>
+                Something went wrong. Please try again.
+              </p>
+            )}
+
             {/* Submit button */}
             <button
-              className="w-full py-4 px-10 bg-[#042F87] rounded-[10px] text-[#E2E0E5] text-base font-semibold leading-6 hover:bg-[#031f5a] transition-colors"
+              onClick={handleSubmit}
+              disabled={isSubmitting}
+              className="w-full py-4 px-10 bg-[#042F87] rounded-[10px] text-[#E2E0E5] text-base font-semibold leading-6 hover:bg-[#031f5a] transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
               style={{ fontFamily: "Poppins, sans-serif" }}
             >
-              Submit now
+              {isSubmitting ? "Submitting..." : "Submit now"}
             </button>
           </div>
 

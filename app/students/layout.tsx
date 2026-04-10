@@ -1,16 +1,24 @@
-import { Metadata } from 'next';
+import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: 'CBSE Board Online Classes & Foundation Courses | NCERT Solutions',
+  title: "For Students | SkillSnap Learning",
   description:
-    'Join CBSE Board online classes with expert foundation courses and complete NCERT solutions. Ideal for Classes 6–10 to build strong concepts.',
+    "Learn smarter, not harder. SkillSnap offers structured CBSE video lessons, topic-wise practice, and chapter-by-chapter progress tracking for Class 6–10 students.",
   keywords: [
-    'CBSE Board Online Classes',
-    'Online Foundation Courses',
-    'NCERT Solutions for CBSE Board',
+    "cbse online tuition class 6 to 10",
+    "online classes for students india",
+    "skillsnap students",
+    "cbse video lessons",
+    "chapter wise practice cbse",
+    "online tuition delhi",
   ],
-  alternates: {
-    canonical: 'https://www.skillsnaplearning.com/students',
+  openGraph: {
+    title: "For Students | SkillSnap Learning",
+    description:
+      "Structured CBSE learning for Class 6–10 — clear video lessons, topic-wise practice, and real progress tracking. Study with SkillSnap.",
+    url: "https://skillsnaplearning.com/students",
+    siteName: "SkillSnap Learning",
+    type: "website",
   },
 };
 
@@ -19,26 +27,5 @@ export default function StudentsLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "EducationalOrganization",
-            "name": "SkillSnap Learning",
-            "url": "https://www.skillsnaplearning.com/students",
-            "description": "CBSE Board online classes with foundation courses and NCERT solutions for Classes 6–10.",
-            "teaches": [
-              "CBSE Board Online Classes",
-              "Online Foundation Courses",
-              "NCERT Solutions for CBSE Board"
-            ]
-          }),
-        }}
-      />
-      {children}
-    </>
-  );
+  return <>{children}</>;
 }

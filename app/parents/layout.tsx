@@ -1,15 +1,23 @@
-import { Metadata } from 'next';
+import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: 'SkillSnap Learning for Parents | Track CBSE & Olympiad Learning Progress',
+  title: "For Parents | SkillSnap Learning",
   description:
-    'Discover how SkillSnap helps parents track progress, improve results, and prepare children for CBSE & Olympiad exams with expert online coaching.',
+    "See exactly how your child is learning. SkillSnap gives parents real-time progress tracking, structured CBSE content, and direct teacher access — so you're always in the loop.",
   keywords: [
-    'SkillSnap Learning',
-    'Olympiad Learning Progress',
+    "cbse online classes for parents",
+    "parent dashboard skillsnap",
+    "track child learning online",
+    "cbse class 6 to 10 online tuition",
+    "skillsnap parents",
   ],
-  alternates: {
-    canonical: 'https://www.skillsnaplearning.com/parents',
+  openGraph: {
+    title: "For Parents | SkillSnap Learning",
+    description:
+      "Stay on top of your child's learning with SkillSnap — structured CBSE content, live progress reports, and direct teacher connect.",
+    url: "https://skillsnaplearning.com/parents",
+    siteName: "SkillSnap Learning",
+    type: "website",
   },
 };
 
@@ -18,26 +26,5 @@ export default function ParentsLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "EducationalOrganization",
-            "name": "SkillSnap Learning",
-            "url": "https://www.skillsnaplearning.com/parents",
-            "description": "SkillSnap helps parents track progress and prepare children for CBSE & Olympiad exams with expert online coaching.",
-            "teaches": [
-              "CBSE Board Online Classes",
-              "Olympiad Exam Preparation",
-              "Foundation Courses for Classes 6-10"
-            ]
-          }),
-        }}
-      />
-      {children}
-    </>
-  );
+  return <>{children}</>;
 }
