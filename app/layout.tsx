@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Montserrat, Poppins } from "next/font/google";
-import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google';
+// import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google';
 import "./globals.css";
 import { OrganizationSchema } from '@/components/shared/StructuredData';
 
@@ -124,7 +124,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       {/* ✅ Google Tag Manager - using Next.js official component */}
-      <GoogleTagManager gtmId="GTM-WWGWJBTG" />
+      {/* <GoogleTagManager gtmId="GTM-WWGWJBTG" /> */}
       <head>
         {/* Preconnect to Google services */}
         <link rel="preconnect" href="https://www.googletagmanager.com" />
@@ -148,7 +148,7 @@ export default function RootLayout({
         </noscript>
         {children}
       </body>
-      <GoogleAnalytics gaId="G-3Z5Y46Z7GJ" />
+      {/* <GoogleAnalytics gaId="G-3Z5Y46Z7GJ" /> */}
     </html>
   );
 }
