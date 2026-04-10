@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import FAQItem from "./FAQItem";
 
 /* ── Tabs ── */
@@ -45,10 +45,10 @@ function Pagination({
     return [currentPage - 1, currentPage, "...", totalPages - 1, totalPages];
   };
 
+  if (totalPages <= 1) return null;
+
   return (
     <div className="flex items-center justify-center gap-[11px] mt-10">
-      
-      {/* Prev */}
       <button
         onClick={() => onPageChange(Math.max(1, currentPage - 1))}
         className="w-10 h-10 flex items-center justify-center rounded-lg bg-[#EAEAF0]"
@@ -59,7 +59,6 @@ function Pagination({
         </svg>
       </button>
 
-      {/* Pages */}
       {getPages().map((page, i) =>
         page === "..." ? (
           <div
@@ -84,7 +83,6 @@ function Pagination({
         )
       )}
 
-      {/* Next */}
       <button
         onClick={() => onPageChange(Math.min(totalPages, currentPage + 1))}
         className="w-10 h-10 flex items-center justify-center rounded-lg bg-white"
@@ -102,26 +100,64 @@ function Pagination({
 export default function FAQSection() {
   const [activeTab, setActiveTab] = useState("General Questions");
   const [currentPage, setCurrentPage] = useState(1);
+  const [searchQuery, setSearchQuery] = useState("");
 
   const itemsPerPage = 5;
 
-  const totalPages = Math.ceil(faqs.length / itemsPerPage);
+  // Filter FAQs based on search query (case-insensitive, matches q or a)
+  const filteredFaqs = useMemo(() => {
+    const trimmed = searchQuery.trim().toLowerCase();
+    if (!trimmed) return faqs;
+    return faqs.filter(
+      (item) =>
+        item.q.toLowerCase().includes(trimmed) ||
+        item.a.toLowerCase().includes(trimmed)
+    );
+  }, [searchQuery]);
 
-  const paginatedFaqs = faqs.slice(
+  const totalPages = Math.ceil(filteredFaqs.length / itemsPerPage);
+
+  const paginatedFaqs = filteredFaqs.slice(
     (currentPage - 1) * itemsPerPage,
     currentPage * itemsPerPage
   );
+
+  // Reset to page 1 when search changes
+  const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setSearchQuery(e.target.value);
+    setCurrentPage(1);
+  };
+
+  // Reset to page 1 when tab changes
+  const handleTabChange = (tab: string) => {
+    setActiveTab(tab);
+    setCurrentPage(1);
+  };
 
   return (
     <section className="max-w-6xl mx-auto px-4 py-12">
 
       {/* Search */}
       <div className="mb-8 flex">
-        <div className="w-full max-w-2xl border border-gray-200 rounded-full px-5 py-3 flex items-center">
+        <div className="w-full max-w-2xl border border-gray-200 rounded-full px-5 py-3 flex items-center gap-2">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <circle cx="11" cy="11" r="7" stroke="#9899B3" strokeWidth="2" />
+            <path d="M16.5 16.5L21 21" stroke="#9899B3" strokeWidth="2" strokeLinecap="round" />
+          </svg>
           <input
+            value={searchQuery}
+            onChange={handleSearch}
             placeholder="Search your question..."
-            className="w-full outline-none text-sm text-[#262626]"
+            className="w-full outline-none text-sm text-[#262626] placeholder:text-[#9899B3]"
           />
+          {searchQuery && (
+            <button
+              onClick={() => { setSearchQuery(""); setCurrentPage(1); }}
+              className="text-[#9899B3] hover:text-[#262626] transition-colors text-lg leading-none"
+            >
+              ×
+            </button>
+          )}
         </div>
       </div>
 
@@ -130,7 +166,7 @@ export default function FAQSection() {
         {tabs.map((tab) => (
           <button
             key={tab}
-            onClick={() => setActiveTab(tab)}
+            onClick={() => handleTabChange(tab)}
             className={`px-5 py-2 rounded-full text-sm border transition-all duration-200
               ${
                 activeTab === tab
@@ -145,10 +181,23 @@ export default function FAQSection() {
 
       {/* FAQ List */}
       <div className="p-2 sm:p-4">
-        {paginatedFaqs.map((item, i) => (
-          <FAQItem key={i} q={item.q} a={item.a} />
-        ))}
+        {paginatedFaqs.length > 0 ? (
+          paginatedFaqs.map((item, i) => (
+            <FAQItem key={i} q={item.q} a={item.a} />
+          ))
+        ) : (
+          <p className="text-center text-[#9899B3] py-10 text-sm">
+            No results found for &quot;{searchQuery}&quot;
+          </p>
+        )}
       </div>
+
+      {/* Search result count when filtering */}
+      {searchQuery && filteredFaqs.length > 0 && (
+        <p className="text-center text-xs text-[#9899B3] mt-2">
+          {filteredFaqs.length} result{filteredFaqs.length !== 1 ? "s" : ""} found
+        </p>
+      )}
 
       {/* Pagination */}
       <Pagination
@@ -156,7 +205,6 @@ export default function FAQSection() {
         totalPages={totalPages}
         onPageChange={setCurrentPage}
       />
-
     </section>
   );
 }
