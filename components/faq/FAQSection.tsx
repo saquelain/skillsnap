@@ -5,6 +5,7 @@ import FAQItem from "./FAQItem";
 
 /* ── Tabs ── */
 const tabs = [
+  "All",
   "General Questions",
   "Courses & Content",
   "Pricing & Access",
@@ -15,20 +16,25 @@ const tabs = [
 
 /* ── FAQs ── */
 const faqs = [
-  { q: "Is Skillsnap suitable for my child's grade and level?", a: "Yes. Our learning paths are personalized based on the student's class, learning speed, and understanding level." },
-  { q: "How is Skillsnap different from tuition or other learning apps?", a: "Skillsnap focuses on adaptive learning, interactive content, and personalized progress tracking instead of traditional one-size-fits-all teaching." },
-  { q: "Will my child get downloadable notes and revision material?", a: "Yes, students receive downloadable notes, practice worksheets, and revision materials for better learning." },
-  { q: "How do parents track their child's progress?", a: "Parents can track progress through dashboards, performance reports, and regular updates." },
-  { q: "What subjects are covered in the Skillsnap program?", a: "We cover core academic subjects along with skill-based learning modules depending on the student's grade." },
-  { q: "Are there any live sessions or interactive components?", a: "Yes, Skillsnap includes live sessions, quizzes, and interactive learning activities." },
-  { q: "Can parents communicate with instructors directly?", a: "Yes, parents can connect with instructors for feedback and support." },
-  { q: "Is there a free trial or demo available for new users?", a: "Yes, we offer demo sessions so you can experience the platform before subscribing." },
-  { q: "What age group is Skillsnap designed for?", a: "Skillsnap is designed for school students across multiple grades." },
-  { q: "How does Skillsnap ensure the quality of its content?", a: "All content is created and reviewed by experienced educators and subject experts." },
-  { q: "What payment options are available for subscriptions?", a: "We support multiple payment options including cards, UPI, and net banking." },
+  { tab: "General Questions", q: "Is Skillsnap suitable for my child's grade and level?", a: "Yes. Our learning paths are personalized based on the student's class, learning speed, and understanding level." },
+  { tab: "General Questions", q: "How is Skillsnap different from tuition or other learning apps?", a: "Skillsnap focuses on adaptive learning, interactive content, and personalized progress tracking instead of traditional one-size-fits-all teaching." },
+  { tab: "Courses & Content", q: "Will my child get downloadable notes and revision material?", a: "Yes, students receive downloadable notes, practice worksheets, and revision materials for better learning." },
+  { tab: "Parents Section", q: "How do parents track their child's progress?", a: "Parents can track progress through dashboards, performance reports, and regular updates." },
+  { tab: "Courses & Content", q: "What subjects are covered in the Skillsnap program?", a: "We cover core academic subjects along with skill-based learning modules depending on the student's grade." },
+  { tab: "Courses & Content", q: "Are there any live sessions or interactive components?", a: "Yes, Skillsnap includes live sessions, quizzes, and interactive learning activities." },
+  { tab: "Parents Section", q: "Can parents communicate with instructors directly?", a: "Yes, parents can connect with instructors for feedback and support." },
+  { tab: "General Questions", q: "Is there a free trial or demo available for new users?", a: "Yes, we offer demo sessions so you can experience the platform before subscribing." },
+  { tab: "General Questions", q: "What age group is Skillsnap designed for?", a: "Skillsnap is designed for school students across multiple grades." },
+  { tab: "General Questions", q: "How does Skillsnap ensure the quality of its content?", a: "All content is created and reviewed by experienced educators and subject experts." },
+  { tab: "Pricing & Access", q: "What payment options are available for subscriptions?", a: "We support multiple payment options including cards, UPI, and net banking." },
+  { tab: "Pricing & Access", q: "Are there any discounts or scholarship plans?", a: "Yes, we offer seasonal discounts and need-based scholarship plans for eligible students." },
+  { tab: "Account & Usage", q: "Can I access Skillsnap on multiple devices?", a: "Yes, your account works across mobile, tablet, and desktop seamlessly." },
+  { tab: "Account & Usage", q: "How do I reset my password?", a: "You can reset your password from the login screen using your registered email or phone number." },
+  { tab: "Technical Support", q: "What should I do if a video doesn't load?", a: "Try refreshing the page or checking your internet connection. If the issue persists, contact our support team." },
+  { tab: "Technical Support", q: "Which browsers and devices are supported?", a: "Skillsnap works on all modern browsers and is optimized for Chrome, Safari, and our mobile app." },
 ];
 
-/* ── Pagination Component ── */
+/* ── Pagination ── */
 function Pagination({
   currentPage,
   totalPages,
@@ -61,11 +67,7 @@ function Pagination({
 
       {getPages().map((page, i) =>
         page === "..." ? (
-          <div
-            key={i}
-            className="w-10 h-10 flex items-center justify-center rounded-lg"
-            style={{ outline: "1px solid #E2E0E5" }}
-          >
+          <div key={i} className="w-10 h-10 flex items-center justify-center rounded-lg" style={{ outline: "1px solid #E2E0E5" }}>
             ...
           </div>
         ) : (
@@ -98,22 +100,32 @@ function Pagination({
 
 /* ── Main Component ── */
 export default function FAQSection() {
-  const [activeTab, setActiveTab] = useState("General Questions");
+  const [activeTab, setActiveTab] = useState("All");
   const [currentPage, setCurrentPage] = useState(1);
   const [searchQuery, setSearchQuery] = useState("");
 
   const itemsPerPage = 5;
 
-  // Filter FAQs based on search query (case-insensitive, matches q or a)
   const filteredFaqs = useMemo(() => {
+    let result = faqs;
+
+    // Filter by tab (skip if "All")
+    if (activeTab !== "All") {
+      result = result.filter((item) => item.tab === activeTab);
+    }
+
+    // Filter by search query
     const trimmed = searchQuery.trim().toLowerCase();
-    if (!trimmed) return faqs;
-    return faqs.filter(
-      (item) =>
-        item.q.toLowerCase().includes(trimmed) ||
-        item.a.toLowerCase().includes(trimmed)
-    );
-  }, [searchQuery]);
+    if (trimmed) {
+      result = result.filter(
+        (item) =>
+          item.q.toLowerCase().includes(trimmed) ||
+          item.a.toLowerCase().includes(trimmed)
+      );
+    }
+
+    return result;
+  }, [activeTab, searchQuery]);
 
   const totalPages = Math.ceil(filteredFaqs.length / itemsPerPage);
 
@@ -122,16 +134,15 @@ export default function FAQSection() {
     currentPage * itemsPerPage
   );
 
-  // Reset to page 1 when search changes
   const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearchQuery(e.target.value);
     setCurrentPage(1);
   };
 
-  // Reset to page 1 when tab changes
   const handleTabChange = (tab: string) => {
     setActiveTab(tab);
     setCurrentPage(1);
+    setSearchQuery(""); // clear search when switching tabs
   };
 
   return (
@@ -168,10 +179,9 @@ export default function FAQSection() {
             key={tab}
             onClick={() => handleTabChange(tab)}
             className={`px-5 py-2 rounded-full text-sm border transition-all duration-200
-              ${
-                activeTab === tab
-                  ? "bg-[#042F87] text-white border-[#042F87]"
-                  : "text-[#042F87] border-[#042F87] hover:bg-[#042F87] hover:text-white"
+              ${activeTab === tab
+                ? "bg-[#042F87] text-white border-[#042F87]"
+                : "text-[#042F87] border-[#042F87] hover:bg-[#042F87] hover:text-white"
               }`}
           >
             {tab}
@@ -187,15 +197,17 @@ export default function FAQSection() {
           ))
         ) : (
           <p className="text-center text-[#9899B3] py-10 text-sm">
-            No results found for &quot;{searchQuery}&quot;
+            No results found{searchQuery ? ` for "${searchQuery}"` : ""} in {activeTab === "All" ? "any category" : activeTab}.
           </p>
         )}
       </div>
 
-      {/* Search result count when filtering */}
-      {searchQuery && filteredFaqs.length > 0 && (
+      {/* Result count */}
+      {(searchQuery || activeTab !== "All") && filteredFaqs.length > 0 && (
         <p className="text-center text-xs text-[#9899B3] mt-2">
           {filteredFaqs.length} result{filteredFaqs.length !== 1 ? "s" : ""} found
+          {activeTab !== "All" ? ` in ${activeTab}` : ""}
+          {searchQuery ? ` for "${searchQuery}"` : ""}
         </p>
       )}
 

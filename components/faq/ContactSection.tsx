@@ -45,13 +45,20 @@ export default function ContactSection() {
 
       {/* Buttons */}
       <div className="flex flex-col sm:flex-row justify-center gap-4 mt-8">
-        <button className="bg-[#042F87] text-white px-6 py-3 rounded-lg text-sm font-medium hover:opacity-90 transition">
-          Email Us
-        </button>
-
-        <button className="border border-gray-300 px-6 py-3 rounded-lg text-sm font-medium hover:bg-gray-100 transition">
+        <a
+          href="tel:+919217374255"
+          className="bg-[#042F87] text-white border border-gray-300 px-6 py-3 rounded-lg text-sm font-medium hover:opacity-90 transition text-center"
+        >
           Call Us Now
-        </button>
+        </a>
+        <a
+          href="https://wa.me/919311933962"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="border border-gray-300 px-6 py-3 rounded-lg text-sm font-medium hover:bg-gray-100 transition text-center"
+        >
+          WhatsApp Us
+        </a>
       </div>
     </section>
   );
