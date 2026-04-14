@@ -81,7 +81,7 @@ const courseItems = [
 const navLinks = [
   { label: "Home",                 href: "/",          hasDropdown: false, active: true  },
   { label: "COURSES",              href: "/courses",   hasDropdown: true,  active: false },
-  { label: "FREE STUDY RESOURCES", href: "/resources", hasDropdown: true,  active: false },
+  { label: "FREE STUDY RESOURCES", href: "/free-resources", hasDropdown: true,  active: false },
   { label: "BLOG",                 href: "/blog",      hasDropdown: false, active: false },
   { label: "MORE",                 href: "#",          hasDropdown: true,  active: false },
 ];
@@ -245,9 +245,9 @@ function ResourcesDropdown({ onClose }: { onClose: () => void }) {
 
   const getHref = (itemSlug: string) => {
     if (activeCategory === "ncert-ebooks") {
-      return `/resources/ncert-ebooks/${activeClass}/${itemSlug}`;
+      return `/free-resources/ncert-ebooks/${activeClass}/${itemSlug}`;
     }
-    return `/resources/cbse/${activeClass}/${itemSlug}`;
+    return `/free-resources/cbse/${activeClass}/${itemSlug}`;
   };
 
   return (
@@ -355,9 +355,9 @@ function ResourcesAccordion({ onClose }: { onClose: () => void }) {
 
   const getHref = (itemSlug: string) => {
     if (activeCategory === "ncert-ebooks") {
-      return `/resources/ncert-ebooks/${activeClass}/${itemSlug}`;
+      return `/free-resources/ncert-ebooks/${activeClass}/${itemSlug}`;
     }
-    return `/resources/cbse/${activeClass}/${itemSlug}`;
+    return `/free-resources/cbse/${activeClass}/${itemSlug}`;
   };
 
   return (

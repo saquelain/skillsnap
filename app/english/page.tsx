@@ -37,10 +37,10 @@ export default function Page() {
         "Yes, many of our resources come with a downloadable PDF option for offline study.",
     },
   ];
-  const ncertLinks = ["Class 6", "Class 7", "Class 8", "Class 9"];
+  const otherSubjects = ["Math", "Science", "Social Science", ""];
 
   return (
-    <div className="bg-gray-100 min-h-screen">
+    <div className="bg-white min-h-screen">
       <Navbar />
 
       <Header
@@ -51,8 +51,8 @@ export default function Page() {
       <div className="max-w-7xl mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-4 gap-6">
         <MainContent />
         <Sidebar
-          title="NCERT Resources"
-          ncertLinks={ncertLinks}
+          title="Other Subjects"
+          otherSubjects={otherSubjects}
           img1={engimg1}
           img2={engimg2}
         />

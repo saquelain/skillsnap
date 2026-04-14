@@ -110,13 +110,14 @@ export default function WritingSectionActivities() {
 
       <div className="max-w-7xl mx-auto px-4 md:px-8 mt-10">
         <div className="flex flex-col lg:flex-row gap-10">
-          <div className="lg:w-[70%]">
-            <p className="text-gray-600 leading-relaxed mb-6">
-              Writing is more than just putting words on paper—it’s a powerful
-              way for children to express ideas, build creativity, and improve
-              communication skills. At the age of 7, kids are ready to explore
-              writing in fun ways.
-            </p>
+         <div className="lg:w-[70%] space-y-4">
+  <p className="text-gray-600 leading-relaxed">
+    Writing is more than just putting words on paper—it’s a powerful way for children to express ideas, build creativity, and improve communication skills. At the age of 7, kids are ready to explore writing in fun ways.
+  </p>
+
+  <p className="text-gray-600 leading-relaxed">
+    These engaging writing activities are designed to spark imagination, strengthen language skills, and help children develop confidence in expressing themselves.
+  </p>
 
             {/* FIRST IMAGE */}
             <div className="mb-10 text-center">
@@ -174,7 +175,7 @@ export default function WritingSectionActivities() {
           <aside className="lg:w-[30%]">
             <Sidebar
               title="Popular Topics"
-              ncertLinks={popularTopics}
+              otherSubjects={popularTopics}
               img1={engimg1}
               img2={engimg2}
             />

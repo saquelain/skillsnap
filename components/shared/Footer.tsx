@@ -54,7 +54,7 @@ const companyLinks = [
   { label: "Child safety", href: "/child-safety" },
   { label: "Why SkillSnap", href: "/why-skillsnap" },
   { label: "Careers", href: "/careers" },
-  { label: "Our Culture", href: "/culture" },
+  { label: "Our Culture", href: "/ourculture" },
 ];
 
 const subjectLinks = [
