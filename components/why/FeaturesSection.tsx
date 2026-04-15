@@ -1,3 +1,5 @@
+import React from "react";
+
 // ================= FeatureCard (same UI) =================
 const FeatureCard = ({ icon, title, desc, bgColor }: { icon: React.ReactNode; title: string; desc: string; bgColor: string }) => (
   <div className="group p-8 bg-white border border-gray-100 rounded-[2rem] text-left transition-all duration-300 hover:shadow-2xl hover:shadow-orange-100/50 hover:-translate-y-1">

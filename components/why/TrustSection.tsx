@@ -1,5 +1,7 @@
+import React from "react";
+
 // ================= IconDiffCard =================
-const IconDiffCard = ({ icon, title, desc }) => (
+const IconDiffCard = ({ icon, title, desc }: { icon: React.ReactNode; title: string; desc: string }) => (
   <div className="p-8 bg-white border border-gray-100 rounded-[2rem] text-center hover:shadow-xl transition-all group shadow-sm">
     <div className="bg-orange-50 text-orange-500 w-14 h-14 rounded-full mb-5 mx-auto flex items-center justify-center group-hover:rotate-12 transition-transform">
       {icon}
@@ -10,7 +12,7 @@ const IconDiffCard = ({ icon, title, desc }) => (
 );
 
 // ================= TrustSection.jsx =================
-export const TrustSection = ({ items }) => (
+export const TrustSection = ({ items }: { items: { icon: React.ReactNode; title: string; desc: string }[] }) => (
   <section className="py-24 px-6 w-full bg-[#F2F2F7]">
     <div className="max-w-7xl mx-auto">
       <div className="text-center mb-16">

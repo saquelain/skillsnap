@@ -1,7 +1,7 @@
 import React from "react";
 import { CheckCircle2, XCircle } from "lucide-react";
 
-const StrugglingSection = ({ challenges, solutions }) => {
+const StrugglingSection = ({ challenges, solutions }: { challenges: { icon: React.ReactNode; text: string }[]; solutions: { icon: React.ReactNode; text: string }[] }) => {
   return (
     <section className="py-24 px-6 max-w-6xl mx-auto relative">
       {/* subtle background */}
