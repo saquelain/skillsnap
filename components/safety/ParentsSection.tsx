@@ -1,6 +1,6 @@
 import React from "react";
 
-const ParentFeature = ({ icon, label }) => {
+const ParentFeature = ({ icon, label }: { icon: React.ReactElement; label: string }) => {
   return (
     <div className="group flex flex-col items-center gap-4 transition-all duration-300 hover:-translate-y-1">
       
@@ -25,7 +25,7 @@ const ParentFeature = ({ icon, label }) => {
   );
 };
 
-export const ParentsSection = ({ items }) => {
+export const ParentsSection = ({ items }: { items: { icon: React.ReactElement; label: string }[] }) => {
   return (
     <section className="py-24 px-6 relative overflow-hidden bg-[#8b5cf6] text-white">
       
