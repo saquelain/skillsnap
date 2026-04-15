@@ -1,6 +1,6 @@
 import React from "react";
 
-const ScheduleCard = ({ type, batch, time, days, isProfessional }) => (
+const ScheduleCard = ({ type, batch, time, days, isProfessional }: { type: string; batch: string; time: string; days: string; isProfessional?: boolean }) => (
   <div className="flex-1 p-6 border border-gray-100 rounded-2xl bg-white hover:shadow-xl transition-all">
     
     <p className="text-[10px] font-bold uppercase mb-2 text-orange-500">
@@ -17,7 +17,7 @@ const ScheduleCard = ({ type, batch, time, days, isProfessional }) => (
   </div>
 );
 
-const ScheduleSection = ({ schedules }) => {
+const ScheduleSection = ({ schedules }: { schedules: { type: string; batch: string; time: string; days: string; isProfessional?: boolean }[] }) => {
   return (
     <section className="py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4">
