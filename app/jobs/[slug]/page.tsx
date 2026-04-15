@@ -308,7 +308,7 @@ function SummaryItem({ icon, label, value }: { icon: React.ReactNode; label: str
   );
 }
 
-function SocialIcon({ color, icon }) {
+function SocialIcon({ color, icon }: { color: string; icon: React.ReactNode }) {
   return (
     <div
       className={`${color} w-10 h-10 rounded-full flex items-center justify-center cursor-pointer hover:opacity-85 transition-opacity`}
