@@ -1,6 +1,6 @@
 import React from "react";
 
-const ToolCard = ({ icon, title, desc }) => (
+const ToolCard = ({ icon, title, desc }: { icon: React.ReactNode; title: string; desc: string }) => (
   <div className="bg-white p-5 rounded-2xl border border-gray-100 flex gap-4 items-center hover:shadow-xl hover:scale-[1.02] transition-all duration-300">
     <div className="bg-[#FF7A30] p-2.5 rounded-xl text-white shadow-lg shadow-orange-100">
       {icon}
@@ -12,7 +12,7 @@ const ToolCard = ({ icon, title, desc }) => (
   </div>
 );
 
-const ToolsSection = ({ tools }) => {
+const ToolsSection = ({ tools }: { tools: { icon: React.ReactNode; title: string; desc: string }[] }) => {
   return (
     <section className="py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4">
