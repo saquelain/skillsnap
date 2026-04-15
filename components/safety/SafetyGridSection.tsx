@@ -1,6 +1,6 @@
 import React from "react";
 
-const SafetyCard = ({ icon, title, desc, iconBg }) => {
+const SafetyCard = ({ icon, title, desc, iconBg }: { icon: React.ReactNode; title: string; desc: string; iconBg: string }) => {
   return (
     <div className="p-8 bg-white border border-gray-100 rounded-2xl hover:shadow-lg transition-all">
       <div className={`${iconBg} w-10 h-10 rounded-lg flex items-center justify-center mb-6`}>
@@ -12,7 +12,7 @@ const SafetyCard = ({ icon, title, desc, iconBg }) => {
   );
 };
 
-export const SafetyGridSection = ({ items }) => {
+export const SafetyGridSection = ({ items }: { items: { icon: React.ReactNode; title: string; desc: string; iconBg: string }[] }) => {
   return (
     <section className="py-20 px-6 max-w-7xl mx-auto">
       <div className="text-center mb-12 relative">
