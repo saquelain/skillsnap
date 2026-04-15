@@ -1,7 +1,7 @@
 import React from "react";
 import Image from "next/image";
 
-const WhyProgramSection = ({ benefits, image }) => {
+const WhyProgramSection = ({ benefits, image }: { benefits: string[]; image: any }) => {
   return (
     <section className="py-20 px-4 max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
       
