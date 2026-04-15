@@ -1,6 +1,6 @@
 import React from "react";
 
-const HowItWorksSection = ({ steps }) => {
+const HowItWorksSection = ({ steps }: { steps: { n: number; t: string; d: string }[] }) => {
   return (
     <section className="py-24 bg-white">
       <div className="max-w-7xl mx-auto px-4 text-center">
