@@ -10,7 +10,7 @@ const ParentFeature = ({ icon, label }: { icon: React.ReactElement; label: strin
         <div className="absolute inset-0 bg-white/20 blur-xl rounded-full opacity-0 group-hover:opacity-100 transition duration-300" />
 
         <div className="relative bg-white/20 p-4 rounded-2xl backdrop-blur-md border border-white/30 shadow-md group-hover:shadow-xl transition-all duration-300 group-hover:scale-110">
-          {React.cloneElement(icon, {
+          {React.cloneElement(icon as React.ReactElement<{ size?: number; className?: string }>, {
             size: 24,
             className: "transition-transform duration-300 group-hover:rotate-6",
           })}
