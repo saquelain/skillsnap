@@ -21,6 +21,10 @@ export default function BlogPostContent({ content }: BlogPostContentProps) {
         prose-img:rounded-2xl prose-img:w-full prose-img:object-cover
         prose-a:text-[#FE6006] prose-a:underline
         prose-strong:text-[#262626]
+        [&_colgroup]:hidden
+        [&_table]:w-full [&_table]:border-collapse [&_table]:my-4
+        [&_td]:border [&_td]:border-gray-300 [&_td]:px-3 [&_td]:py-2 [&_td]:text-[#474967]
+        [&_th]:border [&_th]:border-gray-300 [&_th]:px-3 [&_th]:py-2 [&_th]:bg-gray-50 [&_th]:font-semibold [&_th]:text-[#262626] [&_th]:text-left
       "
       dangerouslySetInnerHTML={{ __html: content }}
     />
