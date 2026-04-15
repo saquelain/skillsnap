@@ -294,7 +294,7 @@ export default function JobDetailsPage() {
 }
 
 // Helper Components
-function SummaryItem({ icon, label, value }) {
+function SummaryItem({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
   return (
     <div className="flex gap-4">
       <div className="mt-1 text-gray-400">{icon}</div>
