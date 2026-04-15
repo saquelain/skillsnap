@@ -103,7 +103,7 @@ export default function MainContent() {
   ];
 
 
-const slugify = (text) =>
+const slugify = (text:any) =>
   text
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
