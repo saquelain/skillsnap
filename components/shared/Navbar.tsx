@@ -63,7 +63,7 @@ const moreItems = [
   { label: "ABOUT US",       href: "/about"          },
   { label: "FAQ'S",          href: "/faqs"           },
   { label: "NEWS FEED",      href: "/news"           },
-  { label: "OUR CULTURE",    href: "/culture"        },
+  { label: "OUR CULTURE",    href: "/ourculture"        },
   { label: "CAREERS",        href: "/careers"        },
   { label: "STUDENT CORNER", href: "/students" },
   { label: "PARENT CORNER",  href: "/parents"  },
@@ -75,7 +75,7 @@ const courseItems = [
   { label: "CBSE CLASS 8",  href: "/courses/cbse-class-8"  },
   { label: "CBSE CLASS 9",  href: "/courses/cbse-class-9"  },
   { label: "CBSE CLASS 10", href: "/courses/cbse-class-10" },
-  { label: "CODING COURSE", href: "/courses/coding"        },
+  { label: "CODING COURSE", href: "/codingcourse"        },
 ];
 
 const navLinks = [

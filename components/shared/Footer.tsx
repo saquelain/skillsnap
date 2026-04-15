@@ -62,7 +62,7 @@ const subjectLinks = [
   { label: "Math", href: "/math" },
   { label: "Science", href: "/science" },
   { label: "Social Science", href: "/social-science" },
-  { label: "Coding", href: "/coding" },
+  { label: "Coding", href: "/codingcourse" },
 ];
 const productLinks = [
   { label: "FAQ's", href: "/faqs" },
