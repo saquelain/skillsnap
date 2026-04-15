@@ -89,8 +89,8 @@ const jobsData = {
 
 export default function JobDetailsPage() {
   const params = useParams();
-  const jobId = params.slug;
-  const job = jobsData[jobId] || jobsData["ui-ux-designer"];
+  const jobId = Array.isArray(params.slug) ? params.slug[0] : params.slug as string;
+  const job = jobsData[jobId as keyof typeof jobsData] || jobsData["ui-ux-designer"];
 
   const socialIcons = [
     {
