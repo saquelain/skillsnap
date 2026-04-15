@@ -1,6 +1,6 @@
 import React from "react";
 
-const WorkStep = ({ icon, title, desc }) => {
+const WorkStep = ({ icon, title, desc }: { icon: React.ReactNode; title: string; desc: string }) => {
   return (
     <div className="group">
       <div className="bg-orange-500 text-white w-14 h-14 rounded-2xl mx-auto flex items-center justify-center mb-6 shadow-lg shadow-orange-100 group-hover:scale-110 transition-transform">
@@ -12,7 +12,7 @@ const WorkStep = ({ icon, title, desc }) => {
   );
 };
 
-export const HowItWorksSafety = ({ steps }) => {
+export const HowItWorksSafety = ({ steps }: { steps: { icon: React.ReactNode; title: string; desc: string }[] }) => {
   return (
     <section className="py-20 px-6 max-w-6xl mx-auto text-center">
       <h2 className="text-3xl font-bold mb-2">How SkillSnap Works</h2>
