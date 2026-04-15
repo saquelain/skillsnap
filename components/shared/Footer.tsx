@@ -52,7 +52,7 @@ const companyLinks = [
   { label: "SkillSnap Blog", href: "/blog" },
   { label: "News", href: "/news" },
   { label: "Child safety", href: "/child-safety" },
-  { label: "Why SkillSnap", href: "/why-skillsnap" },
+  { label: "Why SkillSnap", href: "/whyskillsnap" },
   { label: "Careers", href: "/careers" },
   { label: "Our Culture", href: "/ourculture" },
 ];
@@ -65,11 +65,9 @@ const subjectLinks = [
   { label: "Coding", href: "/coding" },
 ];
 const productLinks = [
-  "Pricing",
-  "What's New",
-  "FAQ's",
-  "Student's Corner",
-  "Parent's Corner",
+  { label: "FAQ's", href: "/faqs" },
+  { label: "Student's Corner", href: "/students" },
+  { label: "Parent's Corner", href: "/parents" },
 ];
 
 /* ─── Reusable sub-components ─────────────────────────────────────────────── */
@@ -192,23 +190,23 @@ function ProductBlock() {
       >
         Product
       </h3>
+
       <ul className="flex flex-col gap-5">
-        {productLinks.map((link) => (
-          <li key={link}>
-            <a
-              href="#"
+        {productLinks.map((item) => (
+          <li key={item.label}>
+            <Link
+              href={item.href}
               className="text-base font-medium transition hover:opacity-70"
               style={{ color: "#042F87", fontFamily: "'Poppins', sans-serif" }}
             >
-              {link}
-            </a>
+              {item.label}
+            </Link>
           </li>
         ))}
       </ul>
     </div>
   );
 }
-
 function SubscribeBlock({
   email,
   setEmail,
@@ -358,9 +356,13 @@ export default function Footer() {
         </span>
       </div>
       <span className="text-[#262626] text-base font-normal leading-6 sm:text-right">
-        <Link href="/privacy-policy" className="hover:underline">Privacy Policy</Link>
+        <Link href="/privacy-policy" className="hover:underline">
+          Privacy Policy
+        </Link>
         &nbsp;|&nbsp;
-        <Link href="/terms-of-use" className="hover:underline">Terms of Use</Link>
+        <Link href="/terms-of-use" className="hover:underline">
+          Terms of Use
+        </Link>
       </span>
     </>
   );
