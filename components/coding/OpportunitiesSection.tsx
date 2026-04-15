@@ -1,7 +1,7 @@
 import React from "react";
 import { Briefcase } from "lucide-react";
 
-const OpportunityCard = ({ role, salary, desc }) => (
+const OpportunityCard = ({ role, salary, desc }: { role: string; salary: string; desc: string }) => (
   <div className="bg-white p-8 rounded-3xl text-left border border-white shadow-sm hover:border-green-400 hover:shadow-lg transition-all">
     
     <div className="bg-[#E8F5E9] w-12 h-12 rounded-xl flex items-center justify-center mb-4 text-[#2E7D32]">
@@ -15,7 +15,7 @@ const OpportunityCard = ({ role, salary, desc }) => (
   </div>
 );
 
-const OpportunitiesSection = ({ opportunities }) => {
+const OpportunitiesSection = ({ opportunities }: { opportunities: { role: string; salary: string; desc: string }[] }) => {
   return (
     <section className="py-20 bg-[#F0F2F5]">
       <div className="max-w-7xl mx-auto px-4 text-center">
