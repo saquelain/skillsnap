@@ -37,7 +37,7 @@ const StackIcon = () => (
 );
 
 // --- ICON MAPPER ---
-const getIcon = (type) => {
+const getIcon = (type: string) => {
   switch (type) {
     case "graduation":
       return <GraduationCapIcon />;
@@ -55,7 +55,7 @@ const getIcon = (type) => {
 };
 
 // --- CARD ---
-const LearningCard = ({ type, title, desc }) => (
+const LearningCard = ({ type, title, desc }: { type: string; title: string; desc: string }) => (
   <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-50 flex flex-col items-center text-center hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
     
     <div className="bg-[#FF7A30] p-3 rounded-2xl text-white mb-4 shadow-lg shadow-orange-100">
@@ -72,7 +72,7 @@ const LearningCard = ({ type, title, desc }) => (
 );
 
 // --- SECTION ---
-export const LearningSection = ({ items }) => {
+export const LearningSection = ({ items }: { items: { type: string; title: string; desc: string }[] }) => {
   return (
     <section className="py-20 px-4 max-w-7xl mx-auto">
       
