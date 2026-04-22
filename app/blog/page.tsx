@@ -25,11 +25,10 @@ export default async function BlogPage({
 
   if (isFiltered) {
     blogsData = await getBlogs({
-      page: page ? parseInt(page) : 1,
-      category,
-      search,
-      isPublished: "true",
-    }).catch(() => blogsData);
+    page: page ? parseInt(page) : 1,
+    category,
+    search,
+  }).catch(() => blogsData);
   } else {
     grouped = await getBlogsGrouped().catch(() => []);
   }
