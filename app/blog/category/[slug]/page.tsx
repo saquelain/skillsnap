@@ -30,7 +30,7 @@ export default async function CategoryPage({
     })),
   ]);
 
-  const currentCategory = categories.find((c) => c.slug === slug);
+  const currentCategory = categories.find((c: { _id: string; name: string; slug: string }) => c.slug === slug);
   if (!currentCategory) notFound();
 
   return (
