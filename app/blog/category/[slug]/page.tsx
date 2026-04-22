@@ -24,7 +24,6 @@ export default async function CategoryPage({
       page: page ? parseInt(page) : 1,
       category: slug,
       search,
-      isPublished: "true",
     }).catch(() => ({
       blogs: [],
       pagination: { total: 0, page: 1, limit: 6, totalPages: 1 },
