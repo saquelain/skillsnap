@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Montserrat, Poppins } from "next/font/google";
 // import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google';
 import "./globals.css";
-import { OrganizationSchema } from '@/components/shared/StructuredData';
+import { OrganizationSchema, WebsiteSchema } from '@/components/shared/StructuredData';
 
 
 const geistSans = Geist({
@@ -135,6 +135,7 @@ export default function RootLayout({
         <meta name="theme-color" content="#0c1e3d" />
         
         <OrganizationSchema />
+        <WebsiteSchema />
       </head>
       <body className={poppins.className}>
         {/* ✅ GTM noscript fallback for users with JavaScript disabled */}

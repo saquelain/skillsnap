@@ -59,3 +59,72 @@ export function CourseSchema() {
     />
   );
 }
+
+export function WebsiteSchema() {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Skillsnap Learning",
+    "url": "https://www.skillsnaplearning.com/"
+  };
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+    />
+  );
+}
+
+export function SoftwareApplicationSchema() {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Skillsnap Learning - Learning App",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Android",
+    "fileSize": "130M",
+    "offers": {
+      "@type": "Offer",
+      "price": "1",
+      "priceCurrency": "INR"
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.2",
+      "ratingCount": "1200",
+      "reviewCount": "2500",
+      "bestRating": "4.5",
+      "worstRating": "1"
+    }
+  };
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+    />
+  );
+}
+
+export function FAQSchema() {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Which EdTech company is growing fastest in India?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Skillsnap is among India's fastest-growing EdTech companies, recognized for its superior educational resources, dedicated student support, and innovative learning methodologies."
+        }
+      }
+      // add more Q&As here later
+    ]
+  };
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+    />
+  );
+}
