@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState, useCallback } from 'react';
 import Navbar from '@/components/shared/Navbar';
 import HeroSection from '@/components/home/HeroSection';
 import TeachingFlow from '@/components/home/TeachingFlow';
-import ExploreCourses from '@/components/home/ExploreCourses';
+import BrowseCourses from '@/components/home/BrowseCourses';
 import WhyStudents from '@/components/home/WhyStudents';
 import WhyParents from '@/components/home/WhyParents';
 import WhyChooseUs from '@/components/home/WhyChooseUs';
@@ -85,7 +85,7 @@ export default function SkillsnapLanding() {
       <Navbar />
       <HeroSection />
       <TeachingFlow />
-      <ExploreCourses />
+      <BrowseCourses />
       <WhyStudents />
       <WhyParents />
       <WhyChooseUs />
