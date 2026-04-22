@@ -1,200 +1,73 @@
 'use client';
 
 import React, { useState } from 'react';
+import { Calculator, FlaskConical, BookOpen, Globe } from 'lucide-react';
 
-const subjects = [
-  // Class 6
-  {
-    class: 6,
-    subject: 'Mathematics',
-    emoji: '📐',
-    bg: 'from-blue-50 to-blue-100',
-    accent: 'text-blue-600',
-    border: 'border-blue-200',
-    desc: 'Numbers, fractions, geometry, data handling and more — explained simply.',
-  },
-  {
-    class: 6,
-    subject: 'Science',
-    emoji: '🔬',
-    bg: 'from-green-50 to-green-100',
-    accent: 'text-green-600',
-    border: 'border-green-200',
-    desc: 'Food, living organisms, motion, light, and basic chemistry concepts.',
-  },
-  {
-    class: 6,
-    subject: 'English',
-    emoji: '📖',
-    bg: 'from-yellow-50 to-yellow-100',
-    accent: 'text-yellow-600',
-    border: 'border-yellow-200',
-    desc: 'Grammar, comprehension, writing skills, and vocabulary building.',
-  },
-  {
-    class: 6,
-    subject: 'Social Science',
-    emoji: '🌍',
-    bg: 'from-orange-50 to-orange-100',
-    accent: 'text-orange-600',
-    border: 'border-orange-200',
-    desc: 'History, geography, civics — understanding the world around us.',
-  },
+type Subject = {
+  class: number;
+  subject: string;
+  icon: React.ReactNode;
+  iconBg: string;
+  tag: string;
+  desc: string;
+};
 
-  // Class 7
-  {
-    class: 7,
-    subject: 'Mathematics',
-    emoji: '📐',
-    bg: 'from-blue-50 to-blue-100',
-    accent: 'text-blue-600',
-    border: 'border-blue-200',
-    desc: 'Integers, algebraic expressions, triangles, and data handling.',
-  },
-  {
-    class: 7,
-    subject: 'Science',
-    emoji: '🔬',
-    bg: 'from-green-50 to-green-100',
-    accent: 'text-green-600',
-    border: 'border-green-200',
-    desc: 'Nutrition, respiration, weather, soil, and physical & chemical changes.',
-  },
-  {
-    class: 7,
-    subject: 'English',
-    emoji: '📖',
-    bg: 'from-yellow-50 to-yellow-100',
-    accent: 'text-yellow-600',
-    border: 'border-yellow-200',
-    desc: 'Reading comprehension, creative writing, grammar and literature.',
-  },
-  {
-    class: 7,
-    subject: 'Social Science',
-    emoji: '🌍',
-    bg: 'from-orange-50 to-orange-100',
-    accent: 'text-orange-600',
-    border: 'border-orange-200',
-    desc: 'Medieval history, environment, democracy, and livelihoods.',
-  },
+const mkIcon = (Icon: React.ElementType, bg: string, color: string) => ({
+  node: <Icon className={`w-5 h-5 ${color}`} />,
+  bg,
+});
 
-  // Class 8
-  {
-    class: 8,
-    subject: 'Mathematics',
-    emoji: '📐',
-    bg: 'from-blue-50 to-blue-100',
-    accent: 'text-blue-600',
-    border: 'border-blue-200',
-    desc: 'Rational numbers, linear equations, mensuration, and factorisation.',
-  },
-  {
-    class: 8,
-    subject: 'Science',
-    emoji: '🔬',
-    bg: 'from-green-50 to-green-100',
-    accent: 'text-green-600',
-    border: 'border-green-200',
-    desc: 'Crop production, microorganisms, force, friction, sound, and light.',
-  },
-  {
-    class: 8,
-    subject: 'English',
-    emoji: '📖',
-    bg: 'from-yellow-50 to-yellow-100',
-    accent: 'text-yellow-600',
-    border: 'border-yellow-200',
-    desc: 'Advanced grammar, essay writing, poetry appreciation and prose.',
-  },
-  {
-    class: 8,
-    subject: 'Social Science',
-    emoji: '🌍',
-    bg: 'from-orange-50 to-orange-100',
-    accent: 'text-orange-600',
-    border: 'border-orange-200',
-    desc: 'Modern history, industries, public facilities, and the constitution.',
-  },
-
-  // Class 9
-  {
-    class: 9,
-    subject: 'Mathematics',
-    emoji: '📐',
-    bg: 'from-blue-50 to-blue-100',
-    accent: 'text-blue-600',
-    border: 'border-blue-200',
-    desc: 'Number systems, polynomials, coordinate geometry, triangles, and statistics.',
-  },
-  {
-    class: 9,
-    subject: 'Science',
-    emoji: '🔬',
-    bg: 'from-green-50 to-green-100',
-    accent: 'text-green-600',
-    border: 'border-green-200',
-    desc: 'Matter, atoms, cells, motion, gravitation, work, and sound.',
-  },
-  {
-    class: 9,
-    subject: 'English',
-    emoji: '📖',
-    bg: 'from-yellow-50 to-yellow-100',
-    accent: 'text-yellow-600',
-    border: 'border-yellow-200',
-    desc: 'Literature, writing formats, grammar in depth and reading skills.',
-  },
-  {
-    class: 9,
-    subject: 'Social Science',
-    emoji: '🌍',
-    bg: 'from-orange-50 to-orange-100',
-    accent: 'text-orange-600',
-    border: 'border-orange-200',
-    desc: 'French Revolution, India & contemporary world, economics and democracy.',
-  },
-
-  // Class 10
-  {
-    class: 10,
-    subject: 'Mathematics',
-    emoji: '📐',
-    bg: 'from-blue-50 to-blue-100',
-    accent: 'text-blue-600',
-    border: 'border-blue-200',
-    desc: 'Real numbers, polynomials, quadratics, trigonometry, and probability.',
-  },
-  {
-    class: 10,
-    subject: 'Science',
-    emoji: '🔬',
-    bg: 'from-green-50 to-green-100',
-    accent: 'text-green-600',
-    border: 'border-green-200',
-    desc: 'Chemical reactions, life processes, electricity, light, and evolution.',
-  },
-  {
-    class: 10,
-    subject: 'English',
-    emoji: '📖',
-    bg: 'from-yellow-50 to-yellow-100',
-    accent: 'text-yellow-600',
-    border: 'border-yellow-200',
-    desc: 'First Flight, Footprints, writing tasks, grammar for board exams.',
-  },
-  {
-    class: 10,
-    subject: 'Social Science',
-    emoji: '🌍',
-    bg: 'from-orange-50 to-orange-100',
-    accent: 'text-orange-600',
-    border: 'border-orange-200',
-    desc: 'Nationalism, resources, democracy, money, and globalisation.',
-  },
+const subjectConfig = [
+  { subject: 'Mathematics', ...mkIcon(Calculator, 'bg-[#0c1e3d]', 'text-white'), tag: 'Core Subject' },
+  { subject: 'Science',     ...mkIcon(FlaskConical, 'bg-orange-500', 'text-white'), tag: 'Core Subject' },
+  { subject: 'English',     ...mkIcon(BookOpen, 'bg-purple-700', 'text-white'),  tag: 'Core Subject' },
+  { subject: 'Social Science', ...mkIcon(Globe, 'bg-teal-600', 'text-white'),   tag: 'Core Subject' },
 ];
 
+const descs: Record<string, Record<number, string>> = {
+  Mathematics: {
+    6:  'Numbers, fractions, geometry, data handling — explained step by step.',
+    7:  'Integers, algebraic expressions, triangles, and data handling.',
+    8:  'Rational numbers, linear equations, mensuration, and factorisation.',
+    9:  'Number systems, polynomials, coordinate geometry, and statistics.',
+    10: 'Real numbers, polynomials, quadratics, trigonometry, and probability.',
+  },
+  Science: {
+    6:  'Food, living organisms, motion, light, and basic chemistry concepts.',
+    7:  'Nutrition, respiration, weather, soil, and physical & chemical changes.',
+    8:  'Crop production, microorganisms, force, friction, sound, and light.',
+    9:  'Matter, atoms, cells, motion, gravitation, work, and sound.',
+    10: 'Chemical reactions, life processes, electricity, light, and evolution.',
+  },
+  English: {
+    6:  'Grammar, comprehension, writing skills, and vocabulary building.',
+    7:  'Reading comprehension, creative writing, grammar and literature.',
+    8:  'Advanced grammar, essay writing, poetry appreciation and prose.',
+    9:  'Literature, writing formats, grammar in depth and reading skills.',
+    10: 'First Flight, Footprints, writing tasks, grammar for board exams.',
+  },
+  'Social Science': {
+    6:  'History, geography, civics — understanding the world around us.',
+    7:  'Medieval history, environment, democracy, and livelihoods.',
+    8:  'Modern history, industries, public facilities, and the constitution.',
+    9:  'French Revolution, India & contemporary world, economics and democracy.',
+    10: 'Nationalism, resources, democracy, money, and globalisation.',
+  },
+};
+
 const classes = [6, 7, 8, 9, 10];
+
+const subjects: Subject[] = classes.flatMap((cls) =>
+  subjectConfig.map(({ subject, node, bg, tag }) => ({
+    class: cls,
+    subject,
+    icon: node,
+    iconBg: bg,
+    tag,
+    desc: descs[subject][cls],
+  }))
+);
+
 const INITIAL_SHOW = 8;
 
 export default function BrowseCourses() {
@@ -213,7 +86,7 @@ export default function BrowseCourses() {
   };
 
   return (
-    <section className="bg-[#f8fafc] w-full py-14 sm:py-20 px-4 sm:px-6 lg:px-10">
+    <section className="bg-[#f5f5f7] w-full py-14 sm:py-20 px-4 sm:px-6 lg:px-10">
       <div className="max-w-7xl mx-auto">
 
         {/* Header */}
@@ -235,8 +108,8 @@ export default function BrowseCourses() {
             onClick={() => handleClassChange('all')}
             className={`px-4 sm:px-5 py-1.5 sm:py-2 rounded-full text-sm font-semibold border transition-all duration-200 ${
               activeClass === 'all'
-                ? 'bg-orange-500 text-white border-orange-500 shadow-sm'
-                : 'bg-white text-gray-600 border-gray-200 hover:border-orange-400 hover:text-orange-500'
+                ? 'bg-[#0c1e3d] text-white border-[#0c1e3d] shadow-sm'
+                : 'bg-white text-gray-600 border-gray-200 hover:border-[#0c1e3d] hover:text-[#0c1e3d]'
             }`}
           >
             All Grades
@@ -247,8 +120,8 @@ export default function BrowseCourses() {
               onClick={() => handleClassChange(cls)}
               className={`px-4 sm:px-5 py-1.5 sm:py-2 rounded-full text-sm font-semibold border transition-all duration-200 ${
                 activeClass === cls
-                  ? 'bg-orange-500 text-white border-orange-500 shadow-sm'
-                  : 'bg-white text-gray-600 border-gray-200 hover:border-orange-400 hover:text-orange-500'
+                  ? 'bg-[#0c1e3d] text-white border-[#0c1e3d] shadow-sm'
+                  : 'bg-white text-gray-600 border-gray-200 hover:border-[#0c1e3d] hover:text-[#0c1e3d]'
               }`}
             >
               Class {cls}
@@ -261,26 +134,28 @@ export default function BrowseCourses() {
           {displayed.map((item, i) => (
             <div
               key={`${item.class}-${item.subject}-${i}`}
-              className={`bg-gradient-to-br ${item.bg} border ${item.border} rounded-2xl p-5 sm:p-6 flex flex-col gap-4 hover:shadow-md transition-shadow duration-200`}
+              className="bg-white border border-gray-200 rounded-2xl p-5 sm:p-6 flex flex-col gap-4 hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
             >
-              {/* Top */}
+              {/* Top row: icon + class badge */}
               <div className="flex items-center justify-between">
-                <span className="text-3xl">{item.emoji}</span>
-                <span className="text-xs font-semibold bg-white/70 text-gray-600 px-2.5 py-1 rounded-full border border-white">
+                <div className={`w-10 h-10 flex items-center justify-center rounded-xl ${item.iconBg}`}>
+                  {item.icon}
+                </div>
+                <span className="text-xs font-semibold bg-gray-100 text-gray-500 px-2.5 py-1 rounded-full">
                   Class {item.class}
                 </span>
               </div>
 
               {/* Subject & Desc */}
               <div>
-                <h3 className={`text-base font-bold ${item.accent} mb-1`}>{item.subject}</h3>
-                <p className="text-gray-600 text-xs sm:text-sm leading-relaxed">{item.desc}</p>
+                <h3 className="text-base font-bold text-gray-900 mb-1">{item.subject}</h3>
+                <p className="text-gray-500 text-xs sm:text-sm leading-relaxed">{item.desc}</p>
               </div>
 
               {/* CTA */}
               <a
                 href="/free-resources"
-                className={`mt-auto inline-flex items-center gap-1 text-sm font-semibold ${item.accent} hover:underline`}
+                className="mt-auto inline-flex items-center gap-1 text-sm font-semibold text-orange-500 hover:text-orange-600 hover:underline"
               >
                 Start Learning
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
@@ -296,7 +171,7 @@ export default function BrowseCourses() {
           <div className="mt-10 flex justify-center">
             <button
               onClick={() => setShowAll(true)}
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-orange-400 text-orange-500 text-sm font-semibold hover:bg-orange-50 transition-colors duration-200"
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-gray-300 text-gray-600 text-sm font-semibold hover:border-[#0c1e3d] hover:text-[#0c1e3d] transition-colors duration-200"
             >
               Show More
               <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
