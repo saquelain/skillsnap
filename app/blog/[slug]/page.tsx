@@ -51,7 +51,6 @@ export default async function BlogDetailPage({
   try {
     const recent = await getBlogs({ 
       limit: 7,
-      isPublished: "true",
       category: categorySlug,
     });
     
