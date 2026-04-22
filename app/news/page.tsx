@@ -25,10 +25,8 @@ export default async function NewsPage({
     console.error("Failed to fetch news:", error);
   }
 
-  // Map news to blog shape for reusing BlogListingSection
   const blogs = newsData.news.map((item: any) => ({
     ...item,
-    // BlogListingSection expects _id, slug, publishedAt, title, excerpt, coverImage
   }));
 
   return (
@@ -39,9 +37,11 @@ export default async function NewsPage({
         description="Stay up to date with the latest news and updates from SkillSnap Learning."
       />
       <BlogListingSection
+        mode="filtered"
+        categories={[]}
         blogs={blogs}
         pagination={newsData.pagination}
-        initialCategory={category || "All"}
+        initialCategory={category || "all"}
         initialSearch={search || ""}
         baseUrl="/news"
       />
