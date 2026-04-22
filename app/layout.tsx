@@ -123,27 +123,28 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      {/* ✅ Google Tag Manager - using Next.js official component */}
-      {/* <GoogleTagManager gtmId="GTM-WWGWJBTG" /> */}
       <head>
+        {/* Google Tag Manager */}
+        <script dangerouslySetInnerHTML={{ __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-5C98DRL6');` }} />
+
         {/* Preconnect to Google services */}
         <link rel="preconnect" href="https://www.googletagmanager.com" />
         <link rel="preconnect" href="https://www.google-analytics.com" />
-        
+
         {/* Additional favicons for older browsers */}
         <meta name="msapplication-TileColor" content="#0c1e3d" />
         <meta name="theme-color" content="#0c1e3d" />
-        
+
         <OrganizationSchema />
         <WebsiteSchema />
       </head>
       <body className={poppins.className}>
-        {/* ✅ GTM noscript fallback for users with JavaScript disabled */}
+        {/* Google Tag Manager (noscript) */}
         <noscript>
-          <iframe 
-            src="https://www.googletagmanager.com/ns.html?id=GTM-WWGWJBTG"
-            height="0" 
-            width="0" 
+          <iframe
+            src="https://www.googletagmanager.com/ns.html?id=GTM-5C98DRL6"
+            height="0"
+            width="0"
             style={{ display: 'none', visibility: 'hidden' }}
           />
         </noscript>
