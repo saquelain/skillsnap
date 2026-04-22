@@ -109,7 +109,7 @@ export const metadata: Metadata = {
   
   // ✅ ADDITIONAL SEO
   verification: {
-    google: 'iGuxtKr92pqWI35GIP_hbb_f6YRw8aSp87BD-fR82D4', // Add your Google Search Console verification code(my website is verified, so no need)
+    google: 'Sasd7petUYS48Y75YFfDOPM1f3nwJpIq4Occ1NPG9Rw',
   },
   
   // Theme color for mobile browsers
