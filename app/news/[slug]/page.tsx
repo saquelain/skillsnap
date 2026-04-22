@@ -68,7 +68,6 @@ export default async function NewsDetailPage({
             />
           </div>
           <BlogPostSidebar
-            newsItems={newsItems}
             relatedPosts={relatedPosts}
           />
         </div>
