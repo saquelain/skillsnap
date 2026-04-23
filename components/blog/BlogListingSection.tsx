@@ -67,9 +67,9 @@ function BlogCard({ post }: { post: BlogPost }) {
       }}
     >
       <img
-        src={post.coverImage || "/blogs/blogImage.png"}
+        src={post.coverImage || "/blogs/skillsnap-logo.svg"}
         alt={post.title}
-        className="w-full rounded-xl object-cover"
+        className="w-full rounded-xl object-contain"
         style={{ height: "200px" }}
       />
       <div className="flex flex-col gap-3 flex-1">
