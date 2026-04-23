@@ -31,6 +31,9 @@ export async function generateMetadata({
   return {
     title,
     description,
+    alternates: {
+      canonical: `https://www.skillsnaplearning.com/blog/${slug}`,
+    },
     openGraph: {
       title,
       description,
