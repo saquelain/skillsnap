@@ -254,15 +254,6 @@ export default function BlogListingSection({
 
         {/* ── Search + Category Pills ── */}
         <div className="flex flex-col gap-6">
-          <input
-            type="text"
-            placeholder="Search Blogs... (press Enter)"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            onKeyDown={handleSearchKeyDown}
-            className="w-full sm:w-[480px] px-5 py-4 rounded-[10px] text-base text-[#262626] placeholder-[#9899B3] font-normal leading-6 outline-none"
-            style={{ outline: "1px solid #E2E0E5" }}
-          />
 
           {/* Dynamic category pills from DB */}
           <div className="flex flex-wrap items-center gap-3">

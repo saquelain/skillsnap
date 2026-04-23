@@ -8,6 +8,8 @@ import { getBlogBySlug, getBlogs } from "@/lib/api";
 import Link from "next/link";
 import { User, Calendar } from "lucide-react";
 import FAQSection from "@/components/shared/FAQSection";
+import { extractToc, injectHeadingIds } from "@/lib/toc";
+import BlogTableOfContents from "@/components/blog/BlogTableOfContents";
 
 export default async function BlogDetailPage({
   params,
@@ -35,6 +37,9 @@ export default async function BlogDetailPage({
         day: "numeric",
       })
     : "";
+
+  const toc = extractToc(blog.content || "");
+  const contentWithIds = injectHeadingIds(blog.content || "");
 
   const titlePreview =
     blog.title.length > 55 ? blog.title.slice(0, 55) + "…" : blog.title;
@@ -78,6 +83,9 @@ const faqs = (blog.faqs ?? []).map((f: any) => ({
       <section className="w-full py-10 sm:py-14 px-4 sm:px-6 lg:px-10 bg-white">
         <div className="max-w-7xl mx-auto flex flex-col lg:flex-row gap-12 lg:gap-16 items-start">
 
+          {/* ── TOC - Left ── */}
+          <BlogTableOfContents items={toc} />
+
           {/* ── Main Content ── */}
           <div className="flex-1 min-w-0 flex flex-col gap-6">
 
@@ -113,7 +121,7 @@ const faqs = (blog.faqs ?? []).map((f: any) => ({
             {/* Blog Content */}
             <BlogPostContent
               title={blog.title}
-              content={blog.content || ""}
+              content={contentWithIds}
             />
           </div>
 
