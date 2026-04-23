@@ -89,9 +89,13 @@ function BlogCard({ post }: { post: BlogPost }) {
 }
 
 /* ── Category Section (used in grouped mode) ── */
-function CategorySection({ group }: { group: GroupedData }) {
-  const router = useRouter();
-
+function CategorySection({
+  group,
+  onCategoryClick,
+}: {
+  group: GroupedData;
+  onCategoryClick: (slug: string) => void;
+}) {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex items-center justify-between border-b border-[#E2E0E5] pb-3">
@@ -99,9 +103,7 @@ function CategorySection({ group }: { group: GroupedData }) {
           {group.category.name}
         </h2>
         <button
-          onClick={() =>
-            router.push(`/blog/category/${group.category.slug}`)
-          }
+          onClick={() => onCategoryClick(group.category.slug)}
           className="text-[#042F87] text-sm font-medium hover:underline"
         >
           View All →
@@ -229,13 +231,13 @@ export default function BlogListingSection({
   };
 
   const handleCategoryClick = (slug: string) => {
-    if (slug === "all") {
-      // Go back to main blog listing page
-      startTransition(() => router.push("/blog"));
-    } else {
-      // Go to dedicated category page
-      startTransition(() => router.push(`/blog/category/${slug}`));
-    }
+    startTransition(() => {
+      if (slug === "all") {
+        router.push("/blog");
+      } else {
+        router.push(`/blog?category=${slug}`);
+      }
+    });
   };
 
   const handleSearchKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -296,7 +298,11 @@ export default function BlogListingSection({
           <div className="flex flex-col gap-16">
             {grouped && grouped.length > 0 ? (
               grouped.map((group) => (
-                <CategorySection key={group.category._id} group={group} />
+                <CategorySection
+                  key={group.category._id}
+                  group={group}
+                  onCategoryClick={handleCategoryClick}
+                />
               ))
             ) : (
               <p className="text-[#474967] text-base">No blogs found.</p>
