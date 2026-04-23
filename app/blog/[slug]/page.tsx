@@ -70,10 +70,11 @@ export default async function BlogDetailPage({
   }
 }
 
-const faqs = (blog.faqs ?? []).map((f: any) => ({
-  question: f.question,
-  answer: f.answer,
-}));
+  const faqsTitle = blog.faqsTitle || "Frequently asked questions";
+  const faqs = (blog.faqs ?? []).map((f: any) => ({
+    question: f.question,
+    answer: f.answer,
+  }));
 
 
   return (
@@ -130,7 +131,7 @@ const faqs = (blog.faqs ?? []).map((f: any) => ({
         </div>
       </section>
 
-      {faqs.length > 0 && <FAQSection hideImage faqs={faqs} />}
+      {faqs.length > 0 && <FAQSection hideImage faqs={faqs} title={faqsTitle} />}
 
       <Footer />
     </>
