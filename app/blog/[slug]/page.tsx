@@ -166,7 +166,7 @@ export default async function BlogDetailPage({
               </div>
               <div className="flex items-center gap-2">
                 <Calendar className="h-4 w-4 text-[#474967]" />
-                <span>{publishedDate}</span>
+                <span>Updated on: {publishedDate}</span>
               </div>
             </div>
 
