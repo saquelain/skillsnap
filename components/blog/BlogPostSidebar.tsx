@@ -18,7 +18,7 @@ export default function BlogPostSidebar({ relatedPosts = [] }: BlogPostSidebarPr
   if (posts.length === 0) return null;
 
   return (
-    <aside className="w-full lg:w-[300px] xl:w-[320px] shrink-0 lg:sticky lg:top-10 self-start">
+    <aside className="w-full lg:w-[200px] xl:w-[220px] shrink-0 lg:sticky lg:top-10 self-start">
       <div className="flex flex-col gap-0">
 
         {/* Heading */}
