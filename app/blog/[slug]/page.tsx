@@ -11,6 +11,7 @@ import FAQSection from "@/components/shared/FAQSection";
 import { extractToc, injectHeadingIds } from "@/lib/toc";
 import BlogTableOfContents from "@/components/blog/BlogTableOfContents";
 import type { Metadata } from "next";
+import BlogStructuredData from "@/components/blog/BlogStructuredData";
 
 export async function generateMetadata({
   params,
@@ -120,6 +121,19 @@ export default async function BlogDetailPage({
   return (
     <>
       <Navbar />
+
+      <BlogStructuredData
+        title={blog.title}
+        slug={slug}
+        excerpt={blog.excerpt}
+        coverImage={blog.coverImage}
+        publishedAt={blog.publishedAt}
+        updatedAt={blog.updatedAt}
+        authorName={blog.createdBy?.name ?? "SkillSnap Team"}
+        categoryName={categoryName}
+        categorySlug={categorySlug}
+        faqs={faqs}
+      />
 
       <section className="w-full py-10 sm:py-14 px-4 sm:px-6 lg:px-10 bg-white">
         <div className="max-w-7xl mx-auto flex flex-col lg:flex-row gap-12 lg:gap-16 items-start">
