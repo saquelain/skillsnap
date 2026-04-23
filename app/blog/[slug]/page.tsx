@@ -10,6 +10,34 @@ import { User, Calendar } from "lucide-react";
 import FAQSection from "@/components/shared/FAQSection";
 import { extractToc, injectHeadingIds } from "@/lib/toc";
 import BlogTableOfContents from "@/components/blog/BlogTableOfContents";
+import type { Metadata } from "next";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  let blog = null;
+  try {
+    blog = await getBlogBySlug(slug);
+  } catch {
+    return {};
+  }
+
+  const title = blog.metaTitle || `${blog.title} | SkillSnap Learning`;
+  const description = blog.metaDescription || blog.excerpt;
+
+  return {
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      images: blog.coverImage ? [blog.coverImage] : [],
+    },
+  };
+}
 
 export default async function BlogDetailPage({
   params,
