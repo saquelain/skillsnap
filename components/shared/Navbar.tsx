@@ -510,7 +510,7 @@ export default function Navbar({ activePage, showEnrollButton = true, showMobile
       >
         {/* Main bar */}
         <div
-          className="flex items-center justify-between w-full h-[80px] px-4 lg:h-[88px] xl:h-[112px] xl:px-[180px]"
+          className="flex items-center justify-between w-full h-[64px] px-4 lg:h-[68px] xl:h-[72px] xl:px-[180px]"
           style={{ maxWidth: "1920px", margin: "0 auto" }}
         >
           {/* LEFT: Hamburger + Logo */}
@@ -526,7 +526,7 @@ export default function Navbar({ activePage, showEnrollButton = true, showMobile
               <img
                 src="/skillsnap-logo.svg"
                 alt="SkillSnap Learning"
-                className="w-auto object-contain h-[36px] sm:h-[40px] lg:h-[50px] xl:h-[80px] xl:mr-10 xl:ml-[-80px]"
+                className="w-auto object-contain h-[32px] sm:h-[36px] lg:h-[40px] xl:h-[68px] xl:mr-10 xl:ml-[-80px]"
               />
             </Link>
           </div>
@@ -611,15 +611,15 @@ export default function Navbar({ activePage, showEnrollButton = true, showMobile
           <div className="flex items-center gap-6 xl:ml-10 xl:mr-[-120px]">
             <Link
               href="/download"
-              className="flex items-center justify-center rounded-[10px] flex-shrink-0 bg-[#042F87] hover:bg-[#031f5c] transition-colors px-3 py-2 text-sm sm:px-[30px] sm:py-3 sm:text-base xl:px-10 xl:py-4"
+              className="flex items-center justify-center rounded-[10px] flex-shrink-0 bg-[#042F87] hover:bg-[#031f5c] transition-colors px-3 py-2 text-sm sm:px-5 sm:py-2 sm:text-sm xl:px-6 xl:py-2.5"
               style={{ fontFamily: "Poppins, sans-serif", fontWeight: 600, lineHeight: "24px", color: "#E2E0E5", whiteSpace: "nowrap", textDecoration: "none" }}
             >
               Download App
             </Link>
             <Link
               href="/contact"
-              className="hidden md:flex lg:flex items-center xl:flex items-center justify-center rounded-[10px] bg-[#FE6006] hover:bg-[#d94f00] transition-colors px-10 py-4"
-              style={{ fontFamily: "Poppins, sans-serif", fontWeight: 600, fontSize: "16px", lineHeight: "24px", color: "#E2E0E5", whiteSpace: "nowrap", textDecoration: "none" }}
+              className="hidden md:flex lg:flex items-center xl:flex items-center justify-center rounded-[10px] bg-[#FE6006] hover:bg-[#d94f00] transition-colors px-6 py-2.5"
+              style={{ fontFamily: "Poppins, sans-serif", fontWeight: 600, fontSize: "14px", lineHeight: "24px", color: "#E2E0E5", whiteSpace: "nowrap", textDecoration: "none" }}
             >
               Contact Us
             </Link>
@@ -721,7 +721,7 @@ export default function Navbar({ activePage, showEnrollButton = true, showMobile
       </nav>
 
       {/* Spacer */}
-      <div className="h-[80px] lg:h-[88px] xl:h-[112px]" />
+      <div className="h-[64px] lg:h-[68px] xl:h-[72px]" />
     </>
   );
 }
