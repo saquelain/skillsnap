@@ -76,6 +76,15 @@ export default async function BlogDetailPage({
     answer: f.answer,
   }));
 
+  // Append FAQs to TOC if blog has faqs
+  if (faqs.length > 0) {
+    toc.push({
+      id: "faq-section",
+      text: faqsTitle,
+      level: 2,
+    });
+  }
+
 
   return (
     <>
@@ -130,8 +139,10 @@ export default async function BlogDetailPage({
           <BlogPostSidebar relatedPosts={relatedPosts} />
         </div>
       </section>
-
-      {faqs.length > 0 && <FAQSection hideImage faqs={faqs} title={faqsTitle} />}
+      
+      <div id="faq-section">
+        {faqs.length > 0 && <FAQSection hideImage faqs={faqs} title={faqsTitle} />}
+      </div>
 
       <Footer />
     </>

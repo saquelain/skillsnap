@@ -29,7 +29,7 @@ export default function BlogTableOfContents({ items }: { items: TocItem[] }) {
   if (items.length === 0) return null;
 
   return (
-    <aside className="hidden xl:block w-56 flex-shrink-0 sticky top-24 self-start">
+    <aside className="hidden xl:block w-56 flex-shrink-0 sticky top-24 self-start max-h-[calc(100vh-8rem)] overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
       <p className="text-xs font-semibold text-slate-400 uppercase tracking-widest mb-3">
         On this page
       </p>
