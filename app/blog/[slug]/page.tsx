@@ -7,6 +7,7 @@ import BlogPostSidebar from "@/components/blog/BlogPostSidebar";
 import { getBlogBySlug, getBlogs } from "@/lib/api";
 import Link from "next/link";
 import { User, Calendar } from "lucide-react";
+import FAQSection from "@/components/shared/FAQSection";
 
 export default async function BlogDetailPage({
   params,
@@ -64,6 +65,11 @@ export default async function BlogDetailPage({
   }
 }
 
+const faqs = (blog.faqs ?? []).map((f: any) => ({
+  question: f.question,
+  answer: f.answer,
+}));
+
 
   return (
     <>
@@ -115,6 +121,8 @@ export default async function BlogDetailPage({
           <BlogPostSidebar relatedPosts={relatedPosts} />
         </div>
       </section>
+
+      {faqs.length > 0 && <FAQSection hideImage faqs={faqs} />}
 
       <Footer />
     </>
