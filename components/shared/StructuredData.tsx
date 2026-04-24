@@ -6,10 +6,16 @@ export function OrganizationSchema() {
     "name": "SkillSnap Learning",
     "url": "https://www.skillsnaplearning.com",
     "logo": "https://www.skillsnaplearning.com/skillsnaplogotransparent.png",
-    "description": "Online learning platform for Class 6-10 combining academics with tech skills",
+    "image": "https://www.skillsnaplearning.com/skillsnaplogotransparent.png",
+    "description": "Unlock your full potential with SkillSnap Learning! Expert guidance for K-10, coding, CBSE exams. Start your journey to success today.",
+    "email": "info@skillsnaplearning.com",
+    "telephone": "9217374255",
     "address": {
       "@type": "PostalAddress",
-      "addressLocality": "New Delhi",
+      "streetAddress": "218-219, Tower-A, Spaze Edge",
+      "addressLocality": "Sector 47 Gurugram",
+      "addressRegion": "Haryana",
+      "postalCode": "122018",
       "addressCountry": "IN"
     },
     "contactPoint": {
@@ -17,6 +23,22 @@ export function OrganizationSchema() {
       "telephone": "+91-9217374255",
       "contactType": "customer service",
       "email": "info@skillsnaplearning.com"
+    },
+    "founder": {
+      "@type": "Person",
+      "name": "SkillSnap Learning",
+      "url": "https://www.skillsnaplearning.com",
+      "jobTitle": "Education",
+      "brand": {
+        "@type": "Brand",
+        "slogan": "Academics that matters, skills that last",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.skillsnaplearning.com/favicon.ico",
+          "height": "32",
+          "width": "32"
+        }
+      }
     },
     "sameAs": [
       "https://www.facebook.com/profile.php?id=61586000617763",
