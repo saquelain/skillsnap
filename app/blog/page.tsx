@@ -67,7 +67,7 @@ export default async function BlogPage({
         initialCategory={category || "all"}
         initialSearch={search || ""}
       />
-      <ContactSection bgColor="bg-gray-100" />
+      {/* <ContactSection bgColor="bg-gray-100" /> */}
       <Footer />
     </>
   );
