@@ -95,11 +95,46 @@ const courseItems = [
 
 // ── Shared column renderer ──────────────────────────────────────────────────
 
-function Col<T extends { label: string }>({
+function EssaySpeechLink({ href, label, onClose }: { href: string; label: string; onClose: () => void }) {
+  const [hovered, setHovered] = useState(false);
+  return (
+    <div style={{ width: 200 }} className="flex flex-col">
+      <Link
+        href={href}
+        onClick={onClose}
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+        style={{
+          display: "block",
+          width: "100%",
+          padding: "12px 16px",
+          borderRadius: "6px",
+          backgroundColor: hovered ? "#042F87" : "transparent",
+          textDecoration: "none",
+          transition: "background-color 0.15s",
+        }}
+      >
+        <span style={{
+          color: hovered ? "#F2F2F7" : "#666885",
+          fontSize: 15,
+          fontFamily: "Poppins, sans-serif",
+          fontWeight: 500,
+          lineHeight: "24px",
+          transition: "color 0.15s",
+        }}>
+          VIEW ALL {label}
+        </span>
+      </Link>
+    </div>
+  );
+}
+
+function Col<T extends { label: string; value?: string; slug?: string }>({
   items,
   activeIndex,
   onHover,
   onClick,
+  getHref,
   width = 200,
   activeColor = "#042F87",
 }: {
@@ -107,6 +142,7 @@ function Col<T extends { label: string }>({
   activeIndex: number;
   onHover?: (i: number) => void;
   onClick?: (i: number) => void;
+  getHref?: (item: T, i: number) => string;
   width?: number;
   activeColor?: string;
 }) {
@@ -114,20 +150,42 @@ function Col<T extends { label: string }>({
     <div style={{ width }} className="flex flex-col">
       {items.map((item, i) => {
         const isActive = activeIndex === i;
+        const href = getHref?.(item, i);
+
+        const sharedStyle = {
+          backgroundColor: isActive ? activeColor : "transparent",
+          fontFamily: "Poppins, sans-serif",
+          fontWeight: 500,
+          fontSize: 15,
+          lineHeight: "24px",
+          color: isActive ? "#F2F2F7" : "#666885",
+          textDecoration: "none",
+        };
+
+        const sharedClassName = "w-full flex items-center justify-between px-4 py-3 rounded-md transition-colors border-none cursor-pointer";
+
+        if (href) {
+          return (
+            <Link
+              key={item.label}
+              href={href}
+              onMouseEnter={() => onHover?.(i)}
+              className={sharedClassName}
+              style={sharedStyle}
+            >
+              {item.label}
+              <ChevronRight color={isActive ? "white" : "#666885"} />
+            </Link>
+          );
+        }
+
         return (
           <button
             key={item.label}
             onMouseEnter={() => onHover?.(i)}
             onClick={() => onClick?.(i)}
-            className="w-full flex items-center justify-between px-4 py-3 rounded-md transition-colors border-none cursor-pointer"
-            style={{
-              backgroundColor: isActive ? activeColor : "transparent",
-              fontFamily: "Poppins, sans-serif",
-              fontWeight: 500,
-              fontSize: 15,
-              lineHeight: "24px",
-              color: isActive ? "#F2F2F7" : "#666885",
-            }}
+            className={sharedClassName}
+            style={sharedStyle}
           >
             {item.label}
             <ChevronRight color={isActive ? "white" : "#666885"} />
@@ -213,47 +271,52 @@ function ResourcesDropdown({ onClose }: { onClose: () => void }) {
       <div style={{ width: 200 }} className="flex flex-col">
         {/* Class sections */}
         {classSections.map((section, i) => {
-          const isActive = activeSectionIndex === i;
-          return (
-            <button
-              key={section.slug}
-              onMouseEnter={() => { setActiveSectionIndex(i); setActiveClassIndex(0); setActiveEnglishIndex(0); }}
-              className="w-full flex items-center justify-between px-4 py-3 rounded-md transition-colors border-none cursor-pointer"
-              style={{
-                backgroundColor: isActive ? "#042F87" : "transparent",
-                fontFamily: "Poppins, sans-serif",
-                fontWeight: 500,
-                fontSize: 15,
-                lineHeight: "24px",
-                color: isActive ? "#F2F2F7" : "#666885",
-              }}
-            >
-              {section.label}
-              <ChevronRight color={isActive ? "white" : "#666885"} />
-            </button>
-          );
-        })}
-        {/* English */}
-        {(() => {
-          const isActive = activeSectionIndex === 4;
-          return (
-            <button
-              onMouseEnter={() => { setActiveSectionIndex(4); setActiveClassIndex(0); setActiveEnglishIndex(0); }}
-              className="w-full flex items-center justify-between px-4 py-3 rounded-md transition-colors border-none cursor-pointer"
-              style={{
-                backgroundColor: isActive ? "#042F87" : "transparent",
-                fontFamily: "Poppins, sans-serif",
-                fontWeight: 500,
-                fontSize: 15,
-                lineHeight: "24px",
-                color: isActive ? "#F2F2F7" : "#666885",
-              }}
-            >
-              ENGLISH
-              <ChevronRight color={isActive ? "white" : "#666885"} />
-            </button>
-          );
-        })()}
+            const isActive = activeSectionIndex === i;
+            return (
+                <Link
+                key={section.slug}
+                href={`/${section.slug}`}
+                onMouseEnter={() => { setActiveSectionIndex(i); setActiveClassIndex(0); setActiveEnglishIndex(0); }}
+                className="w-full flex items-center justify-between px-4 py-3 rounded-md transition-colors"
+                style={{
+                    backgroundColor: isActive ? "#042F87" : "transparent",
+                    fontFamily: "Poppins, sans-serif",
+                    fontWeight: 500,
+                    fontSize: 15,
+                    lineHeight: "24px",
+                    color: isActive ? "#F2F2F7" : "#666885",
+                    textDecoration: "none",
+                }}
+                >
+                {section.label}
+                <ChevronRight color={isActive ? "white" : "#666885"} />
+                </Link>
+            );
+            })}
+
+            {/* English button — also make it a Link */}
+            {(() => {
+            const isActive = activeSectionIndex === 4;
+            return (
+                <Link
+                href="/english"
+                onMouseEnter={() => { setActiveSectionIndex(4); setActiveClassIndex(0); setActiveEnglishIndex(0); }}
+                className="w-full flex items-center justify-between px-4 py-3 rounded-md transition-colors"
+                style={{
+                    backgroundColor: isActive ? "#042F87" : "transparent",
+                    fontFamily: "Poppins, sans-serif",
+                    fontWeight: 500,
+                    fontSize: 15,
+                    lineHeight: "24px",
+                    color: isActive ? "#F2F2F7" : "#666885",
+                    textDecoration: "none",
+                }}
+                >
+                ENGLISH
+                <ChevronRight color={isActive ? "white" : "#666885"} />
+                </Link>
+            );
+            })()}
       </div>
 
       <Divider />
@@ -266,6 +329,7 @@ function ResourcesDropdown({ onClose }: { onClose: () => void }) {
           onHover={setActiveClassIndex}
           activeColor="#042F87"
           width={160}
+          getHref={(item) => `/${classSections[activeSectionIndex]?.slug}/${item.slug}`}
         />
       ) : (
         <Col
@@ -274,6 +338,7 @@ function ResourcesDropdown({ onClose }: { onClose: () => void }) {
           onHover={setActiveEnglishIndex}
           activeColor="#042F87"
           width={160}
+          getHref={(item) => `/english/${item.slug}`}
         />
       )}
 
@@ -294,22 +359,11 @@ function ResourcesDropdown({ onClose }: { onClose: () => void }) {
           onClose={onClose}
         />
       ) : (
-        // Essay or Speech → direct link, show as single item
-        <div style={{ width: 200 }} className="flex flex-col">
-          <Link
-            href={`/english/${englishCategories[activeEnglishIndex].slug}`}
-            onClick={onClose}
-            className="block w-full px-4 py-3 rounded-md transition-colors hover:bg-[#042F87] group"
-            style={{ textDecoration: "none" }}
-          >
-            <span
-              style={{ color: "#666885", fontSize: 15, fontFamily: "Poppins, sans-serif", fontWeight: 500, lineHeight: "24px" }}
-              className="group-hover:text-[#F2F2F7]"
-            >
-              VIEW ALL {englishCategories[activeEnglishIndex].label}
-            </span>
-          </Link>
-        </div>
+        <EssaySpeechLink
+          href={`/english/${englishCategories[activeEnglishIndex].slug}`}
+          label={englishCategories[activeEnglishIndex].label}
+          onClose={onClose}
+        />
       )}
     </div>
   );
