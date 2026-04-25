@@ -3,20 +3,17 @@ import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 
 const ChevronDown = ({ rotated = false }: { rotated?: boolean }) => (
-  <svg
-    width="20" height="20" viewBox="0 0 20 20" fill="none"
-    className={`transition-transform duration-200 ${rotated ? "rotate-180" : ""}`}
-  >
+  <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
+    className={`transition-transform duration-200 ${rotated ? "rotate-180" : ""}`}>
     <path d="M5 7.5L10 12.5L15 7.5" stroke="#666885" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
 
 const ChevronRight = ({ color = "#666885" }: { color?: string }) => (
-  <svg width="6" height="10" viewBox="0 0 6 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <svg width="6" height="10" viewBox="0 0 6 10" fill="none">
     <path d="M5.76831 5C5.76858 5.46944 5.58239 5.91977 5.25067 6.25195L1.50191 10L0 8.49738L3.49738 5L0 1.50262L1.50191 -1.19209e-06L5.24997 3.74805C5.41434 3.91247 5.54472 4.10766 5.63366 4.32247C5.7226 4.53728 5.76835 4.76751 5.76831 5Z" fill={color} />
   </svg>
 );
-
 
 const HamburgerIcon = () => (
   <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
@@ -32,12 +29,9 @@ const CloseIcon = () => (
   </svg>
 );
 
-const resourceCategories = [
-  { label: "NCERT E-BOOKS", slug: "ncert-ebooks" },
-  { label: "CBSE",          slug: "cbse"         },
-];
+// ── Data ────────────────────────────────────────────────────────────────────
 
-const resourceClassList = [
+const classes = [
   { label: "CLASS 6",  slug: "class-6"  },
   { label: "CLASS 7",  slug: "class-7"  },
   { label: "CLASS 8",  slug: "class-8"  },
@@ -45,28 +39,49 @@ const resourceClassList = [
   { label: "CLASS 10", slug: "class-10" },
 ];
 
-const ncertSubjects = [
-  { label: "MATH",          slug: "math"          },
-  { label: "SCIENCE",       slug: "science"       },
-  { label: "SOCIAL SCIENCE",slug: "social-science"},
-  { label: "ENGLISH",       slug: "english"       },
+const cbseTypes = [
+  { label: "NOTES",           slug: "notes"           },
+  { label: "ASSIGNMENTS",     slug: "assignments"     },
+  { label: "SAMPLE PAPERS",   slug: "sample-papers"   },
+  { label: "PREVIOUS PAPERS", slug: "previous-papers" },
 ];
 
-const cbseTypes = [
-  { label: "NOTES",          slug: "notes"          },
-  { label: "ASSIGNMENTS",    slug: "assignments"    },
-  { label: "SAMPLE PAPERS",  slug: "sample-papers"  },
-  { label: "PREVIOUS PAPERS",slug: "previous-papers"},
+const subjects = [
+  { label: "MATHS",          slug: "maths"          },
+  { label: "SCIENCE",        slug: "science"        },
+  { label: "SOCIAL SCIENCE", slug: "social-science" },
+  { label: "ENGLISH",        slug: "english"        },
+];
+
+const englishCategories = [
+  { label: "ESSAY",   slug: "essay"   },
+  { label: "SPEECH",  slug: "speech"  },
+  { label: "GRAMMAR", slug: "grammar" },
+];
+
+const grammarTopics = [
+  { label: "TENSE",         slug: "tense"         },
+  { label: "PRESENT TENSE", slug: "present-tense" },
+  { label: "PAST TENSE",    slug: "past-tense"    },
+  { label: "FUTURE TENSE",  slug: "future-tense"  },
+];
+
+// sections that use class → subject structure
+const classSections = [
+  { label: "CBSE BOARD",       slug: "cbse-board",      thirdCol: cbseTypes,  thirdPrefix: (cls: string, item: string) => `/cbse-board/${cls}-${item}` },
+  { label: "NCERT SOLUTIONS",  slug: "ncert-solutions", thirdCol: subjects,   thirdPrefix: (cls: string, item: string) => `/ncert-solutions/${cls}-${item}` },
+  { label: "MCQs",             slug: "mcqs",            thirdCol: subjects,   thirdPrefix: (cls: string, item: string) => `/mcqs/${cls}-${item}` },
+  { label: "WORKSHEET",        slug: "worksheet",       thirdCol: subjects,   thirdPrefix: (cls: string, item: string) => `/worksheet/${cls}-${item}` },
 ];
 
 const moreItems = [
-  { label: "ABOUT US",       href: "/about"          },
-  { label: "FAQ'S",          href: "/faqs"           },
-  { label: "NEWS FEED",      href: "/news"           },
-  { label: "OUR CULTURE",    href: "/ourculture"        },
-  { label: "CAREERS",        href: "/careers"        },
-  { label: "STUDENT CORNER", href: "/students" },
-  { label: "PARENT CORNER",  href: "/parents"  },
+  { label: "ABOUT US",       href: "/about"      },
+  { label: "FAQ'S",          href: "/faqs"       },
+  { label: "NEWS FEED",      href: "/news"       },
+  { label: "OUR CULTURE",    href: "/ourculture" },
+  { label: "CAREERS",        href: "/careers"    },
+  { label: "STUDENT CORNER", href: "/students"   },
+  { label: "PARENT CORNER",  href: "/parents"    },
 ];
 
 const courseItems = [
@@ -75,180 +90,116 @@ const courseItems = [
   { label: "CBSE CLASS 8",  href: "/courses/cbse-class-8"  },
   { label: "CBSE CLASS 9",  href: "/courses/cbse-class-9"  },
   { label: "CBSE CLASS 10", href: "/courses/cbse-class-10" },
-  { label: "CODING COURSE", href: "/codingcourse"        },
+  { label: "CODING COURSE", href: "/codingcourse"          },
 ];
 
-const navLinks = [
-  { label: "Home",                 href: "/",          hasDropdown: false, active: true  },
-  { label: "COURSES",              href: "/courses",   hasDropdown: true,  active: false },
-  { label: "FREE STUDY RESOURCES", href: "/free-resources", hasDropdown: true,  active: false },
-  { label: "BLOG",                 href: "/blog",      hasDropdown: false, active: false },
-  { label: "MORE",                 href: "#",          hasDropdown: true,  active: false },
-];
+// ── Shared column renderer ──────────────────────────────────────────────────
 
-/* ─── Desktop floating course dropdown ──────────────────────────────────── */
-function CourseDropdown({ onClose }: { onClose: () => void }) {
+function Col<T extends { label: string }>({
+  items,
+  activeIndex,
+  onHover,
+  onClick,
+  width = 200,
+  activeColor = "#042F87",
+}: {
+  items: T[];
+  activeIndex: number;
+  onHover?: (i: number) => void;
+  onClick?: (i: number) => void;
+  width?: number;
+  activeColor?: string;
+}) {
   return (
-    <div
-      className="absolute top-full left-0 mt-2 z-50 rounded-xl p-3"
-      style={{
-        width: 240,
-        background: "white",
-        boxShadow: "0px 10px 20px rgba(0,0,0,0.10), -2px -2px 20px rgba(0,0,0,0.06)",
-      }}
-    >
-      {courseItems.map((item, i) => (
-        <Link
-          key={item.label}
-          href={item.href}
-          onClick={onClose}
-          className="block w-full px-4 py-3 rounded-md transition-colors hover:bg-[#042F87] group"
-          style={{
-            backgroundColor: i === 0 ? "#042F87" : "transparent",
-            opacity: 0.9,
-            textDecoration: "none",
-          }}
-        >
-          <span
+    <div style={{ width }} className="flex flex-col">
+      {items.map((item, i) => {
+        const isActive = activeIndex === i;
+        return (
+          <button
+            key={item.label}
+            onMouseEnter={() => onHover?.(i)}
+            onClick={() => onClick?.(i)}
+            className="w-full flex items-center justify-between px-4 py-3 rounded-md transition-colors border-none cursor-pointer"
             style={{
-              color: i === 0 ? "#F2F2F7" : "#666885",
-              fontSize: 16,
+              backgroundColor: isActive ? activeColor : "transparent",
               fontFamily: "Poppins, sans-serif",
               fontWeight: 500,
+              fontSize: 15,
               lineHeight: "24px",
+              color: isActive ? "#F2F2F7" : "#666885",
             }}
-            className="group-hover:text-[#F2F2F7]"
           >
             {item.label}
-          </span>
-        </Link>
-      ))}
+            <ChevronRight color={isActive ? "white" : "#666885"} />
+          </button>
+        );
+      })}
     </div>
   );
 }
 
-/* ─── Mobile/tablet inline course accordion ─────────────────────────────── */
-function CourseAccordion({ onClose }: { onClose: () => void }) {
+function LinkCol<T extends { label: string; slug: string }>({
+  items,
+  getHref,
+  onClose,
+  width = 200,
+}: {
+  items: T[];
+  getHref: (slug: string) => string;
+  onClose: () => void;
+  width?: number;
+}) {
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+
   return (
-    <div className="pl-4 flex flex-col gap-1 mt-1">
-      {courseItems.map((item, i) => (
-        <Link
-          key={item.label}
-          href={item.href}
-          onClick={onClose}
-          className="block w-full px-4 py-3 rounded-md transition-colors hover:bg-[#042F87] group"
-          style={{
-            backgroundColor: i === 0 ? "#042F87" : "transparent",
-            opacity: 0.9,
-            textDecoration: "none",
-          }}
-        >
-          <span
+    <div style={{ width }} className="flex flex-col">
+      {items.map((item, i) => {
+        const isHovered = hoveredIndex === i;
+        return (
+          <Link
+            key={item.slug}
+            href={getHref(item.slug)}
+            onClick={onClose}
+            onMouseEnter={() => setHoveredIndex(i)}
+            onMouseLeave={() => setHoveredIndex(null)}
+            className="block w-full px-4 py-3 rounded-md transition-colors"
             style={{
-              color: i === 0 ? "#F2F2F7" : "#666885",
-              fontSize: 16,
-              fontFamily: "Poppins, sans-serif",
-              fontWeight: 500,
-              lineHeight: "24px",
+              backgroundColor: isHovered ? "#042F87" : "transparent",
+              textDecoration: "none",
             }}
-            className="group-hover:text-[#F2F2F7]"
           >
-            {item.label}
-          </span>
-        </Link>
-      ))}
+            <span
+              style={{
+                color: isHovered ? "#F2F2F7" : "#666885",
+                fontSize: 15,
+                fontFamily: "Poppins, sans-serif",
+                fontWeight: 500,
+                lineHeight: "24px",
+              }}
+            >
+              {item.label}
+            </span>
+          </Link>
+        );
+      })}
     </div>
   );
 }
 
-/* ─── Desktop floating more dropdown ────────────────────────────────────── */
-function MoreDropdown({ onClose }: { onClose: () => void }) {
-  return (
-    <div
-      className="absolute top-full left-0 mt-2 z-50 rounded-xl p-3"
-      style={{
-        width: 240,
-        background: "white",
-        boxShadow: "0px 10px 20px rgba(0,0,0,0.10), -2px -2px 20px rgba(0,0,0,0.06)",
-      }}
-    >
-      {moreItems.map((item, i) => (
-        <Link
-          key={item.label}
-          href={item.href}
-          onClick={onClose}
-          className="block w-full px-4 py-3 rounded-md transition-colors hover:bg-[#042F87] group"
-          style={{
-            backgroundColor: i === 0 ? "#042F87" : "transparent",
-            opacity: 0.9,
-            textDecoration: "none",
-          }}
-        >
-          <span
-            style={{
-              color: i === 0 ? "#F2F2F7" : "#666885",
-              fontSize: 16,
-              fontFamily: "Poppins, sans-serif",
-              fontWeight: 500,
-              lineHeight: "24px",
-            }}
-            className="group-hover:text-[#F2F2F7]"
-          >
-            {item.label}
-          </span>
-        </Link>
-      ))}
-    </div>
-  );
-}
+const Divider = () => (
+  <div style={{ width: 1, background: "#E5E7EB", alignSelf: "stretch" }} />
+);
 
-/* ─── Mobile/tablet inline more accordion ───────────────────────────────── */
-function MoreAccordion({ onClose }: { onClose: () => void }) {
-  return (
-    <div className="pl-4 flex flex-col gap-1 mt-1">
-      {moreItems.map((item, i) => (
-        <Link
-          key={item.label}
-          href={item.href}
-          onClick={onClose}
-          className="block w-full px-4 py-3 rounded-md transition-colors hover:bg-[#042F87] group"
-          style={{
-            backgroundColor: i === 0 ? "#042F87" : "transparent",
-            opacity: 0.9,
-            textDecoration: "none",
-          }}
-        >
-          <span
-            style={{
-              color: i === 0 ? "#F2F2F7" : "#666885",
-              fontSize: 16,
-              fontFamily: "Poppins, sans-serif",
-              fontWeight: 500,
-              lineHeight: "24px",
-            }}
-            className="group-hover:text-[#F2F2F7]"
-          >
-            {item.label}
-          </span>
-        </Link>
-      ))}
-    </div>
-  );
-}
+// ── Desktop Resources Dropdown ──────────────────────────────────────────────
 
-/* ─── Desktop floating resources dropdown ───────────────────────────────── */
 function ResourcesDropdown({ onClose }: { onClose: () => void }) {
-  const [activeCategory, setActiveCategory] = useState(resourceCategories[0].slug);
-  const [activeClass, setActiveClass] = useState(resourceClassList[0].slug);
+  const [activeSectionIndex, setActiveSectionIndex] = useState(0);
+  const [activeClassIndex, setActiveClassIndex] = useState(0);
+  const [activeEnglishIndex, setActiveEnglishIndex] = useState(0);
 
-  const thirdColumnItems = activeCategory === "ncert-ebooks" ? ncertSubjects : cbseTypes;
-
-  const getHref = (itemSlug: string) => {
-    if (activeCategory === "ncert-ebooks") {
-      return `/free-resources/ncert-ebooks/${activeClass}/${itemSlug}`;
-    }
-    return `/free-resources/cbse/${activeClass}/${itemSlug}`;
-  };
+  const activeSection = classSections[activeSectionIndex];
+  const activeClass = classes[activeClassIndex];
+  const isEnglish = activeSectionIndex === 4; // English is index 4
 
   return (
     <div
@@ -258,45 +209,39 @@ function ResourcesDropdown({ onClose }: { onClose: () => void }) {
         boxShadow: "0px 10px 20px rgba(0,0,0,0.10), -2px -2px 20px rgba(0,0,0,0.06)",
       }}
     >
-      {/* Column 1: Category */}
+      {/* Column 1: Section */}
       <div style={{ width: 200 }} className="flex flex-col">
-        {resourceCategories.map((cat) => {
-          const isActive = activeCategory === cat.slug;
+        {/* Class sections */}
+        {classSections.map((section, i) => {
+          const isActive = activeSectionIndex === i;
           return (
             <button
-              key={cat.slug}
-              onClick={() => { setActiveCategory(cat.slug); setActiveClass(resourceClassList[0].slug); }}
+              key={section.slug}
+              onMouseEnter={() => { setActiveSectionIndex(i); setActiveClassIndex(0); setActiveEnglishIndex(0); }}
               className="w-full flex items-center justify-between px-4 py-3 rounded-md transition-colors border-none cursor-pointer"
               style={{
                 backgroundColor: isActive ? "#042F87" : "transparent",
                 fontFamily: "Poppins, sans-serif",
                 fontWeight: 500,
-                fontSize: 16,
+                fontSize: 15,
                 lineHeight: "24px",
                 color: isActive ? "#F2F2F7" : "#666885",
               }}
             >
-              {cat.label}
+              {section.label}
               <ChevronRight color={isActive ? "white" : "#666885"} />
             </button>
           );
         })}
-      </div>
-
-      {/* Divider */}
-      <div style={{ width: 1, background: "#E5E7EB", alignSelf: "stretch" }} />
-
-      {/* Column 2: Class */}
-      <div style={{ width: 160 }} className="flex flex-col">
-        {resourceClassList.map((cls) => {
-          const isActive = activeClass === cls.slug;
+        {/* English */}
+        {(() => {
+          const isActive = activeSectionIndex === 4;
           return (
             <button
-              key={cls.slug}
-              onClick={() => setActiveClass(cls.slug)}
+              onMouseEnter={() => { setActiveSectionIndex(4); setActiveClassIndex(0); setActiveEnglishIndex(0); }}
               className="w-full flex items-center justify-between px-4 py-3 rounded-md transition-colors border-none cursor-pointer"
               style={{
-                backgroundColor: isActive ? "#6B7DB3" : "transparent",
+                backgroundColor: isActive ? "#042F87" : "transparent",
                 fontFamily: "Poppins, sans-serif",
                 fontWeight: 500,
                 fontSize: 15,
@@ -304,73 +249,97 @@ function ResourcesDropdown({ onClose }: { onClose: () => void }) {
                 color: isActive ? "#F2F2F7" : "#666885",
               }}
             >
-              {cls.label}
+              ENGLISH
               <ChevronRight color={isActive ? "white" : "#666885"} />
             </button>
           );
-        })}
+        })()}
       </div>
 
-      {/* Divider */}
-      <div style={{ width: 1, background: "#E5E7EB", alignSelf: "stretch" }} />
+      <Divider />
 
-      {/* Column 3: Subjects / Types */}
-      <div style={{ width: 200 }} className="flex flex-col">
-        {thirdColumnItems.map((item, i) => (
+      {/* Column 2 */}
+      {!isEnglish ? (
+        <Col
+          items={classes}
+          activeIndex={activeClassIndex}
+          onHover={setActiveClassIndex}
+          activeColor="#042F87"
+          width={160}
+        />
+      ) : (
+        <Col
+          items={englishCategories}
+          activeIndex={activeEnglishIndex}
+          onHover={setActiveEnglishIndex}
+          activeColor="#042F87"
+          width={160}
+        />
+      )}
+
+      <Divider />
+
+      {/* Column 3 */}
+      {!isEnglish ? (
+        <LinkCol
+          items={activeSection.thirdCol}
+          getHref={(slug) => activeSection.thirdPrefix(activeClass.slug, slug)}
+          onClose={onClose}
+        />
+      ) : activeEnglishIndex === 2 ? (
+        // Grammar → show grammar topics
+        <LinkCol
+          items={grammarTopics}
+          getHref={(slug) => `/english/grammar/${slug}`}
+          onClose={onClose}
+        />
+      ) : (
+        // Essay or Speech → direct link, show as single item
+        <div style={{ width: 200 }} className="flex flex-col">
           <Link
-            key={item.slug}
-            href={getHref(item.slug)}
+            href={`/english/${englishCategories[activeEnglishIndex].slug}`}
             onClick={onClose}
-            className="block w-full px-4 py-3 rounded-md transition-colors hover:bg-[#6B7DB3] group"
-            style={{
-              backgroundColor: i === 0 ? "#6B7DB3" : "transparent",
-              textDecoration: "none",
-            }}
+            className="block w-full px-4 py-3 rounded-md transition-colors hover:bg-[#042F87] group"
+            style={{ textDecoration: "none" }}
           >
             <span
-              style={{
-                color: i === 0 ? "#F2F2F7" : "#666885",
-                fontSize: 15,
-                fontFamily: "Poppins, sans-serif",
-                fontWeight: 500,
-                lineHeight: "24px",
-              }}
+              style={{ color: "#666885", fontSize: 15, fontFamily: "Poppins, sans-serif", fontWeight: 500, lineHeight: "24px" }}
               className="group-hover:text-[#F2F2F7]"
             >
-              {item.label}
+              VIEW ALL {englishCategories[activeEnglishIndex].label}
             </span>
           </Link>
-        ))}
-      </div>
+        </div>
+      )}
     </div>
   );
 }
 
-/* ─── Mobile/tablet inline resources accordion ───────────────────────────── */
+// ── Mobile Resources Accordion ──────────────────────────────────────────────
+
 function ResourcesAccordion({ onClose }: { onClose: () => void }) {
-  const [activeCategory, setActiveCategory] = useState(resourceCategories[0].slug);
-  const [activeClass, setActiveClass] = useState(resourceClassList[0].slug);
+  const [activeSectionIndex, setActiveSectionIndex] = useState(0);
+  const [activeClassIndex, setActiveClassIndex] = useState(0);
+  const [activeEnglishIndex, setActiveEnglishIndex] = useState(0);
+  const isEnglish = activeSectionIndex === 4;
+  const activeSection = classSections[activeSectionIndex] ?? null;
+  const activeClass = classes[activeClassIndex];
 
-  const thirdColumnItems = activeCategory === "ncert-ebooks" ? ncertSubjects : cbseTypes;
-
-  const getHref = (itemSlug: string) => {
-    if (activeCategory === "ncert-ebooks") {
-      return `/free-resources/ncert-ebooks/${activeClass}/${itemSlug}`;
-    }
-    return `/free-resources/cbse/${activeClass}/${itemSlug}`;
-  };
+  const allSections = [
+    ...classSections.map((s, i) => ({ label: s.label, index: i })),
+    { label: "ENGLISH", index: 4 },
+  ];
 
   return (
     <div className="pl-4 flex flex-col gap-2 mt-1">
-
-      {/* Column 1: Category */}
+      {/* Section picker */}
       <div className="flex flex-col gap-1">
-        {resourceCategories.map((cat) => {
-          const isActive = activeCategory === cat.slug;
+        {allSections.map(({ label, index }) => {
+          const isActive = activeSectionIndex === index;
           return (
             <button
-              key={cat.slug}
-              onClick={() => { setActiveCategory(cat.slug); setActiveClass(resourceClassList[0].slug); }}
+              key={label}
+              onClick={() => { setActiveSectionIndex(index); setActiveClassIndex(0); setActiveEnglishIndex(0); }}
               className="w-full flex items-center justify-between px-4 py-3 rounded-md transition-colors border-none cursor-pointer"
               style={{
                 backgroundColor: isActive ? "#042F87" : "transparent",
@@ -381,118 +350,221 @@ function ResourcesAccordion({ onClose }: { onClose: () => void }) {
                 color: isActive ? "#F2F2F7" : "#666885",
               }}
             >
-              {cat.label}
+              {label}
               <ChevronRight color={isActive ? "white" : "#666885"} />
             </button>
           );
         })}
       </div>
 
-      {/* Divider */}
       <div style={{ height: 1, background: "#E5E7EB" }} />
 
-      {/* Column 2: Class */}
-      <div className="flex flex-col gap-1">
-        {resourceClassList.map((cls) => {
-          const isActive = activeClass === cls.slug;
-          return (
-            <button
-              key={cls.slug}
-              onClick={() => setActiveClass(cls.slug)}
-              className="w-full flex items-center justify-between px-4 py-3 rounded-md transition-colors border-none cursor-pointer"
+      {/* Column 2 */}
+      {!isEnglish ? (
+        <div className="flex flex-col gap-1">
+          {classes.map((cls, i) => {
+            const isActive = activeClassIndex === i;
+            return (
+              <button
+                key={cls.slug}
+                onClick={() => setActiveClassIndex(i)}
+                className="w-full flex items-center justify-between px-4 py-3 rounded-md transition-colors border-none cursor-pointer"
+                style={{
+                  backgroundColor: isActive ? "#6B7DB3" : "transparent",
+                  fontFamily: "Poppins, sans-serif",
+                  fontWeight: 500,
+                  fontSize: 15,
+                  lineHeight: "24px",
+                  color: isActive ? "#F2F2F7" : "#666885",
+                }}
+              >
+                {cls.label}
+                <ChevronRight color={isActive ? "white" : "#666885"} />
+              </button>
+            );
+          })}
+        </div>
+      ) : (
+        <div className="flex flex-col gap-1">
+          {englishCategories.map((cat, i) => {
+            const isActive = activeEnglishIndex === i;
+            return (
+              <button
+                key={cat.slug}
+                onClick={() => setActiveEnglishIndex(i)}
+                className="w-full flex items-center justify-between px-4 py-3 rounded-md transition-colors border-none cursor-pointer"
+                style={{
+                  backgroundColor: isActive ? "#6B7DB3" : "transparent",
+                  fontFamily: "Poppins, sans-serif",
+                  fontWeight: 500,
+                  fontSize: 15,
+                  lineHeight: "24px",
+                  color: isActive ? "#F2F2F7" : "#666885",
+                }}
+              >
+                {cat.label}
+                <ChevronRight color={isActive ? "white" : "#666885"} />
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+      <div style={{ height: 1, background: "#E5E7EB" }} />
+
+      {/* Column 3 */}
+      {!isEnglish && activeSection ? (
+        <div className="flex flex-col gap-1">
+          {activeSection.thirdCol.map((item, i) => (
+            <Link
+              key={item.slug}
+              href={activeSection.thirdPrefix(activeClass.slug, item.slug)}
+              onClick={onClose}
+              className="block w-full px-4 py-3 rounded-md transition-colors hover:bg-[#6B7DB3] group"
               style={{
-                backgroundColor: isActive ? "#6B7DB3" : "transparent",
-                fontFamily: "Poppins, sans-serif",
-                fontWeight: 500,
-                fontSize: 15,
-                lineHeight: "24px",
-                color: isActive ? "#F2F2F7" : "#666885",
+                backgroundColor: i === 0 ? "#6B7DB3" : "transparent",
+                textDecoration: "none",
               }}
             >
-              {cls.label}
-              <ChevronRight color={isActive ? "white" : "#666885"} />
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Divider */}
-      <div style={{ height: 1, background: "#E5E7EB" }} />
-
-      {/* Column 3: Subjects / Types */}
-      <div className="flex flex-col gap-1">
-        {thirdColumnItems.map((item, i) => (
+              <span
+                style={{ color: i === 0 ? "#F2F2F7" : "#666885", fontSize: 15, fontFamily: "Poppins, sans-serif", fontWeight: 500, lineHeight: "24px" }}
+                className="group-hover:text-[#F2F2F7]"
+              >
+                {item.label}
+              </span>
+            </Link>
+          ))}
+        </div>
+      ) : isEnglish && activeEnglishIndex === 2 ? (
+        <div className="flex flex-col gap-1">
+          {grammarTopics.map((topic, i) => (
+            <Link
+              key={topic.slug}
+              href={`/english/grammar/${topic.slug}`}
+              onClick={onClose}
+              className="block w-full px-4 py-3 rounded-md transition-colors hover:bg-[#6B7DB3] group"
+              style={{ backgroundColor: i === 0 ? "#6B7DB3" : "transparent", textDecoration: "none" }}
+            >
+              <span
+                style={{ color: i === 0 ? "#F2F2F7" : "#666885", fontSize: 15, fontFamily: "Poppins, sans-serif", fontWeight: 500, lineHeight: "24px" }}
+                className="group-hover:text-[#F2F2F7]"
+              >
+                {topic.label}
+              </span>
+            </Link>
+          ))}
+        </div>
+      ) : isEnglish ? (
+        <div className="flex flex-col gap-1">
           <Link
-            key={item.slug}
-            href={getHref(item.slug)}
+            href={`/english/${englishCategories[activeEnglishIndex].slug}`}
             onClick={onClose}
             className="block w-full px-4 py-3 rounded-md transition-colors hover:bg-[#6B7DB3] group"
-            style={{
-              backgroundColor: i === 0 ? "#6B7DB3" : "transparent",
-              textDecoration: "none",
-            }}
+            style={{ backgroundColor: "#6B7DB3", textDecoration: "none" }}
           >
-            <span
-              style={{
-                color: i === 0 ? "#F2F2F7" : "#666885",
-                fontSize: 15,
-                fontFamily: "Poppins, sans-serif",
-                fontWeight: 500,
-                lineHeight: "24px",
-              }}
-              className="group-hover:text-[#F2F2F7]"
-            >
-              {item.label}
+            <span style={{ color: "#F2F2F7", fontSize: 15, fontFamily: "Poppins, sans-serif", fontWeight: 500, lineHeight: "24px" }}>
+              VIEW ALL {englishCategories[activeEnglishIndex].label}
             </span>
           </Link>
-        ))}
-      </div>
-
+        </div>
+      ) : null}
     </div>
   );
 }
 
-/* ─── Main Navbar ────────────────────────────────────────────────────────── */
+// ── Simple dropdowns (Courses, More) ───────────────────────────────────────
+
+function SimpleDropdown({ items, onClose }: { items: { label: string; href: string }[]; onClose: () => void }) {
+  return (
+    <div
+      className="absolute top-full left-0 mt-2 z-50 rounded-xl p-3"
+      style={{ width: 240, background: "white", boxShadow: "0px 10px 20px rgba(0,0,0,0.10), -2px -2px 20px rgba(0,0,0,0.06)" }}
+    >
+      {items.map((item, i) => (
+        <Link
+          key={item.label}
+          href={item.href}
+          onClick={onClose}
+          className="block w-full px-4 py-3 rounded-md transition-colors hover:bg-[#042F87] group"
+          style={{ backgroundColor: i === 0 ? "#042F87" : "transparent", textDecoration: "none" }}
+        >
+          <span
+            style={{ color: i === 0 ? "#F2F2F7" : "#666885", fontSize: 16, fontFamily: "Poppins, sans-serif", fontWeight: 500, lineHeight: "24px" }}
+            className="group-hover:text-[#F2F2F7]"
+          >
+            {item.label}
+          </span>
+        </Link>
+      ))}
+    </div>
+  );
+}
+
+function SimpleAccordion({ items, onClose }: { items: { label: string; href: string }[]; onClose: () => void }) {
+  return (
+    <div className="pl-4 flex flex-col gap-1 mt-1">
+      {items.map((item, i) => (
+        <Link
+          key={item.label}
+          href={item.href}
+          onClick={onClose}
+          className="block w-full px-4 py-3 rounded-md transition-colors hover:bg-[#042F87] group"
+          style={{ backgroundColor: i === 0 ? "#042F87" : "transparent", textDecoration: "none" }}
+        >
+          <span
+            style={{ color: i === 0 ? "#F2F2F7" : "#666885", fontSize: 16, fontFamily: "Poppins, sans-serif", fontWeight: 500, lineHeight: "24px" }}
+            className="group-hover:text-[#F2F2F7]"
+          >
+            {item.label}
+          </span>
+        </Link>
+      ))}
+    </div>
+  );
+}
+
+// ── Navbar ──────────────────────────────────────────────────────────────────
+
 interface NavbarProps {
   activePage?: string;
   showEnrollButton?: boolean;
   showMobileMenu?: boolean;
-  customCta?: {
-    type: string;
-    text: string;
-    href: string;
-  };
+  customCta?: { type: string; text: string; href: string };
   ctaText?: string;
   ctaHref?: string;
 }
 
 export default function Navbar({ activePage, showEnrollButton = true, showMobileMenu, customCta, ctaText, ctaHref }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [desktopCoursesOpen, setDesktopCoursesOpen] = useState(false);
   const [mobileCoursesOpen, setMobileCoursesOpen] = useState(false);
-  const [desktopResourcesOpen, setDesktopResourcesOpen] = useState(false);
   const [mobileResourcesOpen, setMobileResourcesOpen] = useState(false);
-  const [desktopMoreOpen, setDesktopMoreOpen] = useState(false);
   const [mobileMoreOpen, setMobileMoreOpen] = useState(false);
-  const desktopCoursesRef = useRef<HTMLDivElement>(null);
-  const desktopResourcesRef = useRef<HTMLDivElement>(null);
-  const desktopMoreRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const handle = (e: MouseEvent) => {
-      if (desktopCoursesRef.current && !desktopCoursesRef.current.contains(e.target as Node)) {
-        setDesktopCoursesOpen(false);
-      }
-      if (desktopResourcesRef.current && !desktopResourcesRef.current.contains(e.target as Node)) {
-        setDesktopResourcesOpen(false);
-      }
-      if (desktopMoreRef.current && !desktopMoreRef.current.contains(e.target as Node)) {
-        setDesktopMoreOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", handle);
-    return () => document.removeEventListener("mousedown", handle);
-  }, []);
+  // Desktop hover state — use timeouts to prevent flicker when moving between button and dropdown
+  const [desktopCoursesOpen, setDesktopCoursesOpen] = useState(false);
+  const [desktopResourcesOpen, setDesktopResourcesOpen] = useState(false);
+  const [desktopMoreOpen, setDesktopMoreOpen] = useState(false);
+
+  const coursesTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const resourcesTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const moreTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const makeHoverHandlers = (
+    setter: (v: boolean) => void,
+    timeoutRef: React.MutableRefObject<ReturnType<typeof setTimeout> | null>
+  ) => ({
+    onMouseEnter: () => {
+      if (timeoutRef.current) clearTimeout(timeoutRef.current);
+      setter(true);
+    },
+    onMouseLeave: () => {
+      timeoutRef.current = setTimeout(() => setter(false), 150);
+    },
+  });
+
+  const coursesHandlers = makeHoverHandlers(setDesktopCoursesOpen, coursesTimeout);
+  const resourcesHandlers = makeHoverHandlers(setDesktopResourcesOpen, resourcesTimeout);
+  const moreHandlers = makeHoverHandlers(setDesktopMoreOpen, moreTimeout);
 
   useEffect(() => {
     if (!menuOpen) {
@@ -502,18 +574,33 @@ export default function Navbar({ activePage, showEnrollButton = true, showMobile
     }
   }, [menuOpen]);
 
+  // cleanup timeouts on unmount
+  useEffect(() => {
+    return () => {
+      if (coursesTimeout.current) clearTimeout(coursesTimeout.current);
+      if (resourcesTimeout.current) clearTimeout(resourcesTimeout.current);
+      if (moreTimeout.current) clearTimeout(moreTimeout.current);
+    };
+  }, []);
+
+  const navLinkStyle = {
+    fontFamily: "Poppins, sans-serif",
+    fontWeight: 600,
+    fontSize: "18px",
+    lineHeight: "27px",
+  };
+
   return (
     <>
       <nav
         className="fixed top-0 left-0 right-0 z-50 w-full"
         style={{ background: "rgba(255, 255, 255, 0.50)", backdropFilter: "blur(8px)" }}
       >
-        {/* Main bar */}
         <div
           className="flex items-center justify-between w-full h-[64px] px-4 lg:h-[68px] xl:h-[72px] xl:px-[180px]"
           style={{ maxWidth: "1920px", margin: "0 auto" }}
         >
-          {/* LEFT: Hamburger + Logo */}
+          {/* Logo */}
           <div className="flex items-center gap-3 flex-1 xl:flex-none">
             <button
               className="xl:hidden flex items-center justify-center w-12 h-12 rounded-full hover:bg-black/5 transition-colors flex-shrink-0"
@@ -531,83 +618,58 @@ export default function Navbar({ activePage, showEnrollButton = true, showMobile
             </Link>
           </div>
 
-          {/* CENTER: Nav links — desktop only (xl+) */}
+          {/* Desktop nav */}
           <div className="hidden xl:flex items-center gap-1">
-            {navLinks.map((link) => {
-              if (link.label === "COURSES") {
-                return (
-                  <div key="COURSES" className="relative" ref={desktopCoursesRef}>
-                    <button
-                      onClick={() => setDesktopCoursesOpen((o) => !o)}
-                      className={`flex items-center gap-1 px-[10px] py-[6px] transition-colors bg-transparent border-none cursor-pointer ${
-                        link.active ? "border-b-2 border-[#042F87] text-[#042F87]" : "text-[#343654] hover:text-[#042F87]"
-                      }`}
-                      style={{ fontFamily: "Poppins, sans-serif", fontWeight: 600, fontSize: "18px", lineHeight: "27px" }}
-                    >
-                      {link.label}
-                      <ChevronDown rotated={desktopCoursesOpen} />
-                    </button>
-                    {desktopCoursesOpen && (
-                      <CourseDropdown onClose={() => setDesktopCoursesOpen(false)} />
-                    )}
-                  </div>
-                );
-              }
-              if (link.label === "FREE STUDY RESOURCES") {
-                return (
-                  <div key="FREE STUDY RESOURCES" className="relative" ref={desktopResourcesRef}>
-                    <button
-                      onClick={() => setDesktopResourcesOpen((o) => !o)}
-                      className={`flex items-center gap-1 px-[10px] py-[6px] transition-colors bg-transparent border-none cursor-pointer ${
-                        link.active ? "border-b-2 border-[#042F87] text-[#042F87]" : "text-[#343654] hover:text-[#042F87]"
-                      }`}
-                      style={{ fontFamily: "Poppins, sans-serif", fontWeight: 600, fontSize: "18px", lineHeight: "27px" }}
-                    >
-                      {link.label}
-                      <ChevronDown rotated={desktopResourcesOpen} />
-                    </button>
-                    {desktopResourcesOpen && (
-                      <ResourcesDropdown onClose={() => setDesktopResourcesOpen(false)} />
-                    )}
-                  </div>
-                );
-              }
-              if (link.label === "MORE") {
-                return (
-                  <div key="MORE" className="relative" ref={desktopMoreRef}>
-                    <button
-                      onClick={() => setDesktopMoreOpen((o) => !o)}
-                      className={`flex items-center gap-1 px-[10px] py-[6px] transition-colors bg-transparent border-none cursor-pointer ${
-                        link.active ? "border-b-2 border-[#042F87] text-[#042F87]" : "text-[#343654] hover:text-[#042F87]"
-                      }`}
-                      style={{ fontFamily: "Poppins, sans-serif", fontWeight: 600, fontSize: "18px", lineHeight: "27px" }}
-                    >
-                      {link.label}
-                      <ChevronDown rotated={desktopMoreOpen} />
-                    </button>
-                    {desktopMoreOpen && (
-                      <MoreDropdown onClose={() => setDesktopMoreOpen(false)} />
-                    )}
-                  </div>
-                );
-              }
-              return (
-                <Link
-                  key={link.label}
-                  href={link.href}
-                  className={`flex items-center gap-1 px-[10px] py-[6px] transition-colors ${
-                    link.active ? "border-b-2 border-[#042F87] text-[#042F87]" : "text-[#343654] hover:text-[#042F87]"
-                  }`}
-                  style={{ fontFamily: "Poppins, sans-serif", fontWeight: 600, fontSize: "18px", lineHeight: "27px", textDecoration: "none" }}
-                >
-                  {link.label}
-                  {link.hasDropdown && <ChevronDown />}
-                </Link>
-              );
-            })}
+
+            <Link href="/" className="px-[10px] py-[6px] text-[#343654] hover:text-[#042F87] transition-colors" style={navLinkStyle}>
+              Home
+            </Link>
+
+            {/* Courses — hover */}
+            <div className="relative" {...coursesHandlers}>
+              <button
+                className="flex items-center gap-1 px-[10px] py-[6px] text-[#343654] hover:text-[#042F87] transition-colors bg-transparent border-none cursor-pointer"
+                style={navLinkStyle}
+              >
+                COURSES <ChevronDown rotated={desktopCoursesOpen} />
+              </button>
+              {desktopCoursesOpen && (
+                <SimpleDropdown items={courseItems} onClose={() => setDesktopCoursesOpen(false)} />
+              )}
+            </div>
+
+            {/* Free Study Resources — hover */}
+            <div className="relative" {...resourcesHandlers}>
+              <button
+                className="flex items-center gap-1 px-[10px] py-[6px] text-[#343654] hover:text-[#042F87] transition-colors bg-transparent border-none cursor-pointer"
+                style={navLinkStyle}
+              >
+                FREE STUDY RESOURCES <ChevronDown rotated={desktopResourcesOpen} />
+              </button>
+              {desktopResourcesOpen && (
+                <ResourcesDropdown onClose={() => setDesktopResourcesOpen(false)} />
+              )}
+            </div>
+
+            <Link href="/blog" className="px-[10px] py-[6px] text-[#343654] hover:text-[#042F87] transition-colors" style={{ ...navLinkStyle, textDecoration: "none" }}>
+              BLOG
+            </Link>
+
+            {/* More — hover */}
+            <div className="relative" {...moreHandlers}>
+              <button
+                className="flex items-center gap-1 px-[10px] py-[6px] text-[#343654] hover:text-[#042F87] transition-colors bg-transparent border-none cursor-pointer"
+                style={navLinkStyle}
+              >
+                MORE <ChevronDown rotated={desktopMoreOpen} />
+              </button>
+              {desktopMoreOpen && (
+                <SimpleDropdown items={moreItems} onClose={() => setDesktopMoreOpen(false)} />
+              )}
+            </div>
           </div>
 
-          {/* RIGHT: CTA Buttons */}
+          {/* CTA buttons */}
           <div className="flex items-center gap-6 xl:ml-10 xl:mr-[-120px]">
             <Link
               href="/download"
@@ -618,7 +680,7 @@ export default function Navbar({ activePage, showEnrollButton = true, showMobile
             </Link>
             <Link
               href="/contact"
-              className="hidden md:flex lg:flex items-center xl:flex items-center justify-center rounded-[10px] bg-[#FE6006] hover:bg-[#d94f00] transition-colors px-6 py-2.5"
+              className="hidden md:flex items-center justify-center rounded-[10px] bg-[#FE6006] hover:bg-[#d94f00] transition-colors px-6 py-2.5"
               style={{ fontFamily: "Poppins, sans-serif", fontWeight: 600, fontSize: "14px", lineHeight: "24px", color: "#E2E0E5", whiteSpace: "nowrap", textDecoration: "none" }}
             >
               Contact Us
@@ -626,85 +688,61 @@ export default function Navbar({ activePage, showEnrollButton = true, showMobile
           </div>
         </div>
 
-        {/* Mobile / Tablet Hamburger Menu */}
+        {/* Mobile menu */}
         {menuOpen && (
           <div
             className="xl:hidden border-t border-gray-100 px-4 py-4 flex flex-col gap-1"
             style={{ background: "rgba(255, 255, 255, 0.97)", backdropFilter: "blur(8px)" }}
           >
-            {navLinks.map((link) => {
-              if (link.label === "COURSES") {
-                return (
-                  <div key="COURSES">
-                    <button
-                      onClick={() => setMobileCoursesOpen((o) => !o)}
-                      className={`w-full flex items-center justify-between px-3 py-3 rounded-lg transition-colors bg-transparent border-none cursor-pointer ${
-                        link.active ? "bg-blue-50 text-[#042F87]" : "text-[#343654] hover:bg-gray-50 hover:text-[#042F87]"
-                      }`}
-                      style={{ fontFamily: "Poppins, sans-serif", fontWeight: 600, fontSize: "16px", lineHeight: "24px" }}
-                    >
-                      {link.label}
-                      <ChevronDown rotated={mobileCoursesOpen} />
-                    </button>
-                    {mobileCoursesOpen && (
-                      <CourseAccordion onClose={() => setMenuOpen(false)} />
-                    )}
-                  </div>
-                );
-              }
-              if (link.label === "FREE STUDY RESOURCES") {
-                return (
-                  <div key="FREE STUDY RESOURCES">
-                    <button
-                      onClick={() => setMobileResourcesOpen((o) => !o)}
-                      className={`w-full flex items-center justify-between px-3 py-3 rounded-lg transition-colors bg-transparent border-none cursor-pointer ${
-                        link.active ? "bg-blue-50 text-[#042F87]" : "text-[#343654] hover:bg-gray-50 hover:text-[#042F87]"
-                      }`}
-                      style={{ fontFamily: "Poppins, sans-serif", fontWeight: 600, fontSize: "16px", lineHeight: "24px" }}
-                    >
-                      {link.label}
-                      <ChevronDown rotated={mobileResourcesOpen} />
-                    </button>
-                    {mobileResourcesOpen && (
-                      <ResourcesAccordion onClose={() => setMenuOpen(false)} />
-                    )}
-                  </div>
-                );
-              }
-              if (link.label === "MORE") {
-                return (
-                  <div key="MORE">
-                    <button
-                      onClick={() => setMobileMoreOpen((o) => !o)}
-                      className={`w-full flex items-center justify-between px-3 py-3 rounded-lg transition-colors bg-transparent border-none cursor-pointer ${
-                        link.active ? "bg-blue-50 text-[#042F87]" : "text-[#343654] hover:bg-gray-50 hover:text-[#042F87]"
-                      }`}
-                      style={{ fontFamily: "Poppins, sans-serif", fontWeight: 600, fontSize: "16px", lineHeight: "24px" }}
-                    >
-                      {link.label}
-                      <ChevronDown rotated={mobileMoreOpen} />
-                    </button>
-                    {mobileMoreOpen && (
-                      <MoreAccordion onClose={() => setMenuOpen(false)} />
-                    )}
-                  </div>
-                );
-              }
-              return (
-                <Link
-                  key={link.label}
-                  href={link.href}
-                  onClick={() => setMenuOpen(false)}
-                  className={`flex items-center justify-between px-3 py-3 rounded-lg transition-colors ${
-                    link.active ? "bg-blue-50 text-[#042F87]" : "text-[#343654] hover:bg-gray-50 hover:text-[#042F87]"
-                  }`}
-                  style={{ fontFamily: "Poppins, sans-serif", fontWeight: 600, fontSize: "16px", lineHeight: "24px", textDecoration: "none" }}
-                >
-                  {link.label}
-                  {link.hasDropdown && <ChevronDown />}
-                </Link>
-              );
-            })}
+            <Link href="/" onClick={() => setMenuOpen(false)}
+              className="flex items-center justify-between px-3 py-3 rounded-lg text-[#343654] hover:bg-gray-50 hover:text-[#042F87] transition-colors"
+              style={{ fontFamily: "Poppins, sans-serif", fontWeight: 600, fontSize: "16px", lineHeight: "24px", textDecoration: "none" }}
+            >
+              Home
+            </Link>
+
+            {/* Courses */}
+            <div>
+              <button
+                onClick={() => setMobileCoursesOpen((o) => !o)}
+                className="w-full flex items-center justify-between px-3 py-3 rounded-lg text-[#343654] hover:bg-gray-50 hover:text-[#042F87] transition-colors bg-transparent border-none cursor-pointer"
+                style={{ fontFamily: "Poppins, sans-serif", fontWeight: 600, fontSize: "16px", lineHeight: "24px" }}
+              >
+                COURSES <ChevronDown rotated={mobileCoursesOpen} />
+              </button>
+              {mobileCoursesOpen && <SimpleAccordion items={courseItems} onClose={() => setMenuOpen(false)} />}
+            </div>
+
+            {/* Free Study Resources */}
+            <div>
+              <button
+                onClick={() => setMobileResourcesOpen((o) => !o)}
+                className="w-full flex items-center justify-between px-3 py-3 rounded-lg text-[#343654] hover:bg-gray-50 hover:text-[#042F87] transition-colors bg-transparent border-none cursor-pointer"
+                style={{ fontFamily: "Poppins, sans-serif", fontWeight: 600, fontSize: "16px", lineHeight: "24px" }}
+              >
+                FREE STUDY RESOURCES <ChevronDown rotated={mobileResourcesOpen} />
+              </button>
+              {mobileResourcesOpen && <ResourcesAccordion onClose={() => setMenuOpen(false)} />}
+            </div>
+
+            <Link href="/blog" onClick={() => setMenuOpen(false)}
+              className="flex items-center justify-between px-3 py-3 rounded-lg text-[#343654] hover:bg-gray-50 hover:text-[#042F87] transition-colors"
+              style={{ fontFamily: "Poppins, sans-serif", fontWeight: 600, fontSize: "16px", lineHeight: "24px", textDecoration: "none" }}
+            >
+              BLOG
+            </Link>
+
+            {/* More */}
+            <div>
+              <button
+                onClick={() => setMobileMoreOpen((o) => !o)}
+                className="w-full flex items-center justify-between px-3 py-3 rounded-lg text-[#343654] hover:bg-gray-50 hover:text-[#042F87] transition-colors bg-transparent border-none cursor-pointer"
+                style={{ fontFamily: "Poppins, sans-serif", fontWeight: 600, fontSize: "16px", lineHeight: "24px" }}
+              >
+                MORE <ChevronDown rotated={mobileMoreOpen} />
+              </button>
+              {mobileMoreOpen && <SimpleAccordion items={moreItems} onClose={() => setMenuOpen(false)} />}
+            </div>
 
             <div className="mt-3 pt-3 border-t border-gray-100">
               <Link
