@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Montserrat, Poppins } from "next/font/google";
 // import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google';
 import "./globals.css";
-import { OrganizationSchema, WebsiteSchema } from '@/components/shared/StructuredData';
 
 
 const geistSans = Geist({
@@ -135,8 +134,6 @@ export default function RootLayout({
         <meta name="msapplication-TileColor" content="#0c1e3d" />
         <meta name="theme-color" content="#0c1e3d" />
 
-        <OrganizationSchema />
-        <WebsiteSchema />
       </head>
       <body className={poppins.className}>
         {/* Google Tag Manager (noscript) */}

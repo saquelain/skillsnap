@@ -14,6 +14,8 @@ import FounderSection from '@/components/shared/FounderSection';
 import ContactSection from '@/components/shared/ContactSection';
 import Footer from '@/components/shared/Footer';
 import { SoftwareApplicationSchema, FAQSchema } from '@/components/shared/StructuredData';
+import { OrganizationSchema, WebsiteSchema } from '@/components/shared/StructuredData';
+
 
 
 // ===========================================
@@ -79,6 +81,8 @@ export default function SkillsnapLanding() {
   return (
     <div className="min-h-screen bg-white font-poppins text-gray-800 selection:bg-orange-200">
       
+      <OrganizationSchema />
+      <WebsiteSchema />
       <SoftwareApplicationSchema />
       <FAQSchema />               
        

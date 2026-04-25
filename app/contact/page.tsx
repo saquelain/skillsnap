@@ -6,10 +6,12 @@ import Footer from "@/components/shared/Footer";
 import ContactHero from "@/components/contact/ContactHero";
 import ContactSection from "@/components/contact/ContactSection";
 import FAQSection from "@/components/shared/FAQSection";
+import { OrganizationSchema } from '@/components/shared/StructuredData';
 
 export default function ContactPage() {
   return (
     <>
+        <OrganizationSchema />
       <Navbar />
       <ContactHero
         title="Contact Us"

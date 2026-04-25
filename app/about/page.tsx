@@ -10,10 +10,14 @@ import AboutWhySkillSnap from "@/components/about/AboutWhySkillSnap";
 import AboutCommitment from "@/components/about/AboutCommitment";
 import FounderSection from "@/components/shared/FounderSection";
 import ContactSection from "@/components/shared/ContactSection";
+import { OrganizationSchema } from '@/components/shared/StructuredData';
+
 
 export default function AboutPage() {
   return (
     <>
+
+      <OrganizationSchema />
       <Navbar />
       <AboutHero
         title="About Us"
