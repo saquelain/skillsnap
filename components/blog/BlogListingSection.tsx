@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState, useTransition } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
-import { useRouter, useSearchParams, usePathname } from "next/navigation";
+
+const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
 /* ── Types ── */
 interface Category {
@@ -35,14 +36,8 @@ interface Pagination {
 }
 
 interface BlogListingSectionProps {
-  mode: "grouped" | "filtered";
   categories: Category[];
-  grouped?: GroupedData[];
-  blogs?: BlogPost[];
-  pagination?: Pagination;
-  initialCategory: string;
-  initialSearch: string;
-  baseUrl?: string;
+  initialGrouped: GroupedData[];
 }
 
 /* ── Blog Card ── */
@@ -88,26 +83,14 @@ function BlogCard({ post }: { post: BlogPost }) {
   );
 }
 
-/* ── Category Section (used in grouped mode) ── */
-function CategorySection({
-  group,
-  onCategoryClick,
-}: {
-  group: GroupedData;
-  onCategoryClick: (slug: string) => void;
-}) {
+/* ── Category Section (grouped mode) ── */
+function CategorySection({ group }: { group: GroupedData }) {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex items-center justify-between border-b border-[#E2E0E5] pb-3">
         <h2 className="text-[#262626] text-2xl font-bold">
           {group.category.name}
         </h2>
-        <button
-          onClick={() => onCategoryClick(group.category.slug)}
-          className="text-[#042F87] text-sm font-medium hover:underline"
-        >
-          View All →
-        </button>
       </div>
       <div className="flex flex-wrap gap-6">
         {group.blogs.map((post) => (
@@ -154,7 +137,6 @@ function PaginationBar({
           />
         </svg>
       </button>
-
       {getPages().map((page, i) =>
         page === "..." ? (
           <div
@@ -178,7 +160,6 @@ function PaginationBar({
           </button>
         )
       )}
-
       <button
         onClick={() => onPageChange(Math.min(totalPages, currentPage + 1))}
         disabled={currentPage === totalPages}
@@ -197,138 +178,115 @@ function PaginationBar({
   );
 }
 
-/* ── Main Section ── */
+/* ── Main Component ── */
 export default function BlogListingSection({
-  mode,
   categories,
-  grouped,
-  blogs,
-  pagination,
-  initialCategory,
-  initialSearch,
-  baseUrl,
+  initialGrouped,
 }: BlogListingSectionProps) {
-  const router = useRouter();
-  const pathname = usePathname();
-  const searchParams = useSearchParams();
-  const [isPending, startTransition] = useTransition();
-  const [search, setSearch] = useState(initialSearch);
+  const [activeCategory, setActiveCategory] = useState<string>("all");
+  const [filteredBlogs, setFilteredBlogs] = useState<BlogPost[]>([]);
+  const [pagination, setPagination] = useState<Pagination | null>(null);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [loading, setLoading] = useState(false);
 
-  const updateParams = (updates: Record<string, string | undefined>) => {
-    const params = new URLSearchParams(searchParams.toString());
-
-    Object.entries(updates).forEach(([key, value]) => {
-      if (value) params.set(key, value);
-      else params.delete(key);
-    });
-
-    // Reset to page 1 when filters change (unless explicitly setting page)
-    if (!updates.page) params.delete("page");
-
-    startTransition(() => {
-      router.push(`${baseUrl ?? pathname}?${params.toString()}`);
-    });
+  const fetchByCategory = async (slug: string, page = 1) => {
+    setLoading(true);
+    try {
+      const res = await fetch(
+        `${API_URL}/blogs?isPublished=true&category=${slug}&page=${page}&limit=9`
+      );
+      const data = await res.json();
+      setFilteredBlogs(data?.data?.blogs ?? []);
+      setPagination(data?.data?.pagination ?? null);
+      setCurrentPage(page);
+    } catch (e) {
+      console.error("Failed to fetch blogs:", e);
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleCategoryClick = (slug: string) => {
-    startTransition(() => {
-      if (slug === "all") {
-        router.push("/blog");
-      } else {
-        router.push(`/blog?category=${slug}`);
-      }
-    });
-  };
-
-  const handleSearchKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter") {
-      updateParams({ search: search || undefined });
+    setActiveCategory(slug);
+    if (slug === "all") {
+      setFilteredBlogs([]);
+      setPagination(null);
+      setCurrentPage(1);
+    } else {
+      fetchByCategory(slug, 1);
     }
   };
 
   const handlePageChange = (page: number) => {
-    updateParams({ page: page.toString() });
+    fetchByCategory(activeCategory, page);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
+
+  const isFiltered = activeCategory !== "all";
 
   return (
     <section className="w-full py-16 sm:py-20 px-4 sm:px-6 lg:px-10">
       <div className="max-w-7xl mx-auto flex flex-col gap-12">
 
-        {/* ── Search + Category Pills ── */}
-        <div className="flex flex-col gap-6">
-
-          {/* Dynamic category pills from DB */}
-          <div className="flex flex-wrap items-center gap-3">
-            {/* All pill */}
+        {/* Category Pills */}
+        <div className="flex flex-wrap items-center gap-3">
+          <button
+            onClick={() => handleCategoryClick("all")}
+            className="px-4 py-2 rounded-3xl text-base font-medium transition-colors"
+            style={
+              activeCategory === "all"
+                ? { background: "#042F87", color: "white" }
+                : { outline: "1px solid #042F87", color: "#042F87", background: "transparent" }
+            }
+          >
+            All
+          </button>
+          {categories.map((cat) => (
             <button
-              onClick={() => handleCategoryClick("all")}
+              key={cat._id}
+              onClick={() => handleCategoryClick(cat.slug)}
               className="px-4 py-2 rounded-3xl text-base font-medium transition-colors"
               style={
-                mode === "grouped"
+                activeCategory === cat.slug
                   ? { background: "#042F87", color: "white" }
                   : { outline: "1px solid #042F87", color: "#042F87", background: "transparent" }
               }
             >
-              All
+              {cat.name}
             </button>
-
-            {/* Category pills */}
-            {categories.map((cat) => (
-              <button
-                key={cat._id}
-                onClick={() => handleCategoryClick(cat.slug)}
-                className="px-4 py-2 rounded-3xl text-base font-medium transition-colors"
-                style={
-                  mode === "filtered" && initialCategory === cat.slug
-                    ? { background: "#042F87", color: "white" }
-                    : { outline: "1px solid #042F87", color: "#042F87", background: "transparent" }
-                }
-              >
-                {cat.name}
-              </button>
-            ))}
-          </div>
+          ))}
         </div>
 
-        {/* ── Content ── */}
-        {isPending ? (
+        {/* Content */}
+        {loading ? (
           <p className="text-[#474967] text-base">Loading...</p>
-        ) : mode === "grouped" ? (
-          /* Grouped mode — show each category with its latest 6 blogs */
-          <div className="flex flex-col gap-16">
-            {grouped && grouped.length > 0 ? (
-              grouped.map((group) => (
-                <CategorySection
-                  key={group.category._id}
-                  group={group}
-                  onCategoryClick={handleCategoryClick}
-                />
-              ))
-            ) : (
-              <p className="text-[#474967] text-base">No blogs found.</p>
-            )}
-          </div>
-        ) : (
-          /* Filtered mode — show all blogs of selected category with pagination */
+        ) : isFiltered ? (
           <div className="flex flex-col gap-10">
-            {blogs && blogs.length > 0 ? (
+            {filteredBlogs.length > 0 ? (
               <div className="flex flex-wrap gap-6">
-                {blogs.map((post) => (
+                {filteredBlogs.map((post) => (
                   <BlogCard key={post._id} post={post} />
                 ))}
               </div>
             ) : (
-              <p className="text-[#474967] text-base">
-                No blogs found in this category.
-              </p>
+              <p className="text-[#474967] text-base">No blogs found in this category.</p>
             )}
-
             {pagination && (
               <PaginationBar
-                currentPage={pagination.page}
+                currentPage={currentPage}
                 totalPages={pagination.totalPages}
                 onPageChange={handlePageChange}
               />
+            )}
+          </div>
+        ) : (
+          <div className="flex flex-col gap-16">
+            {initialGrouped.length > 0 ? (
+              initialGrouped.map((group) => (
+                <CategorySection key={group.category._id} group={group} />
+              ))
+            ) : (
+              <p className="text-[#474967] text-base">No blogs found.</p>
             )}
           </div>
         )}
