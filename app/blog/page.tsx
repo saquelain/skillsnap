@@ -27,6 +27,34 @@ export default async function BlogPage() {
           />
         </div>
       </div>
+      {/* Blog listing structured data */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Blog",
+            "name": "SkillSnap Blog",
+            "url": "https://www.skillsnaplearning.com/blog",
+            "description": "Tips, guides and insights for CBSE students and parents.",
+            "publisher": {
+              "@type": "Organization",
+              "name": "SkillSnap Learning",
+              "logo": {
+                "@type": "ImageObject",
+                "url": "https://www.skillsnaplearning.com/skillsnap-logo.svg"
+              }
+            },
+            "breadcrumb": {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.skillsnaplearning.com" },
+                { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.skillsnaplearning.com/blog" }
+              ]
+            }
+          })
+        }}
+      />
       <BlogListingSection
         categories={categories}
         initialGrouped={grouped}

@@ -4,14 +4,16 @@ interface ResourcePageStructuredDataProps {
   description: string;
   updatedAt?: string;
   section: string;
+  faqs?: { question: string; answer: string }[];
+  faqsTitle?: string;
 }
 
 const SECTION_LABELS: Record<string, string> = {
-  cbse: 'CBSE',
-  ncert: 'NCERT',
-  mcqs: 'MCQs',
+  cbse:      'CBSE',
+  ncert:     'NCERT',
+  mcqs:      'MCQs',
   worksheet: 'Worksheet',
-  english: 'English',
+  english:   'English',
 };
 
 export default function ResourcePageStructuredData({
@@ -20,6 +22,8 @@ export default function ResourcePageStructuredData({
   description,
   updatedAt,
   section,
+  faqs = [],
+  faqsTitle,
 }: ResourcePageStructuredDataProps) {
   const siteUrl = 'https://www.skillsnaplearning.com';
   const pageUrl = `${siteUrl}/${slug}`;
@@ -51,9 +55,6 @@ export default function ResourcePageStructuredData({
     },
   };
 
-  // Build breadcrumb from slug segments
-  // e.g. cbse/class-6-maths/chapter-1
-  // → Home > CBSE > class-6-maths > chapter-1
   const slugParts = slug.split('/');
   const breadcrumbItems = [
     { name: 'Home', item: siteUrl },
@@ -75,6 +76,19 @@ export default function ResourcePageStructuredData({
     })),
   };
 
+  const faqSchema = faqs.length > 0 ? {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
+  } : null;
+
   return (
     <>
       <script
@@ -85,6 +99,12 @@ export default function ResourcePageStructuredData({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
+      {faqSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        />
+      )}
     </>
   );
 }

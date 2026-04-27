@@ -6,6 +6,7 @@ import ResourcePageContent from '@/components/resource-pages/ResourcePageContent
 import ResourcePageSidebar from '@/components/resource-pages/ResourcePageSidebar';
 import ResourcePageStructuredData from '@/components/resource-pages/ResourcePageStructuredData';
 import { getResourcePageBySlug } from '@/lib/api.js';
+import FAQSection from '@/components/shared/FAQSection';
 
 // Tell Next.js to render this dynamically
 // since pages can be created/updated in CMS at any time
@@ -60,6 +61,12 @@ export default async function ResourcePageDetail({
 
   const { page, siblings } = result;
 
+  const faqs = (page.faqs ?? []).map((f: any) => ({
+    question: f.question,
+    answer: f.answer,
+  }));
+  const faqsTitle = page.faqsTitle || 'Frequently Asked Questions';
+
   // Breadcrumb — built from slug segments
   const slugParts = fullSlug.split('/');
   const breadcrumbs = slugParts.map((part, i) => ({
@@ -77,6 +84,8 @@ export default async function ResourcePageDetail({
         description={page.metaDescription || page.title}
         updatedAt={page.updatedAt}
         section={page.section}
+        faqs={faqs}
+        faqsTitle={faqsTitle}
       />
 
       <section className="w-full py-10 sm:py-14 px-4 sm:px-6 lg:px-10 bg-white">
@@ -119,6 +128,12 @@ export default async function ResourcePageDetail({
           <ResourcePageSidebar siblings={siblings} currentSlug={fullSlug} />
         </div>
       </section>
+
+      {faqs.length > 0 && (
+        <div id="faq-section">
+          <FAQSection hideImage faqs={faqs} title={faqsTitle} />
+        </div>
+      )}
 
       <Footer />
     </>
