@@ -77,7 +77,6 @@ const classSections = [
 const moreItems = [
   { label: "ABOUT US",       href: "/about"      },
   { label: "FAQ'S",          href: "/faqs"       },
-  { label: "NEWS FEED",      href: "/news"       },
   { label: "OUR CULTURE",    href: "/ourculture" },
   { label: "CAREERS",        href: "/careers"    },
   { label: "STUDENT CORNER", href: "/students"   },

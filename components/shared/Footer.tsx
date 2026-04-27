@@ -50,7 +50,6 @@ const companyLinks = [
   { label: "About us", href: "/about" },
   { label: "Contact us", href: "/contact" },
   { label: "SkillSnap Blog", href: "/blog" },
-  { label: "News", href: "/news" },
   { label: "Child safety", href: "/child-safety" },
   { label: "Why SkillSnap", href: "/whyskillsnap" },
   { label: "Careers", href: "/careers" },
