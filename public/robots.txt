@@ -1,4 +1,22 @@
+# robots.txt for skillsnaplearning.com
+
+# Default rules for all crawlers
 User-agent: *
 Allow: /
 
+# Specific rules for Googlebot
+User-agent: Googlebot
+Disallow: /surge/
+
+# Prevent server overload by slowing down heavy crawlers
+User-agent: Yandex
+Crawl-delay: 10
+
+User-agent: AhrefsBot
+Crawl-delay: 15
+
+User-agent: SemrushBot
+Crawl-delay: 15
+
+# Sitemaps
 Sitemap: https://www.skillsnaplearning.com/sitemap.xml
