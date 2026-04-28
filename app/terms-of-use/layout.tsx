@@ -7,6 +7,7 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  alternates: { canonical: 'https://www.skillsnaplearning.com/terms-of-use' },
 };
 
 export default function TermsOfUseLayout({
