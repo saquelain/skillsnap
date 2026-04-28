@@ -69,10 +69,12 @@ export default async function ResourcePageDetail({
 
   // Breadcrumb — built from slug segments
   const slugParts = fullSlug.split('/');
-  const breadcrumbs = slugParts.map((part, i) => ({
-    label: part.replace(/-/g, ' '),
-    href: '/' + slugParts.slice(0, i + 1).join('/'),
-  }));
+  const rootSlug = slugParts[0];
+  const rootHref = `/${rootSlug}`;
+  const rootLabel = page.section === 'mcqs' ? 'MCQs'
+    : page.section === 'cbse' ? 'CBSE Board'
+    : page.section === 'ncert' ? 'NCERT Solutions'
+    : rootSlug.replace(/-/g, ' ');
 
   return (
     <>
@@ -96,21 +98,25 @@ export default async function ResourcePageDetail({
 
             {/* Breadcrumb */}
             <nav className="flex items-center gap-2 text-sm text-[#666885] flex-wrap">
-              {breadcrumbs.map((crumb, i) => (
-                <span key={crumb.href} className="flex items-center gap-2">
-                  {i > 0 && <span>»</span>}
-                  {i < breadcrumbs.length - 1 ? (
-                    <a
-                      href={crumb.href}
-                      className="hover:text-[#042F87] transition-colors capitalize"
-                    >
-                      {crumb.label}
-                    </a>
-                  ) : (
-                    <span className="text-[#262626] capitalize">{crumb.label}</span>
-                  )}
-                </span>
-              ))}
+              {/* Root section — clickable only if we're on a child page */}
+              {slugParts.length > 1 ? (
+                <a
+                  href={rootHref}
+                  className="hover:text-[#042F87] transition-colors capitalize"
+                >
+                  {rootLabel}
+                </a>
+              ) : (
+                <span className="text-[#262626] capitalize">{rootLabel}</span>
+              )}
+
+              {/* Current page title — only shown on child pages, always plain text */}
+              {slugParts.length > 1 && (
+                <>
+                  <span>»</span>
+                  <span className="text-[#262626]">{page.title}</span>
+                </>
+              )}
             </nav>
 
             {/* Title */}
