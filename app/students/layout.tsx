@@ -16,10 +16,11 @@ export const metadata: Metadata = {
     title: "For Students | SkillSnap Learning",
     description:
       "Structured CBSE learning for Class 6–10 — clear video lessons, topic-wise practice, and real progress tracking. Study with SkillSnap.",
-    url: "https://skillsnaplearning.com/students",
+    url: "https://www.skillsnaplearning.com/students",
     siteName: "SkillSnap Learning",
     type: "website",
   },
+  alternates: { canonical: 'https://www.skillsnaplearning.com/students' },
 };
 
 export default function StudentsLayout({
