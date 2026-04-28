@@ -18,7 +18,7 @@ import {
 import Navbar from "@/components/shared/Navbar";
 import Footer from "@/components/shared/Footer";
 import Image from "next/image";
-import Header from "@/components/english/Header";
+import PageHeader from "@/components/shared/PageHeader";
 import contactimage from "@/public/assets/jobs/contact-image.jpg";
 
 // Dynamic Data Store
@@ -139,7 +139,7 @@ export default function JobDetailsPage() {
     <div className="bg-[#fdfdfd] min-h-screen font-sans">
       <Navbar />
 
-      <Header
+      <PageHeader
         title={job.title}
         subtitle={`Job Type: ${job.type}   No of Vacancies: ${job.vacancies}`}
       />

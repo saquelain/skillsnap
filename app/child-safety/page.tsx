@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 
 import Navbar from "@/components/shared/Navbar";
-import Header from "@/components/english/Header";
+import PageHeader from "@/components/shared/PageHeader";
 import Footer from "@/components/shared/Footer";
 
 import { SafetyGridSection } from "@/components/safety/SafetyGridSection";
@@ -88,7 +88,7 @@ const ChildSafetyPage = () => {
       <Navbar />
 
       {/* HERO */}
-      <Header
+      <PageHeader
         title="Child safety"
         subtitle="From secure data handling to moderated content and safe interactions, every layer of our platform is designed to protect and empower young learners."
       />

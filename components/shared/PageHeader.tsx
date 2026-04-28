@@ -2,18 +2,15 @@
 
 import { motion } from "framer-motion";
 
-type HeaderProps = {
+type PageHeaderProps = {
   title: string;
   subtitle: string;
 };
 
-export default function Header({ title, subtitle }: HeaderProps) {
+export default function PageHeader({ title, subtitle }: PageHeaderProps) {
   return (
     <div className="bg-[#FE60061A] min-h-[220px] flex flex-col justify-center text-center px-4 shadow-sm">
-      
       <div className="max-w-3xl mx-auto space-y-4">
-
-        {/* 🔥 Title Animation */}
         <motion.h1
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
@@ -22,8 +19,6 @@ export default function Header({ title, subtitle }: HeaderProps) {
         >
           {title}
         </motion.h1>
-
-        {/* 🔥 Subtitle Animation */}
         <motion.p
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
@@ -32,9 +27,7 @@ export default function Header({ title, subtitle }: HeaderProps) {
         >
           {subtitle}
         </motion.p>
-
       </div>
-
     </div>
   );
 }

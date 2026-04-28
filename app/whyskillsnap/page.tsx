@@ -22,7 +22,7 @@ import {
 } from "lucide-react";
 
 import Navbar from "@/components/shared/Navbar";
-import Header from "@/components/english/Header";
+import PageHeader from "@/components/shared/PageHeader";
 import Footer from "@/components/shared/Footer";
 
 import StrugglingSection from "@/components/why/StrugglingSection";
@@ -208,7 +208,7 @@ const WhySkillSnapPage = () => {
     <div className="min-h-screen bg-white font-sans text-slate-900">
       <Navbar />
 
-      <Header
+      <PageHeader
         title="Why SkillSnap"
         subtitle="At SkillSnap, we don't just build products—we build a team that believes in learning, growing, and making real impact every day."
       />

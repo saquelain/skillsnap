@@ -5,7 +5,7 @@ import OpenPositionsSection from "@/components/careers/OpenPositionsSection";
 import HiringProcessSection from "@/components/careers/HiringProcessSection";
 import CTASection from "@/components/careers/CTASection";
 import Navbar from "@/components/shared/Navbar";
-import Header from "@/components/english/Header";
+import PageHeader from "@/components/shared/PageHeader";
 import ContactSection from "@/components/shared/ContactSection";
 import Footer from "@/components/shared/Footer";
 
@@ -72,7 +72,7 @@ const CareersPage = () => {
   return (
     <div>
       <Navbar />
-      <Header
+      <PageHeader
         title="Careers at SkillSnap"
         subtitle="Join a team that's building the future of learning."
       />

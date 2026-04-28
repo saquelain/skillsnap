@@ -2,7 +2,7 @@ import React from "react";
 
 // Shared
 import Navbar from "@/components/shared/Navbar";
-import Header from "@/components/english/Header";
+import PageHeader from "@/components/shared/PageHeader";
 import Footer from "@/components/shared/Footer";
 import ContactSection from "@/components/shared/ContactSection";
 import FounderSection from "@/components/shared/FounderSection";
@@ -22,7 +22,7 @@ const SkillSnapCulture = () => {
     <div className="min-h-screen bg-white font-sans text-slate-900">
       <Navbar />
 
-      <Header
+      <PageHeader
         title="Our Culture"
         subtitle="At SkillSnap, we don't just build products—we build a team that believes in learning, growing, and making real impact every day."
       />

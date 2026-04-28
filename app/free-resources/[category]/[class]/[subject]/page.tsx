@@ -3,10 +3,10 @@
 import { useParams } from "next/navigation";
 import Navbar from "@/components/shared/Navbar";
 import Footer from "@/components/shared/Footer";
-import Sidebar from "@/components/english/Sidebar";
+import Sidebar from "@/components/shared/PageSidebar";
 import engimg1 from "@/public/assets/engimg/engimg1.png";
 import engimg2 from "@/public/assets/engimg/engimg2.png";
-import FAQ from "@/components/english/FAQ";
+import FAQ from "@/components/shared/PageFAQ";
 import PrepBenefitsBox from "@/components/resources/PrepBenefitsBox";
 import { ResourceHero } from "@/components/resources/ResourceHero";
 import LatestUpdates from "@/components/resources/LatestUpdates";
