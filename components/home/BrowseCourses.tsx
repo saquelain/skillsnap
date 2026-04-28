@@ -153,15 +153,12 @@ export default function BrowseCourses() {
               </div>
 
               {/* CTA */}
-              <a
-                href="/free-resources"
-                className="mt-auto inline-flex items-center gap-1 text-sm font-semibold text-orange-500 hover:text-orange-600 hover:underline"
-              >
+                <span className="mt-auto inline-flex items-center gap-1 text-sm font-semibold text-orange-500">
                 Start Learning
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
                 </svg>
-              </a>
+              </span>
             </div>
           ))}
         </div>
