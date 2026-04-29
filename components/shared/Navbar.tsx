@@ -412,9 +412,11 @@ interface NavbarProps {
     text: string;
     href: string;
   };
+  ctaText?: string;
+  ctaHref?: string;
 }
 
-export default function Navbar({ activePage, showEnrollButton, showMobileMenu, customCta }: NavbarProps) {
+export default function Navbar({ activePage, showEnrollButton, showMobileMenu, customCta, ctaText, ctaHref }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
