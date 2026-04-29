@@ -1,6 +1,9 @@
 import React from "react";
 import Link from "next/link";
 import BlogCategoryFilter from "./BlogCategoryFilter";
+import { ArrowRight } from "lucide-react";
+
+// ── Types ─────────────────────────────────────────────────────────────────────
 
 interface Category {
   _id: string;
@@ -29,87 +32,103 @@ interface BlogListingSectionProps {
   initialGrouped: GroupedData[];
 }
 
-// ── Blog Card (Server) ──
-function BlogCard({ post }: { post: BlogPost }) {
-  const date = post.publishedAt
-    ? new Date(post.publishedAt).toLocaleDateString("en-US", {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      })
-    : "";
+// ── Blog Card ─────────────────────────────────────────────────────────────────
 
+function BlogCard({ post }: { post: BlogPost }) {
   return (
     <Link
       href={`/blog/${post.slug}`}
-      className="flex flex-col gap-4 p-4 bg-white rounded-3xl hover:shadow-md transition-shadow cursor-pointer"
+      className="group flex flex-col rounded-xl overflow-hidden transition-all duration-200 hover:shadow-md"
       style={{
-        outline: "1px solid #E2E0E5",
-        flex: "1 1 0",
-        minWidth: "300px",
-        maxWidth: "calc(33.33% - 16px)",
+        background: "white",
+        border: "1px solid #EBEBEB",
+        textDecoration: "none",
       }}
     >
-      <img
-        src={post.coverImage || "/blogs/skillsnap-logo.svg"}
-        alt={post.title}
-        className="w-full rounded-xl object-contain"
-        style={{ height: "200px" }}
-      />
-      <div className="flex flex-col gap-3 flex-1">
-        <span className="text-[#666885] text-sm">{date}</span>
-        <h3 className="text-[#262626] text-xl font-bold leading-snug line-clamp-2">
+      {/* Image */}
+      <div className="w-full flex-shrink-0" style={{ height: 160 }}>
+        <img
+          src={post.coverImage || "/skillsnap-logo.svg"}
+          alt={post.title}
+          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+        />
+      </div>
+
+      {/* Content */}
+      <div className="flex flex-col gap-2 p-3.5">
+        <h3
+          className="text-[14px] font-bold leading-snug line-clamp-2 transition-colors duration-150 group-hover:text-[#1A3A8F]"
+          style={{ color: "#1C2333" }}
+        >
           {post.title}
         </h3>
-        <p className="text-[#474967] text-sm leading-6 line-clamp-2 flex-1">
+        <p
+          className="text-[12px] leading-relaxed line-clamp-2"
+          style={{ color: "#6B7280" }}
+        >
           {post.excerpt}
         </p>
-        <span className="text-[#042F87] text-sm font-medium underline">
-          Read More
-        </span>
       </div>
     </Link>
   );
 }
 
-// ── Category Section (Server) ──
+// ── Category Section ──────────────────────────────────────────────────────────
+
 function CategorySection({ group }: { group: GroupedData }) {
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex items-center justify-between border-b border-[#E2E0E5] pb-3">
-        <h2 className="text-[#262626] text-2xl font-bold">
+    <div className="flex flex-col gap-5">
+
+      {/* Header */}
+      <div className="flex items-center gap-4 pb-3" style={{ borderBottom: "1.5px solid #E8ECF4" }}>
+        <h2
+          className="text-[17px] sm:text-[19px] font-bold flex-shrink-0"
+          style={{ color: "#1C2333" }}
+        >
           {group.category.name}
         </h2>
+        <div className="flex-1" />
+        <Link
+          href={`/blog?category=${group.category.slug}`}
+          className="flex items-center gap-1 text-[12px] font-semibold flex-shrink-0 transition-colors hover:text-[#1A3A8F]"
+          style={{ color: "#9CA3AF", textDecoration: "none" }}
+        >
+          View all <ArrowRight size={12} />
+        </Link>
       </div>
-      <div className="flex flex-wrap gap-6">
+
+      {/* Grid */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
         {group.blogs.map((post) => (
           <BlogCard key={post._id} post={post} />
         ))}
       </div>
+
     </div>
   );
 }
 
-// ── Main Server Component ──
+// ── Main Export ───────────────────────────────────────────────────────────────
+
 export default function BlogListingSection({
   categories,
   initialGrouped,
 }: BlogListingSectionProps) {
   return (
-    <section className="w-full py-16 sm:py-20 px-4 sm:px-6 lg:px-10">
-      <div className="max-w-7xl mx-auto flex flex-col gap-12">
+    <section className="w-full py-8 sm:py-12 px-4 sm:px-6 lg:px-10 bg-white">
+      <div className="max-w-7xl mx-auto flex flex-col gap-10">
 
-        {/* Client component handles category filter + filtered results */}
         <BlogCategoryFilter categories={categories} />
 
-        {/* Server-rendered initial grouped blogs — Googlebot sees all these links */}
-        <div id="initial-blogs" className="flex flex-col gap-16">
+        <div id="initial-blogs" className="flex flex-col gap-12">
           {initialGrouped.length > 0 ? (
             initialGrouped.map((group) => (
               <CategorySection key={group.category._id} group={group} />
             ))
           ) : (
-            <p className="text-[#474967] text-base">No blogs found.</p>
+            <p className="text-[14px]" style={{ color: "#6B7280" }}>
+              No blogs found.
+            </p>
           )}
         </div>
 
