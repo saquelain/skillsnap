@@ -1,107 +1,233 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState, useRef } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
-const team1 = "/assets/team1.png";
-const team2 = "/assets/team2.png";
-const team3 = "/assets/team3.png";
-const team4 = "/assets/team4.png";
-const team5 = "/assets/team5.png";
+// ── Data ─────────────────────────────────────────────────────────────────────
 
 const team = [
   {
     name: "Pooja Yadav",
     role: "English Faculty",
+    experience: "5 years",
     desc: "A NET-qualified teacher with 5 years' experience, she helps students master English confidently on their first try.",
-    image: team1,
+    image: "/assets/team1.png",
+    color: "#7C3AED",
+    bg: "#F5F3FF",
+    subject: "English",
   },
   {
     name: "Manish Dudi",
     role: "Mathematics Expert",
-    desc: "With 5 years teaching, he blends humor and depth. His teaching helps students enjoy math and gain clarity.",
-    image: team2,
+    experience: "5 years",
+    desc: "With 5 years teaching, he blends humor and depth. His teaching helps students enjoy math and gain real clarity.",
+    image: "/assets/team2.png",
+    color: "#1A3A8F",
+    bg: "#EEF3FF",
+    subject: "Maths",
   },
   {
     name: "Krati Sahu",
     role: "Social Science Expert",
-    desc: "With over 8 years teaching IM+ students, she makes Social Science relatable and easy to understand.",
-    image: team3,
+    experience: "8 years",
+    desc: "With over 8 years teaching, she makes Social Science relatable and easy to understand for every student.",
+    image: "/assets/team3.png",
+    color: "#059669",
+    bg: "#ECFDF5",
+    subject: "Social Science",
   },
   {
     name: "Anand Kumar",
     role: "Coding Instructor",
+    experience: "5 years",
     desc: "With 5 years teaching, he makes coding simple and practical, focusing on logic and future tech skills.",
-    image: team4,
+    image: "/assets/team4.png",
+    color: "#EA580C",
+    bg: "#FFF7ED",
+    subject: "Coding",
   },
   {
     name: "Varsha Kumari",
-    role: "Science",
-    desc: "With 6 years of teaching experience, she simplifies science concepts and makes learning practical and engaging for students.",
-    image: team5,
+    role: "Science Faculty",
+    experience: "6 years",
+    desc: "With 6 years of experience, she simplifies science concepts and makes learning practical and engaging.",
+    image: "/assets/team5.png",
+    color: "#0891B2",
+    bg: "#ECFEFF",
+    subject: "Science",
   },
 ];
 
-export default function TeamSection() {
-  const [activeIndex, setActiveIndex] = useState<number | null>(0);
+// ── Component ─────────────────────────────────────────────────────────────────
 
-  const handleClick = (index: number | null) => {
-    setActiveIndex(index === activeIndex ? null : index);
+export default function TeamSection() {
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const scroll = (dir: "left" | "right") => {
+    const container = scrollRef.current;
+    if (!container) return;
+    const cardWidth = container.querySelector("div")?.offsetWidth ?? 300;
+    const gap = 20;
+    container.scrollBy({ left: dir === "right" ? cardWidth + gap : -(cardWidth + gap), behavior: "smooth" });
+
+    setActiveIndex((prev) =>
+      dir === "right"
+        ? Math.min(prev + 1, team.length - 1)
+        : Math.max(prev - 1, 0)
+    );
   };
 
   return (
-    <section className="bg-[#f5f5f7] py-14 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-10">
-      
-      {/* Header */}
-      <div className="max-w-4xl mx-auto text-center mb-10 sm:mb-14">
-        <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
-          Meet Our Super Learning Heroes
-        </h2>
-        <p className="text-gray-500 text-sm sm:text-base max-w-2xl mx-auto">
-          Education is a learning process, gaining knowledge and growing every day and being capable of excelling in the field wherever we go
-        </p>
-      </div>
+    <section className="w-full bg-[#F8F9FC] py-16 sm:py-20 px-4 sm:px-6 lg:px-10">
+      <div className="max-w-6xl mx-auto">
 
-      {/* Cards */}
-      <div className="max-w-7xl mx-auto">
-        <div className="flex gap-4 overflow-x-auto pb-4 scrollbar-hide px-2">
-          {team.map((item, index) => {
-            const isActive = index === activeIndex;
-            return (
+        {/* Header */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
+          <div>
+            <span className="inline-block text-xs sm:text-sm font-bold text-[#FF6B2C] uppercase tracking-widest mb-3">
+              Our Educators
+            </span>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#1C2333] leading-tight">
+              Meet Our Super Learning Heroes
+            </h2>
+            <p className="text-[#6B7280] text-sm sm:text-base mt-2 max-w-md">
+              Experienced educators who make every subject engaging, clear, and exam-ready.
+            </p>
+          </div>
+
+          {/* Arrow controls */}
+          <div className="flex gap-2 flex-shrink-0">
+            <button
+              onClick={() => scroll("left")}
+              disabled={activeIndex === 0}
+              className="w-10 h-10 rounded-full flex items-center justify-center transition-all border-none cursor-pointer"
+              style={{
+                background: activeIndex === 0 ? "#F3F4F6" : "white",
+                border: `1.5px solid ${activeIndex === 0 ? "#E8ECF4" : "#1A3A8F"}`,
+                color: activeIndex === 0 ? "#D1D5DB" : "#1A3A8F",
+                cursor: activeIndex === 0 ? "not-allowed" : "pointer",
+                boxShadow: activeIndex === 0 ? "none" : "0 2px 8px rgba(26,58,143,0.15)",
+              }}
+              aria-label="Previous"
+            >
+              <ChevronLeft size={18} />
+            </button>
+            <button
+              onClick={() => scroll("right")}
+              disabled={activeIndex === team.length - 1}
+              className="w-10 h-10 rounded-full flex items-center justify-center transition-all border-none cursor-pointer"
+              style={{
+                background: activeIndex === team.length - 1 ? "#F3F4F6" : "#1A3A8F",
+                border: `1.5px solid ${activeIndex === team.length - 1 ? "#E8ECF4" : "#1A3A8F"}`,
+                color: activeIndex === team.length - 1 ? "#D1D5DB" : "white",
+                cursor: activeIndex === team.length - 1 ? "not-allowed" : "pointer",
+                boxShadow: activeIndex === team.length - 1 ? "none" : "0 2px 8px rgba(26,58,143,0.25)",
+              }}
+              aria-label="Next"
+            >
+              <ChevronRight size={18} />
+            </button>
+          </div>
+        </div>
+
+        {/* Carousel */}
+        <div
+          ref={scrollRef}
+          className="flex gap-5 overflow-x-auto pb-4"
+          style={{ scrollbarWidth: "none", scrollSnapType: "x mandatory" }}
+        >
+          {team.map((member, i) => (
+            <div
+              key={i}
+              className="flex-shrink-0 rounded-2xl overflow-hidden flex flex-col group transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+              style={{
+                width: "260px",
+                background: "white",
+                border: "1px solid #E8ECF4",
+                scrollSnapAlign: "start",
+                boxShadow: "0 2px 12px rgba(0,0,0,0.05)",
+              }}
+            >
+              {/* Image area */}
               <div
-                key={index}
-                onClick={() => handleClick(index)}
-                className={`
-                  min-w-[240px] rounded-3xl p-4 cursor-pointer
-                  border transition-all duration-300 flex flex-col items-center text-center overflow-hidden
-                  ${isActive 
-                    ? "bg-blue-900 text-white border-blue-900 shadow-xl"
-                    : "bg-gray-100 text-gray-900 border-gray-200 hover:shadow-lg"
-                  }
-                `}
+                className="relative w-full flex items-end justify-center overflow-hidden"
+                style={{
+                  height: 240,
+                  background: member.bg,
+                }}
               >
-                {/* Image */}
-                <div className={`w-full rounded-3xl bg-white mb-4 flex items-center justify-center overflow-hidden h-[150px] transition-transform duration-300 ${isActive ? "scale-105" : "scale-100"}`}>
-                  <img
-                    src={item.image}
-                    alt={item.name}
-                    className={`object-contain transition-all duration-300 h-full`}
-                  />
+                <img
+                  src={member.image}
+                  alt={member.name}
+                  className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                />
+
+                {/* Subject pill */}
+                <div
+                  className="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-bold"
+                  style={{ background: member.color, color: "white" }}
+                >
+                  {member.subject}
+                </div>
+              </div>
+
+              {/* Content */}
+              <div className="p-5 flex flex-col gap-2 flex-1">
+                <div>
+                  <h3 className="text-[15px] font-bold text-[#1C2333] leading-tight">
+                    {member.name}
+                  </h3>
+                  <p className="text-[12.5px] font-semibold mt-0.5" style={{ color: member.color }}>
+                    {member.role}
+                  </p>
                 </div>
 
-                {/* Content */}
-                <h3 className={`text-base font-semibold mb-1 ${isActive ? "text-white" : "text-gray-900"}`}>
-                  {item.name}
-                </h3>
-                <p className={`text-xs mb-2 ${isActive ? "text-gray-200" : "text-gray-500"}`}>
-                  {item.role}
+                <p className="text-[12.5px] text-[#6B7280] leading-relaxed flex-1">
+                  {member.desc}
                 </p>
-                <p className={`text-xs leading-relaxed ${isActive ? "text-gray-200" : "text-gray-600"}`}>
-                  {item.desc}
-                </p>
+
+                {/* Experience badge */}
+                <div
+                  className="flex items-center gap-1.5 mt-1 pt-3"
+                  style={{ borderTop: "1px solid #F3F4F6" }}
+                >
+                  <div
+                    className="w-1.5 h-1.5 rounded-full flex-shrink-0"
+                    style={{ background: member.color }}
+                  />
+                  <span className="text-[11.5px] font-semibold text-[#6B7280]">
+                    {member.experience} of teaching experience
+                  </span>
+                </div>
               </div>
-            );
-          })}
+            </div>
+          ))}
         </div>
+
+        {/* Dot indicators */}
+        <div className="flex justify-center gap-2 mt-6">
+          {team.map((_, i) => (
+            <button
+              key={i}
+              onClick={() => {
+                const container = scrollRef.current;
+                if (!container) return;
+                const cardWidth = 260 + 20;
+                container.scrollTo({ left: i * cardWidth, behavior: "smooth" });
+                setActiveIndex(i);
+              }}
+              className="rounded-full border-none cursor-pointer transition-all duration-300"
+              style={{
+                width: i === activeIndex ? 24 : 8,
+                height: 8,
+                background: i === activeIndex ? "#1A3A8F" : "#D1D5DB",
+              }}
+              aria-label={`Go to ${team[i].name}`}
+            />
+          ))}
+        </div>
+
       </div>
     </section>
   );

@@ -1,112 +1,194 @@
-import React, { useState } from "react";
-import { FlaskConical } from "lucide-react";
+"use client";
+
+import {
+  BarChart2,
+  Lightbulb,
+  ShieldCheck,
+  Gamepad2,
+  HeadphonesIcon,
+  FileDown,
+  CheckCircle2,
+} from "lucide-react";
+
+// ── Data ─────────────────────────────────────────────────────────────────────
 
 const features = [
   {
+    icon: Lightbulb,
     title: "Immersive Skill-Building Sessions",
-    description:
-      "These sessions are designed to develop real-world competencies through hands-on practice and guided learning.",
+    desc: "Hands-on practice and guided learning that develop real-world competencies.",
+    color: "#D97706",
+    bg: "#FFFBEB",
   },
   {
+    icon: ShieldCheck,
     title: "Tailored Learning Experiences",
-    description:
-      "We deliver tailored learning experiences that adapt to individual strengths and learning needs.",
+    desc: "Adapts to individual strengths and learning needs — no one-size-fits-all.",
+    color: "#1A3A8F",
+    bg: "#EEF3FF",
   },
   {
-    title: "Consistent Smart Progress Insights for Parents",
-    description:
-      "Parents receive consistent, data driven insights to confidently track their child's academic progress.",
+    icon: BarChart2,
+    title: "Consistent Smart Progress Insights",
+    desc: "Data-driven reports so parents can confidently track their child's growth.",
+    color: "#059669",
+    bg: "#ECFDF5",
   },
   {
+    icon: Gamepad2,
     title: "Gamified Learning",
-    description:
-      "Our modern teaching approach blends visuals, quizzes, and gamified learning for better understanding.",
+    desc: "Visuals, quizzes and rewards blend together for better understanding and motivation.",
+    color: "#7C3AED",
+    bg: "#F5F3FF",
   },
   {
-    title: "24x7 Mentor Support",
-    description:
-      "Our mentors provide one-on-one support to ensure every learner stays on track with our modern Ed-Tech approach.",
+    icon: HeadphonesIcon,
+    title: "24×7 Mentor Support",
+    desc: "One-on-one support ensures every learner stays on track with our Ed-Tech approach.",
+    color: "#0891B2",
+    bg: "#ECFEFF",
   },
   {
-    title: "Downloadable Notes & Smart Revision Material",
-    description:
-      "Every concept is supported with structured notes and revision-ready resources, helping students revise efficiently and parents stay confident.",
+    icon: FileDown,
+    title: "Downloadable Notes & Revision Material",
+    desc: "Structured notes and revision-ready resources for every concept, anytime.",
+    color: "#DB2777",
+    bg: "#FDF2F8",
   },
 ];
 
-export default function SkillSnapSection() {
-  const [activeIndex, setActiveIndex] = useState<number | null>(0);
+const stats = [
+  { value: "50K+",  label: "Students Learning"  },
+  { value: "4.9★",  label: "Average Rating"      },
+  { value: "98%",   label: "Parent Satisfaction" },
+];
 
-  const handleClick = (index: number | null) => {
-    setActiveIndex(index === activeIndex ? null : index);
-  };
+// ── Component ─────────────────────────────────────────────────────────────────
 
+export default function WhyParents() {
   return (
-    <section className="bg-white w-full py-16 sm:py-20 px-4 sm:px-6 lg:px-10">
-      {/* Header */}
-      <div className="max-w-4xl mx-auto text-center mb-12 sm:mb-16">
-        <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold text-gray-900 mb-4">
-          Why Parents Trust SkillSnap?
-        </h2>
-        <p className="text-gray-500 text-sm sm:text-base">
-          We balance academic rigour with modern skills.
-        </p>
-      </div>
+    <section className="w-full bg-white py-16 sm:py-20 px-4 sm:px-6 lg:px-10">
+      <div className="max-w-6xl mx-auto">
 
-      {/* Cards */}
-      <div className="max-w-7xl mx-auto">
-        <div className="flex gap-5 overflow-x-auto lg:grid lg:grid-cols-3 scrollbar-hide">
-          {features.map((feature, index) => {
-            const isActive = index === activeIndex;
+        {/* Header */}
+        <div className="text-center mb-12 sm:mb-16">
+          <span className="inline-block text-xs sm:text-sm font-bold text-[#FF6B2C] uppercase tracking-widest mb-3">
+            For Parents
+          </span>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#1C2333] mb-3 leading-tight">
+            Why Parents Trust SkillSnap
+          </h2>
+          <p className="text-[#6B7280] text-sm sm:text-base max-w-md mx-auto">
+            We balance academic rigour with modern skills — and keep parents in the loop every step of the way.
+          </p>
+        </div>
 
-            return (
-              <div
-                key={index}
-                onClick={() => handleClick(index)}
-                className={`
-                  min-w-[260px] sm:min-w-[280px] lg:min-w-0
-                  rounded-3xl p-6 sm:p-7 cursor-pointer
-                  transition-all duration-300 border
-                  flex flex-col h-full min-h-[240px]
-                  ${
-                    isActive
-                      ? "bg-blue-900 text-white border-blue-900 shadow-xl"
-                      : "bg-gray-100 text-gray-900 border-gray-200 hover:shadow-md"
-                  }
-                `}
-              >
-                {/* Icon */}
-                <div className="mb-5">
+        {/* Two column layout */}
+        <div className="flex flex-col lg:flex-row gap-10 lg:gap-16 items-center">
+
+          {/* ── Left: Feature list ── */}
+          <div className="flex-1 w-full flex flex-col gap-4">
+            {features.map((f, i) => {
+              const Icon = f.icon;
+              return (
+                <div
+                  key={i}
+                  className="flex items-start gap-4 p-4 rounded-2xl transition-all duration-200 hover:shadow-md group"
+                  style={{
+                    background: "white",
+                    border: "1px solid #E8ECF4",
+                  }}
+                >
+                  {/* Icon */}
                   <div
-                    className={`w-14 h-14 flex items-center justify-center rounded-full ${
-                      isActive ? "bg-orange-400" : "bg-orange-500"
-                    }`}
+                    className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5 transition-transform duration-200 group-hover:scale-110"
+                    style={{ background: f.bg }}
                   >
-                    <FlaskConical className="text-white w-6 h-6" />
+                    <Icon size={17} style={{ color: f.color }} />
                   </div>
+
+                  {/* Text */}
+                  <div className="flex-1 min-w-0">
+                    <h3 className="text-[14px] sm:text-[15px] font-bold text-[#1C2333] mb-1 leading-tight">
+                      {f.title}
+                    </h3>
+                    <p className="text-[12.5px] sm:text-[13px] text-[#6B7280] leading-relaxed">
+                      {f.desc}
+                    </p>
+                  </div>
+
+                  {/* Check */}
+                  <CheckCircle2
+                    size={16}
+                    className="flex-shrink-0 mt-1 opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+                    style={{ color: f.color }}
+                  />
                 </div>
+              );
+            })}
+          </div>
 
-                {/* Content */}
-                <div className="flex flex-col flex-grow">
-                  <h3
-                    className={`font-semibold text-base sm:text-lg mb-2 ${
-                      isActive ? "text-white" : "text-gray-900"
-                    }`}
-                  >
-                    {feature.title}
-                  </h3>
+          {/* ── Right: Image + stats ── */}
+          <div className="w-full lg:w-[380px] xl:w-[420px] flex-shrink-0 flex flex-col gap-6">
 
-                  <p
-                    className={`text-sm leading-relaxed ${
-                      isActive ? "text-gray-200" : "text-gray-600"
-                    }`}
-                  >
-                    {feature.description}
+            {/* Image placeholder */}
+            <div
+              className="w-full rounded-3xl overflow-hidden relative"
+              style={{
+                aspectRatio: "4/5",
+                background: "linear-gradient(135deg, #EEF3FF 0%, #F5F3FF 100%)",
+                border: "1px solid #E8ECF4",
+              }}
+            >
+              {/* Replace with your actual image */}
+              {/* <img src="/assets/why-parents.jpg" alt="Parent and child learning" className="w-full h-full object-cover" /> */}
+
+              {/* Placeholder content */}
+              <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-8 text-center">
+                <div
+                  className="w-16 h-16 rounded-2xl flex items-center justify-center mb-2"
+                  style={{ background: "#EEF3FF" }}
+                >
+                  <ShieldCheck size={28} style={{ color: "#1A3A8F" }} />
+                </div>
+                <p className="text-[13px] font-semibold text-[#6B7280]">
+                  Parent + child image
+                </p>
+                <p className="text-[11px] text-[#9CA3AF]">
+                  Replace with /assets/why-parents.jpg
+                </p>
+              </div>
+
+              {/* Floating badge */}
+              <div
+                className="absolute top-4 right-4 px-3 py-2 rounded-xl shadow-lg"
+                style={{ background: "white", border: "1px solid #E8ECF4" }}
+              >
+                <p className="text-[11px] font-bold text-[#1A3A8F]">Trusted by</p>
+                <p className="text-[18px] font-extrabold text-[#1C2333] leading-tight">50K+</p>
+                <p className="text-[10px] text-[#6B7280]">Families</p>
+              </div>
+            </div>
+
+            {/* Stats row */}
+            <div
+              className="grid grid-cols-3 gap-3 p-4 rounded-2xl"
+              style={{ background: "#F8F9FC", border: "1px solid #E8ECF4" }}
+            >
+              {stats.map((s, i) => (
+                <div key={i} className="text-center">
+                  <p className="text-[18px] sm:text-[20px] font-extrabold text-[#1C2333] leading-tight">
+                    {s.value}
+                  </p>
+                  <p className="text-[11px] text-[#6B7280] mt-0.5 leading-tight">
+                    {s.label}
                   </p>
                 </div>
-              </div>
-            );
-          })}
+              ))}
+            </div>
+
+          </div>
+
         </div>
       </div>
     </section>

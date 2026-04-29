@@ -1,184 +1,263 @@
-'use client';
+"use client";
 
-import React, { useState } from 'react';
-import { Calculator, FlaskConical, BookOpen, Globe } from 'lucide-react';
+import { useState } from "react";
+import Link from "next/link";
+import {
+  Calculator,
+  FlaskConical,
+  Globe,
+  BookOpen,
+  ArrowRight,
+  FileText,
+  ClipboardList,
+  ScrollText,
+  BookMarked,
+} from "lucide-react";
 
-type Subject = {
-  class: number;
-  subject: string;
-  icon: React.ReactNode;
-  iconBg: string;
-  tag: string;
-  desc: string;
-};
-
-const mkIcon = (Icon: React.ElementType, bg: string, color: string) => ({
-  node: <Icon className={`w-5 h-5 ${color}`} />,
-  bg,
-});
-
-const subjectConfig = [
-  { subject: 'Mathematics', ...mkIcon(Calculator, 'bg-[#0c1e3d]', 'text-white'), tag: 'Core Subject' },
-  { subject: 'Science',     ...mkIcon(FlaskConical, 'bg-orange-500', 'text-white'), tag: 'Core Subject' },
-  { subject: 'English',     ...mkIcon(BookOpen, 'bg-purple-700', 'text-white'),  tag: 'Core Subject' },
-  { subject: 'Social Science', ...mkIcon(Globe, 'bg-teal-600', 'text-white'),   tag: 'Core Subject' },
-];
-
-const descs: Record<string, Record<number, string>> = {
-  Mathematics: {
-    6:  'Numbers, fractions, geometry, data handling — explained step by step.',
-    7:  'Integers, algebraic expressions, triangles, and data handling.',
-    8:  'Rational numbers, linear equations, mensuration, and factorisation.',
-    9:  'Number systems, polynomials, coordinate geometry, and statistics.',
-    10: 'Real numbers, polynomials, quadratics, trigonometry, and probability.',
-  },
-  Science: {
-    6:  'Food, living organisms, motion, light, and basic chemistry concepts.',
-    7:  'Nutrition, respiration, weather, soil, and physical & chemical changes.',
-    8:  'Crop production, microorganisms, force, friction, sound, and light.',
-    9:  'Matter, atoms, cells, motion, gravitation, work, and sound.',
-    10: 'Chemical reactions, life processes, electricity, light, and evolution.',
-  },
-  English: {
-    6:  'Grammar, comprehension, writing skills, and vocabulary building.',
-    7:  'Reading comprehension, creative writing, grammar and literature.',
-    8:  'Advanced grammar, essay writing, poetry appreciation and prose.',
-    9:  'Literature, writing formats, grammar in depth and reading skills.',
-    10: 'First Flight, Footprints, writing tasks, grammar for board exams.',
-  },
-  'Social Science': {
-    6:  'History, geography, civics — understanding the world around us.',
-    7:  'Medieval history, environment, democracy, and livelihoods.',
-    8:  'Modern history, industries, public facilities, and the constitution.',
-    9:  'French Revolution, India & contemporary world, economics and democracy.',
-    10: 'Nationalism, resources, democracy, money, and globalisation.',
-  },
-};
+// ── Data ─────────────────────────────────────────────────────────────────────
 
 const classes = [6, 7, 8, 9, 10];
 
-const subjects: Subject[] = classes.flatMap((cls) =>
-  subjectConfig.map(({ subject, node, bg, tag }) => ({
-    class: cls,
-    subject,
-    icon: node,
-    iconBg: bg,
-    tag,
-    desc: descs[subject][cls],
-  }))
-);
+type Resource = {
+  label: string;
+  slug: string;
+  icon: React.ElementType;
+  href: (cls: number) => string;
+};
 
-const INITIAL_SHOW = 8;
+const resources: Resource[] = [
+  { label: "NCERT Solutions", slug: "ncert-solutions", icon: BookMarked,   href: (c) => `/ncert-solutions/class-${c}` },
+  { label: "Notes",           slug: "notes",           icon: FileText,     href: (c) => `/cbse-board/class-${c}-notes` },
+  { label: "MCQs",            slug: "mcqs",            icon: ClipboardList, href: (c) => `/mcqs/class-${c}`            },
+  { label: "Sample Papers",   slug: "sample-papers",   icon: ScrollText,   href: (c) => `/cbse-board/class-${c}-sample-papers` },
+];
+
+type Subject = {
+  label: string;
+  slug: string;
+  icon: React.ElementType;
+  iconBg: string;
+  iconColor: string;
+  desc: Record<number, string>;
+};
+
+const subjects: Subject[] = [
+  {
+    label: "Mathematics",
+    slug: "maths",
+    icon: Calculator,
+    iconBg: "#EEF3FF",
+    iconColor: "#1A3A8F",
+    desc: {
+      6:  "Numbers, fractions, geometry & data handling.",
+      7:  "Integers, algebraic expressions & triangles.",
+      8:  "Rational numbers, linear equations & mensuration.",
+      9:  "Number systems, polynomials & coordinate geometry.",
+      10: "Real numbers, quadratics, trigonometry & probability.",
+    },
+  },
+  {
+    label: "Science",
+    slug: "science",
+    icon: FlaskConical,
+    iconBg: "#FFF7ED",
+    iconColor: "#EA580C",
+    desc: {
+      6:  "Food, living organisms, motion, light & basic chemistry.",
+      7:  "Nutrition, respiration, weather, soil & physical changes.",
+      8:  "Crop production, microorganisms, force & sound.",
+      9:  "Matter, atoms, cells, motion, gravitation & sound.",
+      10: "Chemical reactions, life processes, electricity & light.",
+    },
+  },
+  {
+    label: "Social Science",
+    slug: "social-science",
+    icon: Globe,
+    iconBg: "#ECFDF5",
+    iconColor: "#059669",
+    desc: {
+      6:  "History, geography & civics — understanding the world.",
+      7:  "Medieval history, environment & democracy.",
+      8:  "Modern history, industries & the constitution.",
+      9:  "French Revolution, India & the contemporary world.",
+      10: "Nationalism, resources, democracy & globalisation.",
+    },
+  },
+  {
+    label: "English",
+    slug: "english",
+    icon: BookOpen,
+    iconBg: "#F5F3FF",
+    iconColor: "#7C3AED",
+    desc: {
+      6:  "Grammar, comprehension, writing & vocabulary.",
+      7:  "Reading comprehension, creative writing & grammar.",
+      8:  "Advanced grammar, essay writing & poetry.",
+      9:  "Literature, writing formats & grammar in depth.",
+      10: "First Flight, Footprints, writing & board grammar.",
+    },
+  },
+];
+
+// ── Component ─────────────────────────────────────────────────────────────────
 
 export default function BrowseCourses() {
-  const [activeClass, setActiveClass] = useState<number | 'all'>('all');
-  const [showAll, setShowAll] = useState(false);
-
-  const filtered =
-    activeClass === 'all' ? subjects : subjects.filter((s) => s.class === activeClass);
-
-  const displayed =
-    activeClass === 'all' && !showAll ? filtered.slice(0, INITIAL_SHOW) : filtered;
-
-  const handleClassChange = (cls: number | 'all') => {
-    setActiveClass(cls);
-    setShowAll(false);
-  };
+  const [activeClass, setActiveClass] = useState(6);
 
   return (
-    <section className="bg-[#f5f5f7] w-full py-14 sm:py-20 px-4 sm:px-6 lg:px-10">
-      <div className="max-w-7xl mx-auto">
+    <section className="w-full bg-white py-16 sm:py-20 px-4 sm:px-6 lg:px-10">
+      <div className="max-w-6xl mx-auto">
 
         {/* Header */}
-        <div className="mb-10 sm:mb-12">
-          <span className="inline-block text-xs sm:text-sm font-semibold text-orange-500 uppercase tracking-widest mb-3">
-            Free Study Material
-          </span>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-3">
-            Browse Courses by Class
-          </h2>
-          <p className="text-gray-500 text-sm sm:text-base max-w-xl">
-            Explore free study content for Class 6 to 10 — no sign-up needed. Pick your class and start learning today.
-          </p>
-        </div>
-
-        {/* Filter Pills */}
-        <div className="flex flex-wrap gap-2 sm:gap-3 mb-8 sm:mb-10">
-          <button
-            onClick={() => handleClassChange('all')}
-            className={`px-4 sm:px-5 py-1.5 sm:py-2 rounded-full text-sm font-semibold border transition-all duration-200 ${
-              activeClass === 'all'
-                ? 'bg-[#0c1e3d] text-white border-[#0c1e3d] shadow-sm'
-                : 'bg-white text-gray-600 border-gray-200 hover:border-[#0c1e3d] hover:text-[#0c1e3d]'
-            }`}
-          >
-            All Grades
-          </button>
-          {classes.map((cls) => (
-            <button
-              key={cls}
-              onClick={() => handleClassChange(cls)}
-              className={`px-4 sm:px-5 py-1.5 sm:py-2 rounded-full text-sm font-semibold border transition-all duration-200 ${
-                activeClass === cls
-                  ? 'bg-[#0c1e3d] text-white border-[#0c1e3d] shadow-sm'
-                  : 'bg-white text-gray-600 border-gray-200 hover:border-[#0c1e3d] hover:text-[#0c1e3d]'
-              }`}
-            >
-              Class {cls}
-            </button>
-          ))}
-        </div>
-
-        {/* Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
-          {displayed.map((item, i) => (
-            <div
-              key={`${item.class}-${item.subject}-${i}`}
-              className="bg-white border border-gray-200 rounded-2xl p-5 sm:p-6 flex flex-col gap-4 hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
-            >
-              {/* Top row: icon + class badge */}
-              <div className="flex items-center justify-between">
-                <div className={`w-10 h-10 flex items-center justify-center rounded-xl ${item.iconBg}`}>
-                  {item.icon}
-                </div>
-                <span className="text-xs font-semibold bg-gray-100 text-gray-500 px-2.5 py-1 rounded-full">
-                  Class {item.class}
-                </span>
-              </div>
-
-              {/* Subject & Desc */}
-              <div>
-                <h3 className="text-base font-bold text-gray-900 mb-1">{item.subject}</h3>
-                <p className="text-gray-500 text-xs sm:text-sm leading-relaxed">{item.desc}</p>
-              </div>
-
-              {/* CTA */}
-                <span className="mt-auto inline-flex items-center gap-1 text-sm font-semibold text-orange-500">
-                Start Learning
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-                </svg>
-              </span>
-            </div>
-          ))}
-        </div>
-
-        {/* Show More — only in All Grades view */}
-        {activeClass === 'all' && !showAll && (
-          <div className="mt-10 flex justify-center">
-            <button
-              onClick={() => setShowAll(true)}
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-gray-300 text-gray-600 text-sm font-semibold hover:border-[#0c1e3d] hover:text-[#0c1e3d] transition-colors duration-200"
-            >
-              Show More
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
-              </svg>
-            </button>
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
+          <div>
+            <span className="inline-block text-xs sm:text-sm font-bold text-[#FF6B2C] uppercase tracking-widest mb-3">
+              Free Study Material
+            </span>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#1C2333] leading-tight">
+              Browse by Class
+            </h2>
+            <p className="text-[#6B7280] text-sm sm:text-base mt-2 max-w-md">
+              Free NCERT solutions, notes, MCQs & sample papers — no sign-up needed.
+            </p>
           </div>
-        )}
+
+          {/* Class filter pills */}
+          <div className="flex gap-2 flex-wrap">
+            {classes.map((cls) => (
+              <button
+                key={cls}
+                onClick={() => setActiveClass(cls)}
+                className="px-4 py-2 rounded-full text-[13px] font-semibold border transition-all duration-200 cursor-pointer"
+                style={{
+                  background:   activeClass === cls ? "#1A3A8F" : "white",
+                  color:        activeClass === cls ? "white"   : "#6B7280",
+                  borderColor:  activeClass === cls ? "#1A3A8F" : "#E8ECF4",
+                  boxShadow:    activeClass === cls ? "0 2px 8px rgba(26,58,143,0.25)" : "none",
+                }}
+              >
+                Class {cls}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Resource type tabs */}
+        <div
+          className="flex gap-2 mb-8 pb-1 overflow-x-auto"
+          style={{ scrollbarWidth: "none" }}
+        >
+          {resources.map((r) => {
+            const Icon = r.icon;
+            return (
+              <Link
+                key={r.slug}
+                href={r.href(activeClass)}
+                className="flex items-center gap-2 px-4 py-2 rounded-xl text-[13px] font-semibold whitespace-nowrap transition-all hover:-translate-y-0.5"
+                style={{
+                  background: "#F8F9FC",
+                  color: "#374151",
+                  border: "1px solid #E8ECF4",
+                  textDecoration: "none",
+                }}
+              >
+                <Icon size={13} style={{ color: "#6B7280" }} />
+                {r.label}
+                <ArrowRight size={11} style={{ color: "#9CA3AF" }} />
+              </Link>
+            );
+          })}
+        </div>
+
+        {/* Subject cards grid */}
+        <div
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
+          key={activeClass}
+          style={{ animation: "ssCardsIn 0.2s ease" }}
+        >
+          {subjects.map((subject) => {
+            const Icon = subject.icon;
+            return (
+              <Link
+                key={subject.slug}
+                href={`/ncert-solutions/class-${activeClass}-${subject.slug}`}
+                className="group flex flex-col gap-4 p-5 rounded-2xl border transition-all duration-250 hover:-translate-y-1 hover:shadow-lg"
+                style={{
+                  background:   "white",
+                  borderColor:  "#E8ECF4",
+                  textDecoration: "none",
+                }}
+              >
+                {/* Top row */}
+                <div className="flex items-center justify-between">
+                  <div
+                    className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 transition-transform duration-200 group-hover:scale-110"
+                    style={{ background: subject.iconBg }}
+                  >
+                    <Icon size={18} style={{ color: subject.iconColor }} />
+                  </div>
+                  <span
+                    className="text-[11px] font-bold px-2.5 py-1 rounded-full"
+                    style={{ background: "#F0FDF4", color: "#16A34A" }}
+                  >
+                    FREE
+                  </span>
+                </div>
+
+                {/* Subject + class */}
+                <div>
+                  <p className="text-[15px] font-bold text-[#1C2333] mb-0.5">
+                    {subject.label}
+                  </p>
+                  <p className="text-[11.5px] font-medium text-[#9CA3AF]">
+                    Class {activeClass}
+                  </p>
+                </div>
+
+                {/* Desc */}
+                <p className="text-[12.5px] text-[#6B7280] leading-relaxed flex-1">
+                  {subject.desc[activeClass]}
+                </p>
+
+                {/* CTA */}
+                <div
+                  className="flex items-center gap-1.5 text-[13px] font-semibold transition-colors duration-200 group-hover:gap-2.5"
+                  style={{ color: subject.iconColor }}
+                >
+                  Start Learning
+                  <ArrowRight size={13} />
+                </div>
+              </Link>
+            );
+          })}
+        </div>
+
+        {/* Bottom CTA */}
+        <div className="mt-10 flex justify-center">
+          <Link
+            href="/ncert-solutions"
+            className="flex items-center gap-2 px-6 py-3 rounded-xl text-[14px] font-semibold transition-all hover:-translate-y-0.5 hover:shadow-md"
+            style={{
+              background: "#1A3A8F",
+              color: "white",
+              textDecoration: "none",
+              boxShadow: "0 2px 10px rgba(26,58,143,0.25)",
+            }}
+          >
+            View All Free Resources
+            <ArrowRight size={15} />
+          </Link>
+        </div>
 
       </div>
+
+      <style>{`
+        @keyframes ssCardsIn {
+          from { opacity: 0; transform: translateY(6px); }
+          to   { opacity: 1; transform: translateY(0);   }
+        }
+      `}</style>
     </section>
   );
 }

@@ -95,7 +95,7 @@ export default function SkillsnapLanding() {
       <WhyChooseUs />
       <FAQSection />
       <TeamSection />
-      <FounderSection />
+      {/* <FounderSection /> */}
       <ContactSection />
       <Footer />
 
