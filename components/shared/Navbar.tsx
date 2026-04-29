@@ -406,9 +406,15 @@ function MobileAccordion({ label, children }: { label: string; children: React.R
 interface NavbarProps {
   activePage?: string;
   showEnrollButton?: boolean;
+  showMobileMenu?: boolean;
+  customCta?: {
+    type: string;
+    text: string;
+    href: string;
+  };
 }
 
-export default function Navbar({ activePage, showEnrollButton }: NavbarProps) {
+export default function Navbar({ activePage, showEnrollButton, showMobileMenu, customCta }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
