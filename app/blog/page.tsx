@@ -21,7 +21,7 @@ export default async function BlogPage() {
       <div className="w-full px-4 sm:px-6 lg:px-10 py-6">
         <div className="max-w-7xl mx-auto">
           <img
-            src="/promo.webp"
+            src="/promo.jpeg"
             alt="SkillSnap – Enroll Now"
             className="w-full h-[120px] sm:h-[160px] object-cover rounded-2xl"
           />
