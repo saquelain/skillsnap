@@ -179,13 +179,13 @@ export default function BrowseCourses() {
           {subjects.map((subject) => {
             const Icon = subject.icon;
             return (
-              <Link
+              <span
                 key={subject.slug}
-                href={`/ncert-solutions/class-${activeClass}-${subject.slug}`}
+                // href={`/ncert-solutions/class-${activeClass}-${subject.slug}`}
                 className="group flex flex-col gap-4 p-5 rounded-2xl border transition-all duration-250 hover:-translate-y-1 hover:shadow-lg"
                 style={{
-                  background:   "white",
-                  borderColor:  "#E8ECF4",
+                  background:   "linear-gradient(135deg, #0B1F4B 0%, #1A3A8F 100%)",
+                  borderColor:  "rgba(255,255,255,0.08)",
                   textDecoration: "none",
                 }}
               >
@@ -199,7 +199,7 @@ export default function BrowseCourses() {
                   </div>
                   <span
                     className="text-[11px] font-bold px-2.5 py-1 rounded-full"
-                    style={{ background: "#F0FDF4", color: "#16A34A" }}
+                    style={{ background: "rgba(255,255,255,0.08)", color: "rgba(255,255,255,0.5)" }}
                   >
                     FREE
                   </span>
@@ -207,7 +207,7 @@ export default function BrowseCourses() {
 
                 {/* Subject + class */}
                 <div>
-                  <p className="text-[15px] font-bold text-[#1C2333] mb-0.5">
+                  <p className="text-[15px] font-bold text-white mb-0.5">
                     {subject.label}
                   </p>
                   <p className="text-[11.5px] font-medium text-[#9CA3AF]">
@@ -216,19 +216,19 @@ export default function BrowseCourses() {
                 </div>
 
                 {/* Desc */}
-                <p className="text-[12.5px] text-[#6B7280] leading-relaxed flex-1">
+                <p className="text-[12.5px] text-[rgba(255,255,255,0.55)] leading-relaxed flex-1">
                   {subject.desc[activeClass]}
                 </p>
 
                 {/* CTA */}
                 <div
                   className="flex items-center gap-1.5 text-[13px] font-semibold transition-colors duration-200 group-hover:gap-2.5"
-                  style={{ color: subject.iconColor }}
+                  style={{ color: 'white' }}
                 >
                   Start Learning
                   <ArrowRight size={13} />
                 </div>
-              </Link>
+              </span>
             );
           })}
         </div>
