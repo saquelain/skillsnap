@@ -68,8 +68,12 @@ const PLACEHOLDER_TEXTS  = [
 ];
 
 // ── Main Component ───────────────────────────────────────────────────────────
+interface HeroSectionProps {
+  bannerImage?: string;
+  hideFeatureCard?: boolean;
+}
 
-export default function HeroSection() {
+export default function HeroSection({ bannerImage, hideFeatureCard }: HeroSectionProps) {
   const [current, setCurrent] = useState(0);
   const [imageErrors, setImageErrors] = useState<boolean[]>(slides.map(() => false));
 
