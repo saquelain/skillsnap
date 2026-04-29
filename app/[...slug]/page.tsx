@@ -74,7 +74,7 @@ export default async function ResourcePageDetail({
   const rootLabel = page.section === 'mcqs' ? 'MCQs'
     : page.section === 'cbse' ? 'CBSE Board'
     : page.section === 'ncert' ? 'NCERT Solutions'
-    : rootSlug.replace(/-/g, ' ');
+    : rootSlug.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
 
   return (
     <>
@@ -99,24 +99,17 @@ export default async function ResourcePageDetail({
             {/* Breadcrumb */}
             <nav className="flex items-center gap-2 text-sm text-[#666885] flex-wrap">
               {/* Root section — clickable only if we're on a child page */}
-              {slugParts.length > 1 ? (
                 <a
                   href={rootHref}
                   className="hover:text-[#042F87] transition-colors capitalize"
                 >
                   {rootLabel}
                 </a>
-              ) : (
-                <span className="text-[#262626] capitalize">{rootLabel}</span>
-              )}
 
-              {/* Current page title — only shown on child pages, always plain text */}
-              {slugParts.length > 1 && (
                 <>
                   <span>»</span>
                   <span className="text-[#262626]">{page.title}</span>
                 </>
-              )}
             </nav>
 
             {/* Title */}
