@@ -6,7 +6,7 @@ import BlogPostContent from "@/components/blog/BlogPostContent";
 import BlogPostSidebar from "@/components/blog/BlogPostSidebar";
 import { getBlogBySlug, getBlogs } from "@/lib/api";
 import Link from "next/link";
-import { User, Calendar } from "lucide-react";
+import { User, Calendar, Clock, ChevronRight } from "lucide-react";
 import FAQSection from "@/components/shared/FAQSection";
 import { extractToc, injectHeadingIds } from "@/lib/toc";
 import BlogTableOfContents from "@/components/blog/BlogTableOfContents";
@@ -76,31 +76,21 @@ export default async function BlogDetailPage({
   const titlePreview =
     blog.title.length > 55 ? blog.title.slice(0, 55) + "…" : blog.title;
 
-  // Related posts — title + slug only, max 6
   let relatedPosts = (blog.relatedPosts || [])
     .slice(0, 6)
-    .map((post: any) => ({
-      slug: post.slug,
-      title: post.title,
-    }));
+    .map((post: any) => ({ slug: post.slug, title: post.title }));
 
-  // If no related posts set, fall back to recent blogs
   if (relatedPosts.length === 0) {
-  try {
-    const recent = await getBlogs({ 
-      limit: 7,
-      category: categorySlug,
-    });
-    
-    relatedPosts = recent.blogs
-      .filter((p: any) => p.slug !== slug)
-      .slice(0, 6)
-      .map((p: any) => ({ slug: p.slug, title: p.title }));
-      
-  } catch (e) {
-    console.error('Fallback fetch error:', e);
+    try {
+      const recent = await getBlogs({ limit: 7, category: categorySlug });
+      relatedPosts = recent.blogs
+        .filter((p: any) => p.slug !== slug)
+        .slice(0, 6)
+        .map((p: any) => ({ slug: p.slug, title: p.title }));
+    } catch (e) {
+      console.error("Fallback fetch error:", e);
+    }
   }
-}
 
   const faqsTitle = blog.faqsTitle || "Frequently asked questions";
   const faqs = (blog.faqs ?? []).map((f: any) => ({
@@ -108,15 +98,9 @@ export default async function BlogDetailPage({
     answer: f.answer,
   }));
 
-  // Append FAQs to TOC if blog has faqs
   if (faqs.length > 0) {
-    toc.push({
-      id: "faq-section",
-      text: faqsTitle,
-      level: 2,
-    });
+    toc.push({ id: "faq-section", text: faqsTitle, level: 2 });
   }
-
 
   return (
     <>
@@ -135,58 +119,118 @@ export default async function BlogDetailPage({
         faqs={faqs}
       />
 
-      <section className="w-full py-10 sm:py-14 px-4 sm:px-6 lg:px-10 bg-white">
-        <div className="max-w-7xl mx-auto flex flex-col lg:flex-row gap-12 lg:gap-16 items-start">
+      <section className="w-full bg-white py-8 sm:py-12 px-4 sm:px-6 lg:px-10">
+        <div className="max-w-7xl mx-auto flex flex-row gap-8 lg:gap-10 items-start">
 
-          {/* ── TOC - Left ── */}
+          {/* TOC — Left, hidden below xl */}
           <BlogTableOfContents items={toc} />
 
-          {/* ── Main Content ── */}
-          <div className="flex-1 min-w-0 flex flex-col gap-6">
+          {/* Main content */}
+          <div className="flex-1 min-w-0 flex flex-col gap-5">
 
             {/* Breadcrumb */}
-            <nav className="flex items-center gap-2 text-sm text-[#666885] flex-wrap">
-              <Link href="/blog" className="hover:text-[#042F87] transition-colors">
+            <nav
+              className="flex items-center gap-1.5 flex-wrap"
+              style={{ fontSize: 12.5, color: "#9CA3AF" }}
+            >
+              <Link
+                href="/blog"
+                className="hover:text-[#1A3A8F] transition-colors"
+                style={{ textDecoration: "none", color: "#9CA3AF" }}
+              >
                 Blog
               </Link>
-              <span>»</span>
-              <span className="text-[#262626] line-clamp-1">{titlePreview}</span>
+              <ChevronRight size={11} />
+              {categoryName && (
+                <>
+                  <Link
+                    href={`/blog?category=${categorySlug}`}
+                    className="hover:text-[#1A3A8F] transition-colors"
+                    style={{ textDecoration: "none", color: "#9CA3AF" }}
+                  >
+                    {categoryName}
+                  </Link>
+                  <ChevronRight size={11} />
+                </>
+              )}
+              <span className="line-clamp-1" style={{ color: "#6B7280" }}>
+                {titlePreview}
+              </span>
             </nav>
 
             {/* Title */}
-            <h1 className="text-[#042F87] text-3xl sm:text-4xl font-bold leading-tight">
+            <h1
+              className="text-[22px] sm:text-[26px] md:text-[30px] font-bold leading-tight"
+              style={{ color: "#1C2333" }}
+            >
               {blog.title}
             </h1>
 
-            {/* Author + Date */}
-            <div className="flex flex-wrap items-center gap-5 text-sm text-[#474967]">
-              <div className="flex items-center gap-2">
-                <User className="h-4 w-4 text-[#474967]" />
-                <span>{blog.createdBy?.name ?? "SkillSnap Team"}</span>
+            {/* Meta */}
+            <div
+              className="flex flex-wrap items-center gap-3 pb-4"
+              style={{ borderBottom: "1px solid #F3F4F6" }}
+            >
+              <div
+                className="flex items-center gap-1.5"
+                style={{ fontSize: 13, color: "#6B7280" }}
+              >
+                <User size={13} style={{ color: "#9CA3AF" }} />
+                {blog.createdBy?.name ?? "SkillSnap Team"}
               </div>
-              <div className="flex items-center gap-2">
-                <Calendar className="h-4 w-4 text-[#474967]" />
-                <span>Updated on: {publishedDate}</span>
-              </div>
+
+              {publishedDate && (
+                <div
+                  className="flex items-center gap-1.5"
+                  style={{ fontSize: 13, color: "#6B7280" }}
+                >
+                  <Calendar size={13} style={{ color: "#9CA3AF" }} />
+                  Updated: {publishedDate}
+                </div>
+              )}
+
+              {blog.readTime && (
+                <div
+                  className="flex items-center gap-1.5"
+                  style={{ fontSize: 13, color: "#6B7280" }}
+                >
+                  <Clock size={13} style={{ color: "#9CA3AF" }} />
+                  {blog.readTime}
+                </div>
+              )}
+
+              {categoryName && (
+                <Link
+                  href={`/blog?category=${categorySlug}`}
+                  className="transition-colors"
+                  style={{
+                    fontSize: 11,
+                    fontWeight: 600,
+                    padding: "2px 10px",
+                    borderRadius: 100,
+                    background: "#EEF3FF",
+                    color: "#1A3A8F",
+                    textDecoration: "none",
+                  }}
+                >
+                  {categoryName}
+                </Link>
+              )}
             </div>
 
-            {/* Divider */}
-            <hr className="border-[#E2E0E5]" />
-
-            {/* Blog Content */}
-            <BlogPostContent
-              title={blog.title}
-              content={contentWithIds}
-            />
+            {/* Blog content */}
+            <BlogPostContent title={blog.title} content={contentWithIds} />
           </div>
 
-          {/* ── Sidebar ── */}
+          {/* Sidebar — Right */}
           <BlogPostSidebar relatedPosts={relatedPosts} />
         </div>
       </section>
-      
+
       <div id="faq-section">
-        {faqs.length > 0 && <FAQSection hideImage faqs={faqs} title={faqsTitle} />}
+        {faqs.length > 0 && (
+          <FAQSection hideImage faqs={faqs} title={faqsTitle} />
+        )}
       </div>
 
       <Footer />

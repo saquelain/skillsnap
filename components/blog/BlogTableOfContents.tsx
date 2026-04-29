@@ -29,27 +29,43 @@ export default function BlogTableOfContents({ items }: { items: TocItem[] }) {
   if (items.length === 0) return null;
 
   return (
-    <aside className="hidden xl:block w-56 flex-shrink-0 sticky top-24 self-start max-h-[calc(100vh-8rem)] overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
-      <p className="text-xs font-semibold text-slate-400 uppercase tracking-widest mb-3">
-        Table of Content
+    <aside
+      className="hidden xl:block flex-shrink-0 sticky self-start overflow-y-auto"
+      style={{
+        width: 168,
+        top: "6rem",
+        maxHeight: "calc(100vh - 8rem)",
+        scrollbarWidth: "none",
+        msOverflowStyle: "none",
+      }}
+    >
+      <p
+        className="uppercase tracking-widest mb-3 font-semibold"
+        style={{ fontSize: 10, color: "#9CA3AF" }}
+      >
+        Table of Contents
       </p>
-      <nav className="flex flex-col gap-1">
-        {items.map((item) => (
-          <a
-            key={item.id}
-            href={`#${item.id}`}
-            className={`
-              text-sm leading-snug py-1 border-l-2 transition-colors
-              ${item.level === 3 ? "pl-4" : "pl-3"}
-              ${activeId === item.id
-                ? "border-[#FE6006] text-[#FE6006] font-medium"
-                : "border-transparent text-[#474967] hover:text-[#042F87] hover:border-[#042F87]"
-              }
-            `}
-          >
-            {item.text}
-          </a>
-        ))}
+      <nav className="flex flex-col gap-0.5">
+        {items.map((item) => {
+          const isActive = activeId === item.id;
+          return (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              className="leading-snug py-1 border-l-2 transition-colors duration-150"
+              style={{
+                fontSize: 11.5,
+                paddingLeft: item.level === 3 ? 14 : 8,
+                borderLeftColor: isActive ? "#FF6B2C" : "transparent",
+                color: isActive ? "#FF6B2C" : "#6B7280",
+                fontWeight: isActive ? 600 : 400,
+                textDecoration: "none",
+              }}
+            >
+              {item.text}
+            </a>
+          );
+        })}
       </nav>
     </aside>
   );
