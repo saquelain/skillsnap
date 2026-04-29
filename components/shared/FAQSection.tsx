@@ -44,6 +44,7 @@ interface FAQSectionProps {
   faqs?: FaqItem[];
   title?: string;
   subtitle?: string;
+  hideImage?: boolean;
 }
 
 // ── Component ─────────────────────────────────────────────────────────────────
@@ -52,6 +53,7 @@ export default function FAQSection({
   faqs = DEFAULT_FAQS,
   title = "Frequently Asked Questions",
   subtitle = "Everything parents and students want to know before getting started.",
+  hideImage,
 }: FAQSectionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
