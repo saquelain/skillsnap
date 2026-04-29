@@ -403,8 +403,12 @@ function MobileAccordion({ label, children }: { label: string; children: React.R
 }
 
 // ── Main Navbar ─────────────────────────────────────────────────────────────
+interface NavbarProps {
+  activePage?: string;
+  showEnrollButton?: boolean;
+}
 
-export default function Navbar() {
+export default function Navbar({ activePage, showEnrollButton }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
