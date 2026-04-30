@@ -61,7 +61,7 @@ export default function FAQSection({
 
   return (
     <section className="w-full bg-white py-16 sm:py-20 px-4 sm:px-6 lg:px-10">
-      <div className="max-w-3xl mx-auto">
+      <div className="max-w-6xl mx-auto">
 
         {/* Header */}
         <div className="text-center mb-10 sm:mb-14">
