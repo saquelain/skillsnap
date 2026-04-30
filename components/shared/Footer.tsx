@@ -93,7 +93,7 @@ const companyLinks = [
   { label: "Child Safety",  href: "/child-safety"},
   { label: "Why SkillSnap", href: "/whyskillsnap"},
   { label: "Careers",       href: "/careers"     },
-  { label: "Our Culture",   href: "/ourculture"  },
+  { label: "Our Culture",   href: "/our-culture"  },
 ];
 
 const subjectLinks = [

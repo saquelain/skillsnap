@@ -87,7 +87,7 @@ const courseItems = [
 const moreItems = [
   { label: "About Us",       href: "/about"      },
   { label: "FAQ's",          href: "/faqs"       },
-  { label: "Our Culture",    href: "/ourculture" },
+  { label: "Our Culture",    href: "/our-culture" },
   { label: "Careers",        href: "/careers"    },
   { label: "Student Corner", href: "/students"   },
   { label: "Parent Corner",  href: "/parents"    },

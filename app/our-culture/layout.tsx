@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "OurCulture | SkillSnap Learning",
+  title: "Our Culture | SkillSnap Learning",
   description: "Tips, guides and insights for students and parents.",
 };
 
