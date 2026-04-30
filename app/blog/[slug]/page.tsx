@@ -141,18 +141,6 @@ export default async function BlogDetailPage({
                 Blog
               </Link>
               <ChevronRight size={11} />
-              {categoryName && (
-                <>
-                  <Link
-                    href={`/blog?category=${categorySlug}`}
-                    className="hover:text-[#1A3A8F] transition-colors"
-                    style={{ textDecoration: "none", color: "#9CA3AF" }}
-                  >
-                    {categoryName}
-                  </Link>
-                  <ChevronRight size={11} />
-                </>
-              )}
               <span className="line-clamp-1" style={{ color: "#6B7280" }}>
                 {titlePreview}
               </span>
