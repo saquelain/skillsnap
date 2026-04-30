@@ -101,7 +101,7 @@ const subjectLinks = [
   { label: "Maths",          href: "/maths"          },
   { label: "Science",        href: "/science"        },
   { label: "Social Science", href: "/social-science" },
-  { label: "Coding",         href: "/codingcourse"   },
+  { label: "Coding",         href: "/coding-course"   },
 ];
 
 const resourceLinks = [
