@@ -99,8 +99,11 @@ const companyLinks = [
 const subjectLinks = [
   { label: "English",        href: "/english"        },
   { label: "Maths",          href: "/maths"          },
-  { label: "Science",        href: "/science"        },
-  { label: "Social Science", href: "/social-science" },
+  { label: "Physics",          href: "/physics"          },
+  { label: "Chemistry",          href: "/chemistry"          },
+  { label: "Biology",          href: "/biology"          },
+  // { label: "Science",        href: "/science"        },
+  // { label: "Social Science", href: "/social-science" },
   { label: "Coding",         href: "/coding-course"   },
 ];
 
@@ -110,8 +113,8 @@ const resourceLinks = [
   { label: "MCQs",            href: "/mcqs"           },
   { label: "Worksheets",      href: "/worksheet"      },
   { label: "FAQ's",           href: "/faqs"           },
-  { label: "Student Corner",  href: "/students"       },
-  { label: "Parent Corner",   href: "/parents"        },
+  // { label: "Student Corner",  href: "/students"       },
+  // { label: "Parent Corner",   href: "/parents"        },
 ];
 
 // ── Reusable link column ──────────────────────────────────────────────────────
