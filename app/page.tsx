@@ -15,6 +15,7 @@ import ContactSection from '@/components/shared/ContactSection';
 import Footer from '@/components/shared/Footer';
 import { SoftwareApplicationSchema, FAQSchema } from '@/components/shared/StructuredData';
 import { OrganizationSchema, WebsiteSchema } from '@/components/shared/StructuredData';
+import HomeInfoSection from '@/components/home/HomeInfoSection';
 
 
 
@@ -96,7 +97,8 @@ export default function SkillsnapLanding() {
       <FAQSection />
       <TeamSection />
       {/* <FounderSection /> */}
-      <ContactSection />
+      {/* <ContactSection /> */}
+      <HomeInfoSection />
       <Footer />
 
     </div>
