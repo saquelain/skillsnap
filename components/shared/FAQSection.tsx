@@ -65,15 +65,15 @@ export default function FAQSection({
 
         {/* Header */}
         <div className="text-center mb-10 sm:mb-14">
-          <span className="inline-block text-xs sm:text-sm font-bold text-[#FF6B2C] uppercase tracking-widest mb-3">
+          {/* <span className="inline-block text-xs sm:text-sm font-bold text-[#FF6B2C] uppercase tracking-widest mb-3">
             FAQs
-          </span>
+          </span> */}
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#1C2333] mb-3 leading-tight">
             {title}
           </h2>
-          <p className="text-[#6B7280] text-sm sm:text-base max-w-md mx-auto">
+          {/* <p className="text-[#6B7280] text-sm sm:text-base max-w-md mx-auto">
             {subtitle}
-          </p>
+          </p> */}
         </div>
 
         {/* Accordion */}
