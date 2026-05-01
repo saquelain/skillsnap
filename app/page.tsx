@@ -94,8 +94,8 @@ export default function SkillsnapLanding() {
       <WhyStudents />
       <WhyParents />
       <WhyChooseUs />
-      <FAQSection />
       <TeamSection />
+      <FAQSection />
       {/* <FounderSection /> */}
       {/* <ContactSection /> */}
       <HomeInfoSection />
