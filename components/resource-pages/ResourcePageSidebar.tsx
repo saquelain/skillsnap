@@ -1,23 +1,25 @@
 import Link from 'next/link';
 import React from 'react';
 
-interface Sibling {
+interface PageLink {
   slug: string;
   title: string;
 }
 
 interface ResourcePageSidebarProps {
-  siblings: Sibling[];
+  links: PageLink[];
+  sidebarType: 'children' | 'siblings';
   currentSlug: string;
 }
 
 export default function ResourcePageSidebar({
-  siblings,
+  links = [],
+  sidebarType,
   currentSlug,
 }: ResourcePageSidebarProps) {
-  if (siblings.length === 0) return null;
+  if (links.length === 0) return null;
 
-  const posts = siblings.slice(0, 6);
+  const label = sidebarType === 'children' ? 'In This Section' : 'Related Pages';
 
   return (
     <aside className="w-full lg:w-[300px] xl:w-[320px] shrink-0 lg:sticky lg:top-10 self-start flex flex-col gap-8">
@@ -26,24 +28,24 @@ export default function ResourcePageSidebar({
           className="text-[#042F87] text-xl font-bold pb-3"
           style={{ borderBottom: "2px solid #042F87" }}
         >
-          Related Posts
+          {label}
         </h3>
         <div className="flex flex-col">
-          {posts.map((sibling, i) => {
-            const isActive = sibling.slug === currentSlug;
+          {links.map((link, i) => {
+            const isActive = link.slug === currentSlug;
             return (
-              <React.Fragment key={sibling.slug}>
+              <React.Fragment key={link.slug}>
                 <Link
-                  href={`/${sibling.slug}`}
+                  href={`/${link.slug}`}
                   className={`text-sm font-medium leading-snug transition-colors py-4 ${
                     isActive
-                      ? "text-[#042F87] font-semibold"
+                      ? "text-[#042F87] font-semibold pointer-events-none"
                       : "text-[#262626] hover:text-[#042F87]"
                   }`}
                 >
-                  {sibling.title}
+                  {link.title}
                 </Link>
-                {i < posts.length - 1 && (
+                {i < links.length - 1 && (
                   <hr className="border-[#E2E0E5]" />
                 )}
               </React.Fragment>

@@ -59,7 +59,7 @@ export default async function ResourcePageDetail({
     notFound();
   }
 
-  const { page, siblings } = result;
+  const { page, sidebarLinks, sidebarType } = result;
 
   const faqs = (page.faqs ?? []).map((f: any) => ({
     question: f.question,
@@ -124,7 +124,7 @@ export default async function ResourcePageDetail({
           </div>
 
           {/* ── Sidebar ── */}
-          <ResourcePageSidebar siblings={siblings} currentSlug={fullSlug} />
+          <ResourcePageSidebar links={sidebarLinks} sidebarType={sidebarType} currentSlug={fullSlug} />
         </div>
       </section>
 
