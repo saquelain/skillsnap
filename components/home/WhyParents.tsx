@@ -141,10 +141,10 @@ export default function WhyParents() {
               }}
             >
               {/* Replace with your actual image */}
-              {/* <img src="/assets/why-parents.jpg" alt="Parent and child learning" className="w-full h-full object-cover" /> */}
+              <img src="/parents-teaching-child.png" alt="Parent and child learning" className="w-full h-full object-cover" />
 
               {/* Placeholder content */}
-              <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-8 text-center">
+              {/* <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-8 text-center">
                 <div
                   className="w-16 h-16 rounded-2xl flex items-center justify-center mb-2"
                   style={{ background: "#EEF3FF" }}
@@ -157,7 +157,7 @@ export default function WhyParents() {
                 <p className="text-[11px] text-[#9CA3AF]">
                   Replace with /assets/why-parents.jpg
                 </p>
-              </div>
+              </div> */}
 
               {/* Floating badge */}
               <div
