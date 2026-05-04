@@ -99,6 +99,9 @@ export default function TeachingFlow() {
   }, []);
 
   useEffect(() => {
+    // Don't run animation on mobile — component is hidden anyway
+    if (window.innerWidth < 768) return;
+
     let frame: number;
     const animate = () => {
       rotationRef.current += 0.001;
