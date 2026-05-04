@@ -143,7 +143,7 @@ export default function TeachingFlow() {
         <div className="absolute w-[75%] h-[75%] rounded-full border border-gray-200" />
 
         {/* Center */}
-        <div className="w-[40%] h-[40%] lg:w-[45%] lg:h-[45%] rounded-full border-4 border-orange-500 flex items-center justify-center overflow-hidden bg-white shadow-xl z-10">
+        <div className="relative w-[40%] h-[40%] lg:w-[45%] lg:h-[45%] rounded-full border-4 border-orange-500 overflow-hidden bg-white shadow-xl z-10">
           <Image
             src="/assets/flow-center.webp"
             alt="Flow Center"
