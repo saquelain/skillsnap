@@ -9,6 +9,7 @@ import {
   FileDown,
   CheckCircle2,
 } from "lucide-react";
+import Image from "next/image";
 
 // ── Data ─────────────────────────────────────────────────────────────────────
 
@@ -141,7 +142,13 @@ export default function WhyParents() {
               }}
             >
               {/* Replace with your actual image */}
-              <img src="/parents-teaching-child.png" alt="Parent and child learning" className="w-full h-full object-cover" />
+              <Image
+                src="/parents-teaching-child.webp"
+                alt="Parent and child learning"
+                fill
+                className="object-cover"
+                sizes="(max-width: 1024px) 100vw, 420px"
+              />
 
               {/* Placeholder content */}
               {/* <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-8 text-center">
