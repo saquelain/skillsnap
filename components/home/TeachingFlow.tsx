@@ -11,6 +11,7 @@ import {
   Video,
   MessageCircle,
 } from "lucide-react";
+import Image from "next/image";
 
 const steps = [
   { title: "Concept Basics", desc: "Intro + real-life clarity", icon: BookOpen },
@@ -143,10 +144,12 @@ export default function TeachingFlow() {
 
         {/* Center */}
         <div className="w-[40%] h-[40%] lg:w-[45%] lg:h-[45%] rounded-full border-4 border-orange-500 flex items-center justify-center overflow-hidden bg-white shadow-xl z-10">
-          <img
-            src="/assets/flow-center.jpg"
+          <Image
+            src="/assets/flow-center.webp"
             alt="Flow Center"
-            className="w-full h-full object-cover"
+            fill
+            className="object-cover"
+            sizes="262px"
           />
         </div>
 
