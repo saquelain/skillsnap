@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, Star, BookOpen, Users, Trophy } from "lucide-react";
+import Image from "next/image";
 
 // ── Carousel Data ────────────────────────────────────────────────────────────
 // Replace src with your actual banner images later
@@ -112,11 +113,14 @@ export default function HeroSection({ bannerImage, hideFeatureCard }: HeroSectio
           >
             {/* Real image */}
             {!imageErrors[i] ? (
-              <img
+              <Image
                 src={slide.src}
                 alt={slide.alt}
-                className="w-full h-full object-cover"
+                fill
+                priority={i === 0}
+                className="object-cover"
                 onError={() => handleImageError(i)}
+                sizes="100vw"
               />
             ) : (
               /* Placeholder shown if image is missing */

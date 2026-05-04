@@ -131,6 +131,7 @@ export default function RootLayout({
         {/* Preconnect to Google services */}
         <link rel="preconnect" href="https://www.googletagmanager.com" />
         <link rel="preconnect" href="https://www.google-analytics.com" />
+        <link rel="preconnect" href="https://api.skillsnaplearning.com" />
 
         {/* Additional favicons for older browsers */}
         <meta name="msapplication-TileColor" content="#0c1e3d" />
