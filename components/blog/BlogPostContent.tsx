@@ -14,6 +14,7 @@ export default function BlogPostContent({ content }: BlogPostContentProps) {
         prose prose-base max-w-none
         prose-headings:text-[#262626] prose-headings:font-bold prose-headings:leading-snug
         prose-h1:text-3xl prose-h2:text-2xl prose-h3:text-xl
+        prose-h4:text-lg prose-h4:font-semibold prose-h4:text-[#262626]
         prose-p:text-[#474967] prose-p:leading-7
         prose-li:text-[#474967] prose-li:leading-7
         prose-blockquote:border-l-4 prose-blockquote:border-[#FE6006]

@@ -9,6 +9,7 @@ export default function ResourcePageContent({ content }: ResourcePageContentProp
         [&_h1]:text-3xl [&_h1]:font-bold [&_h1]:text-[#042F87] [&_h1]:mt-8 [&_h1]:mb-4
         [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-[#042F87] [&_h2]:mt-6 [&_h2]:mb-3
         [&_h3]:text-xl [&_h3]:font-bold [&_h3]:text-[#262626] [&_h3]:mt-5 [&_h3]:mb-2
+        [&_h4]:text-lg [&_h4]:font-semibold [&_h4]:text-[#262626] [&_h4]:mt-4 [&_h4]:mb-2
         [&_p]:leading-7 [&_p]:text-[#262626] [&_p]:mb-4
         [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:mb-4
         [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:mb-4
