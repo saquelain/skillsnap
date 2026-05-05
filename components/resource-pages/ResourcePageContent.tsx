@@ -16,6 +16,8 @@ export default function ResourcePageContent({ content }: ResourcePageContentProp
         [&_blockquote]:border-l-4 [&_blockquote]:border-[#042F87] [&_blockquote]:pl-4
         [&_blockquote]:italic [&_blockquote]:text-[#474967] [&_blockquote]:my-4
         [&_a]:text-[#042F87] [&_a]:underline [&_a]:underline-offset-2
+        [&_strong_a]:text-[#042F87]
+        [&_a_strong]:text-[#042F87]
         [&_strong]:font-semibold [&_strong]:text-[#262626]
         [&_code]:bg-slate-100 [&_code]:rounded [&_code]:px-1 [&_code]:text-sm
         [&_code]:font-mono [&_code]:text-rose-600

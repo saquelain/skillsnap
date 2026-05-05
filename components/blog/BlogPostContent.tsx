@@ -20,6 +20,7 @@ export default function BlogPostContent({ content }: BlogPostContentProps) {
         prose-blockquote:text-[#474967] prose-blockquote:italic
         prose-img:rounded-2xl prose-img:w-full prose-img:object-cover
         prose-a:text-[#FE6006] prose-a:underline
+        [&_strong_a]:text-[#FE6006]
         prose-strong:text-[#262626]
         [&_colgroup]:hidden
         [&_table]:w-full [&_table]:border-collapse [&_table]:my-4
