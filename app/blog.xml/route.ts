@@ -1,13 +1,11 @@
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
-export const revalidate = 3600;
+export const revalidate = 300;
 
-function urlEntry(loc: string, lastmod: string, changefreq: string, priority: string) {
+function urlEntry(loc: string, lastmod: string) {
   return `  <url>
     <loc>${loc}</loc>
     <lastmod>${lastmod}</lastmod>
-    <changefreq>${changefreq}</changefreq>
-    <priority>${priority}</priority>
   </url>`;
 }
 
@@ -26,8 +24,6 @@ export async function GET() {
       entries.push(urlEntry(
         `${base}/blog/${blog.slug}`,
         new Date(blog.updatedAt).toISOString(),
-        'weekly',
-        '0.7'
       ));
     }
   } catch (e) {
@@ -42,7 +38,7 @@ ${entries.join('\n')}
   return new Response(xml, {
     headers: {
       'Content-Type': 'application/xml',
-      'Cache-Control': 'public, max-age=3600, stale-while-revalidate=86400',
+      'Cache-Control': 'public, max-age=300, stale-while-revalidate=600',
     },
   });
 }
