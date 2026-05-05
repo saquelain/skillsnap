@@ -103,6 +103,18 @@ export default function HeroSection({ bannerImage, hideFeatureCard }: HeroSectio
       {/* ── Carousel ── */}
       <div className="relative w-full overflow-hidden" style={{ aspectRatio: "16/5.5", minHeight: 200 }}>
 
+      {/* ── LCP anchor: SSR-rendered, always in HTML, no JS needed ── */}
+      <img
+        src="/assets/banner-1.jpeg"
+        alt="Banner 1"
+        // @ts-expect-error — fetchPriority casing inconsistency in older React types
+        fetchPriority="high"
+        decoding="sync"
+        className="absolute inset-0 w-full h-full object-cover"
+        style={{ opacity: current === 0 && !imageErrors[0] ? 1 : 0, pointerEvents: "none" }}
+        aria-hidden="true"
+      />
+
         {slides.map((slide, i) => (
           <Link
             key={i}
@@ -113,15 +125,18 @@ export default function HeroSection({ bannerImage, hideFeatureCard }: HeroSectio
           >
             {/* Real image */}
             {!imageErrors[i] ? (
-              <Image
-                src={slide.src}
-                alt={slide.alt}
-                fill
-                priority={i === 0}
-                className="object-cover"
-                onError={() => handleImageError(i)}
-                sizes="100vw"
-              />
+              i === 0 ? null : (  // slide 0 handled by the SSR img above
+                <Image
+                  src={slide.src}
+                  alt={slide.alt}
+                  fill
+                  priority
+                  fetchPriority="high"
+                  className="object-cover"
+                  onError={() => handleImageError(i)}
+                  sizes="100vw"
+                />
+              )
             ) : (
               /* Placeholder shown if image is missing */
               <div
