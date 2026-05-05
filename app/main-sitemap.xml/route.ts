@@ -12,7 +12,7 @@ export async function GET() {
   const now = new Date().toISOString();
 
   const staticPages = [
-    '/','admission','/webinar','/blog','/students','/parents',
+    '/','/admission','/webinar','/blog','/students','/parents',
     '/about','/contact','/courses/coding','/courses/life-skills',
     '/whyskillsnap','/faqs','/careers','/privacy-policy',
     '/terms-of-use','/child-safety',
