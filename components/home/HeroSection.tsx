@@ -107,7 +107,6 @@ export default function HeroSection({ bannerImage, hideFeatureCard }: HeroSectio
       <img
         src="/assets/banner-1.jpeg"
         alt="Banner 1"
-        // @ts-expect-error — fetchPriority casing inconsistency in older React types
         fetchPriority="high"
         decoding="sync"
         className="absolute inset-0 w-full h-full object-cover"
