@@ -17,7 +17,7 @@ export async function GET() {
 
   try {
     const res = await fetch(`${API_URL}/blogs?isPublished=true&limit=5000`, {
-      next: { revalidate: 3600 },
+      cache: 'no-store',  // ← always fetch fresh from your API
     });
     const data = await res.json();
     const blogs: { slug: string; updatedAt: string }[] = data?.data?.blogs ?? [];
