@@ -26,7 +26,7 @@ export default function ResourcePageContent({ content }: ResourcePageContentProp
         [&_pre_code]:text-slate-100 [&_pre_code]:text-sm [&_pre_code]:bg-transparent
         [&_img]:rounded-lg [&_img]:max-w-full [&_img]:my-4
         [&_table]:w-full [&_table]:border-collapse [&_table]:my-4
-        [&_th]:border [&_th]:border-slate-300 [&_th]:bg-slate-100
+        [&_th]:border [&_th]:border-slate-300 [&_th]:bg-[#AEE3F0]
         [&_th]:px-3 [&_th]:py-2 [&_th]:text-left [&_th]:font-semibold
         [&_td]:border [&_td]:border-slate-300 [&_td]:px-3 [&_td]:py-2
         [&_mark]:bg-yellow-200 [&_mark]:rounded [&_mark]:px-0.5
