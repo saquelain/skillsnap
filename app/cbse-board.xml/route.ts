@@ -1,6 +1,13 @@
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
-export const revalidate = 3600;
+export const revalidate = 300;
+
+function urlEntry(loc: string, lastmod: string) {
+  return `  <url>
+    <loc>${loc}</loc>
+    <lastmod>${lastmod}</lastmod>
+  </url>`;
+}
 
 export async function GET() {
   const base = 'https://www.skillsnaplearning.com';
@@ -9,19 +16,17 @@ export async function GET() {
   try {
     const res = await fetch(
       `${API_URL}/resource-pages?section=cbse&isPublished=true&limit=5000`,
-      { next: { revalidate: 3600 } }
+      { cache: 'no-store' }
     );
     const data = await res.json();
     const pages: { slug: string; updatedAt: string }[] =
       data?.data?.pages ?? data?.data?.resourcePages ?? [];
 
     for (const page of pages) {
-      entries.push(`  <url>
-    <loc>${base}/${page.slug}</loc>
-    <lastmod>${new Date(page.updatedAt).toISOString()}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>`);
+      entries.push(urlEntry(
+        `${base}/${page.slug}`,
+        new Date(page.updatedAt).toISOString(),
+      ));
     }
   } catch (e) {
     console.error('[cbse-board.xml] Failed to fetch pages:', e);
@@ -35,7 +40,7 @@ ${entries.join('\n')}
   return new Response(xml, {
     headers: {
       'Content-Type': 'application/xml',
-      'Cache-Control': 'public, max-age=3600, stale-while-revalidate=86400',
+      'Cache-Control': 'public, max-age=300, stale-while-revalidate=600',
     },
   });
 }

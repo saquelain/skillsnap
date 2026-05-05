@@ -1,16 +1,9 @@
-export const revalidate = 86400; // refresh daily, these don't change often
+export const revalidate = 86400;
 
-function buildUrl(
-  loc: string,
-  lastmod: string,
-  changefreq: string,
-  priority: string
-) {
+function buildUrl(loc: string, lastmod: string) {
   return `  <url>
     <loc>${loc}</loc>
     <lastmod>${lastmod}</lastmod>
-    <changefreq>${changefreq}</changefreq>
-    <priority>${priority}</priority>
   </url>`;
 }
 
@@ -19,34 +12,20 @@ export async function GET() {
   const now = new Date().toISOString();
 
   const staticPages = [
-    { path: '',                      changefreq: 'weekly',  priority: '1.0' },
-    { path: '/admission',            changefreq: 'weekly',  priority: '0.9' },
-    { path: '/webinar',              changefreq: 'weekly',  priority: '0.9' },
-    { path: '/blog',                 changefreq: 'daily',   priority: '0.9' },
-    { path: '/students',             changefreq: 'monthly', priority: '0.8' },
-    { path: '/parents',              changefreq: 'monthly', priority: '0.8' },
-    { path: '/about',                changefreq: 'monthly', priority: '0.8' },
-    { path: '/contact',              changefreq: 'monthly', priority: '0.7' },
-    { path: '/courses/coding',       changefreq: 'monthly', priority: '0.8' },
-    { path: '/courses/life-skills',  changefreq: 'monthly', priority: '0.8' },
-    { path: '/whyskillsnap',         changefreq: 'monthly', priority: '0.7' },
-    { path: '/faqs',                 changefreq: 'monthly', priority: '0.7' },
-    { path: '/careers',              changefreq: 'weekly',  priority: '0.7' },
-    { path: '/privacy-policy',       changefreq: 'yearly',  priority: '0.3' },
-    { path: '/terms-of-use',         changefreq: 'yearly',  priority: '0.3' },
-    { path: '/child-safety',         changefreq: 'yearly',  priority: '0.3' },
+    '/','admission','/webinar','/blog','/students','/parents',
+    '/about','/contact','/courses/coding','/courses/life-skills',
+    '/whyskillsnap','/faqs','/careers','/privacy-policy',
+    '/terms-of-use','/child-safety',
   ];
 
-  const classPages = ['6', '7', '8', '9', '10'].map((n) => ({
-    path: `/classes/class-${n}-cbse-online-tuition`,
-    changefreq: 'weekly',
-    priority: '0.9',
-  }));
+  const classPages = ['6', '7', '8', '9', '10'].map(
+    (n) => `/classes/class-${n}-cbse-online-tuition`
+  );
 
   const allPages = [...staticPages, ...classPages];
 
   const urls = allPages
-    .map((p) => buildUrl(`${base}${p.path}`, now, p.changefreq, p.priority))
+    .map((p) => buildUrl(`${base}${p}`, now))
     .join('\n');
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
