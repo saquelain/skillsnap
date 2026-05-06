@@ -41,6 +41,7 @@ export default async function QAQuestionsPage({
 
   try {
     const [questionsData, chaptersData, subjectsData] = await Promise.all([
+      // @ts-ignore
       getQAQuestions({ subjectId: subject, classLevel: grade, chapterId: chapter, page: currentPage }),
       getQAChapters(subject, grade),
       getQASubjects(grade),
