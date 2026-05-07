@@ -42,7 +42,11 @@ export default function LeadCapturePopup() {
     pathname.startsWith("/question-answer") ||
     pathname.startsWith("/free-resources") ||
     pathname.startsWith("/ncert-solution") ||
-    pathname.startsWith("/cbse-board");
+    pathname.startsWith("/cbse-board") ||
+    pathname.startsWith("/blog") ||
+    pathname.startsWith("/mcqs") ||
+    pathname.startsWith("/worksheet") ||
+    pathname.startsWith("/english");
 
   useEffect(() => {
     if (!isAllowedPage) return;
