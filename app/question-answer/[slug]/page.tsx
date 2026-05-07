@@ -90,7 +90,7 @@ export default async function QAQuestionDetailPage({
     <div className="bg-[#FAFBFD] min-h-screen font-sans">
       <Navbar />
 
-      <div className="max-w-6xl mx-auto px-4 py-10">
+      <div className="max-w-7xl mx-auto px-4 py-10">
         <div className="flex flex-col lg:flex-row gap-8 items-start">
 
           {/* LEFT - Main content */}
