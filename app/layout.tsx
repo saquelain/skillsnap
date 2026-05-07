@@ -127,7 +127,6 @@ export default function RootLayout({
           rel="preload"
           as="image"
           href="/assets/banner-1.jpeg"
-          // @ts-expect-error — fetchPriority/imagesizes are valid HTML attrs but missing from React's types
           fetchPriority="high"
           imageSizes="100vw"
         />
