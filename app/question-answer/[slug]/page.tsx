@@ -8,6 +8,8 @@ import { ChevronRight } from "lucide-react";
 import QAQuestionClient from "@/components/qa/QAQuestionClient";
 import QABannerCarousel from "@/components/qa/QABannerCarousel";
 import QACTABanner from "@/components/qa/QACTABanner";
+import QAQuizSection from "@/components/qa/QAQuizSection";
+
 
 export async function generateMetadata({
   params,
@@ -206,6 +208,14 @@ export default async function QAQuestionDetailPage({
                 </Link>
               </div>
             )}
+
+            {/* Quiz Section */}
+            <QAQuizSection
+              chapterId={chapterId}
+              chapterName={chapterName}
+              subjectId={subjectId}
+              classLevel={question.classLevel}
+            />
           </div>
 
           {/* RIGHT - Sidebar */}
