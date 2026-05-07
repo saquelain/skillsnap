@@ -6,6 +6,8 @@ import { getQAQuestionBySlug } from "@/lib/api";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import QAQuestionClient from "@/components/qa/QAQuestionClient";
+import QABannerCarousel from "@/components/qa/QABannerCarousel";
+import QACTABanner from "@/components/qa/QACTABanner";
 
 export async function generateMetadata({
   params,
@@ -81,8 +83,14 @@ export default async function QAQuestionDetailPage({
           <span className="text-gray-600">Practice</span>
         </nav>
 
+        {/* Banner Carousel */}
+        <QABannerCarousel />
+
         {/* Question + Options (client component for interactivity) */}
         <QAQuestionClient question={question} />
+
+        {/* CTA Banner */}
+        <QACTABanner />
 
         {/* Similar Questions */}
         {similar.length > 0 && (
