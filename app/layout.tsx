@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Montserrat, Poppins } from "next/font/google";
 // import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google';
 import "./globals.css";
+import LeadCapturePopup from "@/components/shared/LeadCapturePopup";
 
 
 const geistSans = Geist({
@@ -156,6 +157,7 @@ export default function RootLayout({
           />
         </noscript>
         {children}
+        <LeadCapturePopup />
       </body>
       {/* <GoogleAnalytics gaId="G-3Z5Y46Z7GJ" /> */}
     </html>
