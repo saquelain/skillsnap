@@ -15,7 +15,7 @@ export async function GET() {
 
   try {
     const res = await fetch(`${API_URL}/blogs?isPublished=true&limit=5000`, {
-      cache: 'no-store',  // ← always fetch fresh from your API
+      next: { revalidate: 300 }, signal: AbortSignal.timeout(8000)
     });
     const data = await res.json();
     const blogs: { slug: string; updatedAt: string }[] = data?.data?.blogs ?? [];
@@ -39,6 +39,7 @@ ${entries.join('\n')}
     headers: {
       'Content-Type': 'application/xml',
       'Cache-Control': 'public, max-age=300, stale-while-revalidate=600',
+      'X-Robots-Tag': 'noindex',
     },
   });
 }

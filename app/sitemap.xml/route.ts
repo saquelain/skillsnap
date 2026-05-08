@@ -21,6 +21,7 @@ ${sitemaps.map((loc) => `  <sitemap>\n    <loc>${loc}</loc>\n  </sitemap>`).join
     headers: {
       'Content-Type': 'application/xml',
       'Cache-Control': 'public, max-age=300, stale-while-revalidate=600',
+      'X-Robots-Tag': 'noindex',
     },
   });
 }

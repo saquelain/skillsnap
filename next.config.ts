@@ -9,6 +9,48 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      // Dead pages — redirect to home
+      {
+        source: '/download',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/webinar',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/webinar/success',
+        destination: '/',
+        permanent: true,
+      },
+      // free-resources/* → root equivalent path
+      // e.g. /free-resources/worksheets/class-6/maths → /worksheets/class-6/maths
+      {
+        source: '/free-resources',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/free-resources/:path*',
+        destination: '/:path*',
+        permanent: true,
+      },
+      {
+        source: '/classes',
+        destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/classes/:path*',
+        destination: '/',
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

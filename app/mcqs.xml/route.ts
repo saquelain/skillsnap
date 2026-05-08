@@ -16,7 +16,7 @@ export async function GET() {
   try {
     const res = await fetch(
       `${API_URL}/resource-pages?section=mcqs&isPublished=true&limit=5000`,
-      { cache: 'no-store' }
+      { next: { revalidate: 300 }, signal: AbortSignal.timeout(8000) }
     );
     const data = await res.json();
     const pages: { slug: string; updatedAt: string }[] =
@@ -41,6 +41,7 @@ ${entries.join('\n')}
     headers: {
       'Content-Type': 'application/xml',
       'Cache-Control': 'public, max-age=300, stale-while-revalidate=600',
+      'X-Robots-Tag': 'noindex',
     },
   });
 }
