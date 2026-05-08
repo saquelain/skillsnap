@@ -24,7 +24,9 @@ export async function generateMetadata({
   try {
     result = await getResourcePageBySlug(fullSlug);
   } catch {
-    return {};
+    return {
+      robots: { index: false },
+    };
   }
 
   const { page } = result;
