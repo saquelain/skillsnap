@@ -9,6 +9,11 @@ import QAQuestionClient from "@/components/qa/QAQuestionClient";
 import QABannerCarousel from "@/components/qa/QABannerCarousel";
 import QACTABanner from "@/components/qa/QACTABanner";
 import QAQuizSection from "@/components/qa/QAQuizSection";
+import TeamSection from "@/components/home/TeamSection";
+import TeamSectionV1 from "@/components/home/TeamSectionV1";
+import TeamSectionV2 from "@/components/home/TeamSectionV2";
+import TeamSectionV3 from "@/components/home/TeamSectionV3";
+import TeamSectionV4 from "@/components/home/TeamSectionV4";
 
 
 export async function generateMetadata({
@@ -216,6 +221,9 @@ export default async function QAQuestionDetailPage({
               subjectId={subjectId}
               classLevel={question.classLevel}
             />
+
+            {/* Faculty Section */}
+            <TeamSectionV1 />
           </div>
 
           {/* RIGHT - Sidebar */}

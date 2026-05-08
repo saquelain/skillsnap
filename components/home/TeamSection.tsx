@@ -60,7 +60,15 @@ const team = [
 
 // ── Component ─────────────────────────────────────────────────────────────────
 
-export default function TeamSection() {
+interface TeamSectionProps {
+  title?: string;
+  subtitle?: string;
+}
+
+export default function TeamSection({
+  title = "Meet Our Super Learning Heroes",
+  subtitle = "Experienced educators who make every subject engaging, clear, and exam-ready.",
+}: TeamSectionProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
 

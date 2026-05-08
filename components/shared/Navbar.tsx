@@ -460,9 +460,13 @@ export default function Navbar({ activePage, showEnrollButton, showMobileMenu, c
               Blog
             </Link>
 
-            <DesktopDropdown label="More">
-              <SimplePanel items={moreItems} onClose={() => {}} />
-            </DesktopDropdown>
+            <Link
+              href="/question-answer"
+              className="px-3 py-2 rounded-lg text-[14px] font-medium transition-colors hover:bg-[#F0F4FF] hover:text-[#1A3A8F] whitespace-nowrap"
+              style={{ color: TEXT, textDecoration: "none" }}
+            >
+              Q&amp;A Practice
+            </Link>
           </div>
 
           {/* CTAs */}
@@ -575,20 +579,14 @@ export default function Navbar({ activePage, showEnrollButton, showMobileMenu, c
                 Blog
               </Link>
 
-              <MobileAccordion label="More">
-                {moreItems.map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => setMenuOpen(false)}
-                    className="flex items-center gap-2 px-4 py-2.5 rounded-lg text-[13.5px] font-medium hover:bg-[#F0F4FF] hover:text-[#1A3A8F]"
-                    style={{ color: MUTED, textDecoration: "none" }}
-                  >
-                    <ChevronRight size={13} style={{ color: MUTED }} />
-                    {item.label}
-                  </Link>
-                ))}
-              </MobileAccordion>
+              <Link
+                href="/question-answer"
+                onClick={() => setMenuOpen(false)}
+                className="px-4 py-3 rounded-xl text-[15px] font-semibold hover:bg-[#F5F5F7]"
+                style={{ color: TEXT, textDecoration: "none" }}
+              >
+                Q&amp;A Practice
+              </Link>
 
               <div className="mt-3 pt-3 flex flex-col gap-2.5" style={{ borderTop: `1px solid ${BORDER}` }}>
                 <Link
