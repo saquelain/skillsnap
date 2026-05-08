@@ -7,10 +7,11 @@ const OPTION_LABELS = ["a", "b", "c", "d"];
 interface QAQuestionClientProps {
   question: {
     questionText: string;
-    options: string[];
-    correctAnswer: number;
+    options?: string[];
+    correctAnswer?: number;
     explanation?: string;
     difficulty: string;
+    questionType?: 'mcq' | 'descriptive';
     subject?: { name: string };
     chapter?: { name: string };
     classLevel: string;
@@ -25,6 +26,7 @@ const DIFFICULTY_COLORS: Record<string, string> = {
 
 export default function QAQuestionClient({ question }: QAQuestionClientProps) {
   const [selected, setSelected] = useState<number | null>(null);
+  const [showAnswer, setShowAnswer] = useState(false);
 
   const handleSelect = (index: number) => {
     if (selected !== null) return; // lock after first answer
@@ -75,6 +77,11 @@ export default function QAQuestionClient({ question }: QAQuestionClientProps) {
             {question.chapter.name}
           </span>
         )}
+        {question.questionType === "descriptive" && (
+          <span className="text-xs px-2.5 py-0.5 rounded-full font-medium bg-purple-100 text-purple-700">
+            Descriptive
+          </span>
+        )}
       </div>
 
       {/* Question */}
@@ -85,25 +92,27 @@ export default function QAQuestionClient({ question }: QAQuestionClientProps) {
         </p>
       </div>
 
-      {/* Options */}
-      <div className="space-y-3">
-        {question.options.map((option, index) => (
-          <button
-            key={index}
-            onClick={() => handleSelect(index)}
-            disabled={selected !== null}
-            className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl border transition-all text-left ${getOptionStyle(index)}`}
-          >
-            <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0 transition-colors ${getLabelStyle(index)}`}>
-              {OPTION_LABELS[index]}
-            </span>
-            <span className="text-sm">{option}</span>
-          </button>
-        ))}
-      </div>
+      {/* MCQ Options */}
+      {question.questionType !== "descriptive" && question.options && (
+        <div className="space-y-3">
+          {question.options.map((option, index) => (
+            <button
+              key={index}
+              onClick={() => handleSelect(index)}
+              disabled={selected !== null}
+              className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl border transition-all text-left ${getOptionStyle(index)}`}
+            >
+              <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0 transition-colors ${getLabelStyle(index)}`}>
+                {OPTION_LABELS[index]}
+              </span>
+              <span className="text-sm">{option}</span>
+            </button>
+          ))}
+        </div>
+      )}
 
-      {/* Answer reveal */}
-      {selected !== null && (
+      {/* MCQ Answer reveal */}
+      {question.questionType !== "descriptive" && selected !== null && question.correctAnswer !== undefined && (
         <div className="pt-2 border-t border-gray-100 space-y-2">
           <p className="text-sm font-semibold text-gray-700">
             Answer is{" "}
@@ -111,15 +120,35 @@ export default function QAQuestionClient({ question }: QAQuestionClientProps) {
               {OPTION_LABELS[question.correctAnswer]}.
             </span>{" "}
             <span className="text-gray-600 font-normal">
-              {question.options[question.correctAnswer]}
+              {question.options?.[question.correctAnswer]}
             </span>
           </p>
-
           {question.explanation && (
             <p className="text-sm text-gray-500 leading-relaxed">
               <span className="font-medium text-gray-700">Explanation: </span>
               {question.explanation}
             </p>
+          )}
+        </div>
+      )}
+
+      {/* Descriptive — hidden answer with See Answer button */}
+      {question.questionType === "descriptive" && question.explanation && (
+        <div className="pt-2 border-t border-gray-100">
+          {!showAnswer ? (
+            <button
+              onClick={() => setShowAnswer(true)}
+              className="w-full py-2.5 rounded-xl border border-[#1A3A8F] text-[#1A3A8F] text-sm font-semibold hover:bg-[#EEF3FF] transition-colors"
+            >
+              See Answer
+            </button>
+          ) : (
+            <div className="space-y-2">
+              <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide">Answer</p>
+              <p className="text-sm text-gray-700 leading-relaxed whitespace-pre-wrap">
+                {question.explanation}
+              </p>
+            </div>
           )}
         </div>
       )}

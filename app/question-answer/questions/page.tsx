@@ -113,9 +113,16 @@ export default async function QAQuestionsPage({
                     <p className="text-gray-800 text-sm font-medium line-clamp-2">
                       {question.questionText}
                     </p>
-                    <span className={`inline-block mt-2 text-xs px-2 py-0.5 rounded-full font-medium ${DIFFICULTY_COLORS[question.difficulty] || DIFFICULTY_COLORS.easy}`}>
-                      {question.difficulty.charAt(0).toUpperCase() + question.difficulty.slice(1)}
-                    </span>
+                    <div className="flex items-center gap-2 mt-2 flex-wrap">
+                      <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${DIFFICULTY_COLORS[question.difficulty] || DIFFICULTY_COLORS.easy}`}>
+                        {question.difficulty.charAt(0).toUpperCase() + question.difficulty.slice(1)}
+                      </span>
+                      {question.questionType === "descriptive" && (
+                        <span className="text-xs px-2 py-0.5 rounded-full font-medium bg-purple-100 text-purple-700">
+                          Descriptive
+                        </span>
+                      )}
+                    </div>
                   </div>
                   <span className="text-[#1A3A8F] text-sm font-medium flex-shrink-0 group-hover:underline mt-0.5">
                     view <ChevronRight size={14} className="inline" />
