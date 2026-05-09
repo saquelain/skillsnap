@@ -10,6 +10,7 @@ export async function GET() {
     `${base}/cbse-board.xml`,
     `${base}/mcqs.xml`,
     `${base}/worksheet.xml`,
+    `${base}/question-answer.xml`,
   ];
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
