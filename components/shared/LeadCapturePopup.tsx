@@ -57,7 +57,7 @@ export default function LeadCapturePopup() {
         if (!isQuizActive()) {
         setVisible(true);
         }
-    }, 5000);
+    }, 10000);
 
     return () => {
         clearTimeout(timer);
