@@ -4,10 +4,9 @@ export const metadata: Metadata = {
   title: 'Terms of Use | SkillSnap Learning',
   description: 'Read SkillSnap Learning\'s Terms of Use governing the access and use of our educational platform and services.',
   robots: {
-    index: true,
-    follow: true,
+    index: false,
+    follow: false,
   },
-  alternates: { canonical: 'https://www.skillsnaplearning.com/terms-of-use' },
 };
 
 export default function TermsOfUseLayout({
