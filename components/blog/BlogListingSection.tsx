@@ -87,14 +87,6 @@ function CategorySection({ group }: { group: GroupedData }) {
         >
           {group.category.name}
         </h2>
-        <div className="flex-1" />
-        <Link
-          href={`/blog?category=${group.category.slug}`}
-          className="flex items-center gap-1 text-[12px] font-semibold flex-shrink-0 transition-colors hover:text-[#1A3A8F]"
-          style={{ color: "#9CA3AF", textDecoration: "none" }}
-        >
-          View all <ArrowRight size={12} />
-        </Link>
       </div>
 
       {/* Grid */}
