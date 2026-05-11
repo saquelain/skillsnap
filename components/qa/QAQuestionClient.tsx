@@ -85,9 +85,9 @@ export default function QAQuestionClient({ question }: QAQuestionClientProps) {
       </div>
 
       {/* Question */}
-      <div>
-        <span className="text-xs font-semibold text-gray-400 uppercase tracking-wide">Q.</span>
-        <p className="text-gray-800 font-medium mt-1 leading-relaxed">
+      <div className="flex items-baseline gap-2">
+        <span className="text-md font-bold text-gray-500 flex-shrink-0">Q.</span>
+        <p className="text-gray-800 font-medium leading-relaxed">
           {question.questionText}
         </p>
       </div>
