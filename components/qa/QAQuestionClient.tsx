@@ -87,9 +87,9 @@ export default function QAQuestionClient({ question }: QAQuestionClientProps) {
       {/* Question */}
       <div className="flex items-baseline gap-2">
         <span className="text-md font-bold text-gray-500 flex-shrink-0">Q.</span>
-        <p className="text-gray-800 font-medium leading-relaxed">
+        <h1 className="text-gray-800 font-medium leading-relaxed text-base">
           {question.questionText}
-        </p>
+        </h1>
       </div>
 
       {/* MCQ Options */}

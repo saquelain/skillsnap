@@ -9,6 +9,9 @@ import { ChevronRight } from "lucide-react";
 export const metadata: Metadata = {
   title: "Questions | SkillSnap Learning",
   description: "Practice MCQ questions chapter-wise for CBSE.",
+  alternates: {
+    canonical: "https://www.skillsnaplearning.com/question-answer/questions",
+  },
 };
 
 const DIFFICULTY_COLORS: Record<string, string> = {
@@ -68,6 +71,43 @@ export default async function QAQuestionsPage({
   return (
     <div className="bg-[#FAFBFD] min-h-screen font-sans">
       <Navbar />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([
+            {
+              "@context": "https://schema.org",
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": "https://www.skillsnaplearning.com"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Question & Answer",
+                  "item": "https://www.skillsnaplearning.com/question-answer"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": subjectName,
+                  "item": `https://www.skillsnaplearning.com/question-answer/chapters?grade=${grade}&exam=${exam}&subject=${subject}`
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 4,
+                  "name": chapterName,
+                  "item": `https://www.skillsnaplearning.com/question-answer/questions?grade=${grade}&exam=${exam}&subject=${subject}&chapter=${chapter}`
+                }
+              ]
+            }
+          ])
+        }}
+      />
 
       <div className="max-w-4xl mx-auto px-4 py-10">
 

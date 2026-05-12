@@ -9,6 +9,9 @@ import { ChevronRight } from "lucide-react";
 export const metadata: Metadata = {
   title: "Chapters | SkillSnap Learning",
   description: "Select a chapter to practice MCQ questions.",
+  alternates: {
+    canonical: "https://www.skillsnaplearning.com/question-answer/chapters",
+  },
 };
 
 export default async function QAChaptersPage({
@@ -40,6 +43,44 @@ export default async function QAChaptersPage({
   return (
     <div className="bg-[#FAFBFD] min-h-screen font-sans">
       <Navbar />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([
+            {
+              "@context": "https://schema.org",
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": "https://www.skillsnaplearning.com"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Question & Answer",
+                  "item": "https://www.skillsnaplearning.com/question-answer"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": subjectName,
+                  "item": `https://www.skillsnaplearning.com/question-answer/chapters?grade=${grade}&exam=${exam}&subject=${subject}`
+                }
+              ]
+            },
+            {
+              "@context": "https://schema.org",
+              "@type": "QAPage",
+              "name": `${subjectName} Chapters — Class ${grade} | SkillSnap Learning`,
+              "description": `Practice MCQ questions chapter-wise for CBSE Class ${grade} ${subjectName}.`,
+              "url": `https://www.skillsnaplearning.com/question-answer/chapters?grade=${grade}&exam=${exam}&subject=${subject}`
+            }
+          ])
+        }}
+      />
 
       <div className="max-w-4xl mx-auto px-4 py-10">
 

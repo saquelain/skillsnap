@@ -25,8 +25,11 @@ export async function generateMetadata({
   try {
     const { question } = await getQAQuestionBySlug(slug);
     return {
-      title: `${question.questionText.slice(0, 60)} | SkillSnap`,
+      title: `${question.questionText} | SkillSnap Learning`,
       description: `Practice this MCQ question on ${question.subject?.name} for Class ${question.classLevel}.`,
+      alternates: {
+        canonical: `https://www.skillsnaplearning.com/question-answer/${slug}`,
+      },
     };
   } catch {
     return {};
@@ -94,6 +97,86 @@ export default async function QAQuestionDetailPage({
   return (
     <div className="bg-[#FAFBFD] min-h-screen font-sans">
       <Navbar />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([
+            {
+              "@context": "https://schema.org",
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": "https://www.skillsnaplearning.com"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "Question & Answer",
+                  "item": "https://www.skillsnaplearning.com/question-answer"
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 3,
+                  "name": subjectName,
+                  "item": `https://www.skillsnaplearning.com/question-answer/chapters?${backParams.toString()}`
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 4,
+                  "name": chapterName,
+                  "item": `https://www.skillsnaplearning.com/question-answer/questions?${chapterListParams.toString()}`
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 5,
+                  "name": question.questionText.slice(0, 60),
+                  "item": `https://www.skillsnaplearning.com/question-answer/${slug}`
+                }
+              ]
+            },
+            {
+              "@context": "https://schema.org",
+              "@type": "QAPage",
+              "name": `${question.questionText} | SkillSnap Learning`,
+              "description": `Practice this MCQ question on ${subjectName} for Class ${question.classLevel}.`,
+              "url": `https://www.skillsnaplearning.com/question-answer/${slug}`
+            },
+            {
+              "@context": "https://schema.org",
+              "@type": "Article",
+              "headline": question.questionText,
+              "description": `Practice this MCQ question on ${subjectName} for Class ${question.classLevel}.`,
+              "url": `https://www.skillsnaplearning.com/question-answer/${slug}`,
+              "publisher": {
+                "@type": "Organization",
+                "name": "SkillSnap Learning",
+                "url": "https://www.skillsnaplearning.com"
+              }
+            },
+            {
+              "@context": "https://schema.org",
+              "@type": "Quiz",
+              "name": question.questionText,
+              "educationalLevel": `Class ${question.classLevel}`,
+              "about": {
+                "@type": "Thing",
+                "name": subjectName
+              },
+              "hasPart": {
+                "@type": "Question",
+                "name": question.questionText,
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": question.options?.[question.correctAnswer] || ""
+                }
+              }
+            }
+          ])
+        }}
+      />
 
       <div className="max-w-7xl mx-auto px-4 py-10">
         <div className="flex flex-col lg:flex-row gap-8 items-start">
