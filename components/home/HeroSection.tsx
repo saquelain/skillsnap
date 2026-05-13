@@ -14,11 +14,11 @@ const slides = [
     alt: "Banner 1",
     href: "/courses/cbse-class-10",
   },
-  // {
-  //   src: "/assets/banner-2.jpg",   // replace with your image
-  //   alt: "Banner 2",
-  //   href: "/courses/cbse-class-9",
-  // },
+  {
+    src: "/assets/banner-2.jpeg",   // replace with your image
+    alt: "Banner 2",
+    href: "/courses/cbse-class-9",
+  },
   // {
   //   src: "/assets/banner-3.jpg",   // replace with your image
   //   alt: "Banner 3",
