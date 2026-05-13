@@ -4,10 +4,6 @@
 User-agent: *
 Allow: /
 
-# Specific rules for Googlebot
-User-agent: Googlebot
-Disallow: /surge/
-
 # Prevent server overload by slowing down heavy crawlers
 User-agent: Yandex
 Crawl-delay: 10
