@@ -92,7 +92,7 @@ export default async function ResourcePageDetail({
         faqsTitle={faqsTitle}
       />
 
-      <section className="w-full py-10 sm:py-14 px-4 sm:px-6 lg:px-10 bg-white">
+      <section className="w-full pt-10 pb-4 sm:pt-14 sm:pb-4 px-4 sm:px-6 lg:px-10 bg-white">
         <div className="max-w-7xl mx-auto flex flex-col lg:flex-row gap-12 lg:gap-16 items-start">
 
           {/* ── Main Content ── */}
