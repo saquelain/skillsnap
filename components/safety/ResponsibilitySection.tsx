@@ -1,50 +1,82 @@
+// components/safety/ResponsibilitySection.tsx
+"use client";
+
 import React from "react";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, ShieldCheck } from "lucide-react";
+
+const items = [
+  {
+    title: "Encourage Supervised Learning",
+    desc: "Sit with your child occasionally to understand what they're studying and how the platform works.",
+  },
+  {
+    title: "Keep Login Credentials Secure",
+    desc: "Never share your child's login details and ensure they use a strong, private password.",
+  },
+  {
+    title: "Report Unusual Activity",
+    desc: "If you notice anything unusual or concerning, report it to us immediately via our support channels.",
+  },
+  {
+    title: "Stay Involved in Your Child's Learning",
+    desc: "Regular check-ins on progress reports help you stay aligned with your child's academic journey.",
+  },
+];
 
 export const ResponsibilitySection = () => {
-  const items = [
-    "Encourage supervised learning",
-    "Keep login credentials secure",
-    "Report unusual activity",
-    "Stay involved in your child's learning",
-  ];
-
   return (
-    <section className="py-28 px-6 max-w-4xl mx-auto relative">
-      {/* subtle background glow */}
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-green-50/30 to-transparent pointer-events-none" />
+    <section className="w-full py-16 sm:py-20 px-4 sm:px-6 lg:px-10 bg-white">
+      <div className="max-w-6xl mx-auto flex flex-col gap-12">
 
-      {/* heading */}
-      <div className="text-center mb-16 relative">
-        <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
-          Safety is a Shared Responsibility
-        </h2>
-        <p className="text-gray-400 text-sm mt-3">
-          Small actions create a safer learning environment
-        </p>
-      </div>
-
-      {/* list */}
-      <div className="space-y-5 relative">
-        {items.map((text, i) => (
-          <div
-            key={i}
-            className="group flex items-center gap-4 bg-white/70 backdrop-blur-md p-5 rounded-2xl border border-gray-100 shadow-sm transition-all duration-300 hover:shadow-xl hover:-translate-y-1 hover:border-green-100"
-          >
-            {/* icon */}
-            <div className="bg-green-100 p-2 rounded-full flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
-              <CheckCircle2
-                size={18}
-                className="text-green-600 transition-transform duration-300 group-hover:rotate-6"
-              />
-            </div>
-
-            {/* text */}
-            <span className="text-sm font-medium text-slate-700 transition-colors duration-200 group-hover:text-green-700">
-              {text}
+        {/* Header */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div>
+            <span className="inline-block text-xs sm:text-sm font-bold text-[#FF6B2C] uppercase tracking-widest mb-3">
+              Shared Responsibility
             </span>
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#1C2333] leading-tight">
+              Safety is a
+              <br className="hidden sm:block" /> Shared Responsibility
+            </h2>
           </div>
-        ))}
+          <p className="text-[#6B7280] text-sm sm:text-base max-w-sm lg:text-right leading-relaxed">
+            Small actions from parents and students together create
+            a much safer learning environment for everyone.
+          </p>
+        </div>
+
+        {/* Items */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {items.map((item, i) => (
+            <div
+              key={i}
+              className="flex items-start gap-5 p-6 rounded-2xl transition-all duration-200 hover:-translate-y-1 group"
+              style={{
+                border: "1px solid #E8ECF4",
+                background: "white",
+              }}
+            >
+              {/* Icon */}
+              <div
+                className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 transition-transform duration-200 group-hover:scale-110"
+                style={{ background: "rgba(52,211,153,0.12)" }}
+              >
+                <CheckCircle2 size={19} style={{ color: "#34D399" }} />
+              </div>
+
+              {/* Text */}
+              <div className="flex flex-col gap-1.5">
+                <h3 className="text-[14px] sm:text-[15px] font-bold text-[#1C2333] leading-tight">
+                  {item.title}
+                </h3>
+                <p className="text-[12.5px] sm:text-[13px] text-[#6B7280] leading-relaxed">
+                  {item.desc}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+
       </div>
     </section>
   );
