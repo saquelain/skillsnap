@@ -1,118 +1,114 @@
+// components/about/AboutWhatWeOffer.tsx
 "use client";
 
 import React from "react";
+import { LayoutList, Video, Headphones, Shield } from "lucide-react";
 
 const offerings = [
   {
-    label: "Structured Courses:",
-    text: " Clear, chapter-wise learning with step-by-step guidance",
+    icon: LayoutList,
+    color: "#60A5FA",
+    bg: "rgba(96,165,250,0.12)",
+    label: "Structured Courses",
+    text: "Clear, chapter-wise learning with step-by-step guidance so students never feel lost.",
   },
   {
-    label: "Interactive Learning:",
-    text: " Concept-based videos, quizzes, and practice sessions",
+    icon: Video,
+    color: "#A78BFA",
+    bg: "rgba(167,139,250,0.12)",
+    label: "Interactive Learning",
+    text: "Concept-based videos, quizzes, and practice sessions that make studying engaging.",
   },
   {
-    label: "Personalized Support:",
-    text: " Small batch focus with doubt-solving support",
+    icon: Headphones,
+    color: "#34D399",
+    bg: "rgba(52,211,153,0.12)",
+    label: "Personalized Support",
+    text: "Small batch focus with doubt-solving support so no student gets left behind.",
   },
   {
-    label: "Safe Learning Environment:",
-    text: " Focused, distraction-free platform for consistent study",
+    icon: Shield,
+    color: "#FBBF24",
+    bg: "rgba(251,191,36,0.12)",
+    label: "Safe Learning Environment",
+    text: "Focused, distraction-free platform designed for consistent, quality study sessions.",
   },
 ];
 
 export default function AboutWhatWeOffer() {
   return (
-    <section className="w-full bg-[#F2F2F7] py-16 sm:py-20 px-4 sm:px-6 lg:px-10">
-      <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-16 lg:gap-20">
+    <section
+      className="w-full py-16 sm:py-20 px-4 sm:px-6 lg:px-10 relative overflow-hidden"
+      style={{ background: "#0B1F4B" }}
+    >
+      {/* Background accents */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          backgroundImage: `radial-gradient(circle at 80% 20%, rgba(26,58,143,0.6) 0%, transparent 50%),
+                            radial-gradient(circle at 20% 80%, rgba(255,107,44,0.06) 0%, transparent 50%)`,
+        }}
+      />
 
-        {/* ── Left: Text ── */}
-        <div className="flex-1 flex flex-col gap-10 min-w-0">
-          <div className="flex flex-col gap-4">
-            <h2
-              className="text-[#262626] font-bold text-3xl sm:text-4xl lg:text-[48px]"
-              style={{ lineHeight: "1.2", fontFamily: "Poppins, sans-serif" }}
-            >
+      <div className="max-w-6xl mx-auto relative z-10">
+
+        {/* Header */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+          <div>
+            <span className="inline-block text-xs sm:text-sm font-bold text-[#FF6B2C] uppercase tracking-widest mb-3">
               What We Offer
+            </span>
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white leading-tight">
+              Everything Students Need
+              <br className="hidden sm:block" /> to Learn Better
             </h2>
-            <p
-              className="text-[#474967] font-normal text-base sm:text-lg"
-              style={{ lineHeight: "27px", fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-            >
-              Everything students need to learn better, not harder
-            </p>
           </div>
-
-          <div className="flex flex-col gap-[18px]">
-            {offerings.map((item, i) => (
-              <div key={i} className="flex items-start gap-2">
-                <span className="mt-2 w-1.5 h-1.5 rounded-full bg-[#262626] shrink-0" />
-                <p className="text-base leading-6" style={{ fontFamily: "Poppins, sans-serif" }}>
-                  <span className="text-[#262626] font-medium">{item.label}</span>
-                  <span className="text-[#474967] font-normal">{item.text}</span>
-                </p>
-              </div>
-            ))}
-          </div>
+          <p className="text-[#94A3B8] text-sm sm:text-base max-w-sm lg:text-right">
+            Not harder — a smarter system built around real student needs.
+          </p>
         </div>
 
-        {/* ── Right: Images ── */}
-<div
-  className="relative shrink-0 mx-auto lg:mx-0"
-  style={{
-    width: "clamp(220px, 40vw, 480px)",
-    height: "clamp(300px, 55vw, 560px)",
-  }}
->
-  {/* Yellow circle */}
-  <div
-    className="absolute right-0 top-1/2"
-    style={{
-      width: "clamp(180px, 32vw, 329px)",
-      height: "clamp(180px, 32vw, 329px)",
-      background: "#F2C855",
-      borderRadius: "50%",
-      transform: "translateY(-20%)",
-    }}
-  />
+        {/* Cards grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {offerings.map((item, i) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={i}
+                className="flex items-start gap-5 p-6 rounded-2xl transition-all duration-200 hover:-translate-y-1 group"
+                style={{
+                  background: "rgba(255,255,255,0.04)",
+                  border: "1px solid rgba(255,255,255,0.08)",
+                }}
+              >
+                {/* Icon */}
+                <div
+                  className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 transition-transform duration-200 group-hover:scale-110"
+                  style={{ background: item.bg }}
+                >
+                  <Icon size={19} style={{ color: item.color }} />
+                </div>
 
-  {/* Big image */}
-  <img
-    src="/assets/about/offer-kid-1.png"
-    alt="Child learning"
-    className="absolute right-0 bottom-0 object-contain z-10"
-    style={{
-      width: "clamp(180px, 32vw, 352px)",
-      height: "clamp(277px, 49vw, 541px)",
-    }}
-  />
+                {/* Text */}
+                <div className="flex flex-col gap-1.5">
+                  <h3 className="text-[14px] sm:text-[15px] font-bold text-white leading-tight">
+                    {item.label}
+                  </h3>
+                  <p className="text-[12.5px] sm:text-[13px] text-[#94A3B8] leading-relaxed">
+                    {item.text}
+                  </p>
+                </div>
 
-  {/* Small frame */}
-  <div
-    className="absolute bottom-0 left-0 overflow-hidden z-20"
-    style={{
-      width: "clamp(100px, 18vw, 194px)",
-      height: "clamp(118px, 21vw, 230px)",
-      borderTopLeftRadius: "168px",
-      borderTopRightRadius: "168px",
-      outline: "6.7px solid #F5CB58",
-      transform: "rotate(-12deg) translateX(-15%)",
-      transformOrigin: "top left",
-      background: "#61B0A8",
-    }}
-  >
-    <img
-      src="/assets/about/offer-kid-2.png"
-      alt="Child with books"
-      className="absolute w-full h-full object-cover"
-      style={{
-        objectPosition: "120% center",
-        transform: "translateY(20px)",
-      }}
-    />
-  </div>
+                {/* Colored bottom accent */}
+                <div
+                  className="absolute bottom-0 left-6 h-0.5 w-8 rounded-full transition-all duration-300 group-hover:w-16"
+                  style={{ background: item.color }}
+                />
+              </div>
+            );
+          })}
+        </div>
 
-</div>
       </div>
     </section>
   );

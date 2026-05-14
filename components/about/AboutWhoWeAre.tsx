@@ -1,81 +1,127 @@
+// components/about/AboutWhoWeAre.tsx
 "use client";
 
 import React from "react";
+import { BookOpen, Route, TrendingUp } from "lucide-react";
+
+const points = [
+  {
+    icon: BookOpen,
+    color: "#60A5FA",
+    bg: "rgba(96,165,250,0.12)",
+    title: "Structured Path",
+    desc: "Clear chapter-wise flow so students always know what to study next.",
+  },
+  {
+    icon: Route,
+    color: "#34D399",
+    bg: "rgba(52,211,153,0.12)",
+    title: "No Scattered Prep",
+    desc: "One platform replacing random YouTube searches and scattered notes.",
+  },
+  {
+    icon: TrendingUp,
+    color: "#F97316",
+    bg: "rgba(249,115,22,0.12)",
+    title: "Real Improvement",
+    desc: "Targeted practice that closes gaps instead of just covering syllabus.",
+  },
+];
 
 export default function AboutWhoWeAre() {
   return (
-    <section className="w-full py-16 sm:py-20 px-4 sm:px-6 lg:px-10 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-16 lg:gap-20">
+    <section className="w-full py-16 sm:py-20 px-4 sm:px-6 lg:px-10 bg-white">
+      <div className="max-w-6xl mx-auto flex flex-col lg:flex-row items-center gap-14 lg:gap-20">
 
-        {/* ── Decorative star — top left ── */}
-        <div className="absolute left-10 top-10">
-          <img src="/assets/icons/element-star.svg" alt="" className="w-10 h-9" />
+        {/* ── Left: Text ── */}
+        <div className="flex-1 flex flex-col gap-8 min-w-0">
+
+          <div className="flex flex-col gap-4">
+            <span className="text-xs sm:text-sm font-bold text-[#FF6B2C] uppercase tracking-widest">
+              Who We Are
+            </span>
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#1C2333] leading-tight">
+              Built to Remove Confusion
+              <br className="hidden sm:block" /> from Learning
+            </h2>
+            <p className="text-[#6B7280] text-sm sm:text-base leading-relaxed max-w-lg">
+              SkillSnap is a structured learning platform designed to help students
+              study with clarity and consistency. Instead of random content and scattered
+              preparation, we provide a clear path — what to study, when to study,
+              and how to improve.
+            </p>
+          </div>
+
+          {/* Points */}
+          <div className="flex flex-col gap-4">
+            {points.map((p, i) => {
+              const Icon = p.icon;
+              return (
+                <div
+                  key={i}
+                  className="flex items-start gap-4 p-4 rounded-2xl transition-all hover:-translate-y-0.5"
+                  style={{
+                    background: "rgba(26,58,143,0.03)",
+                    border: "1px solid #E8ECF4",
+                  }}
+                >
+                  <div
+                    className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
+                    style={{ background: p.bg }}
+                  >
+                    <Icon size={18} style={{ color: p.color }} />
+                  </div>
+                  <div>
+                    <p className="text-[14px] font-bold text-[#1C2333] mb-1">{p.title}</p>
+                    <p className="text-[13px] text-[#6B7280] leading-relaxed">{p.desc}</p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
-        {/* Decorative second star - below first star */}
-        <div className="absolute left-17 top-15">
-          <img src="/assets/icons/element-star.svg" alt="" className="w-5 h-5" />
-        </div>
 
-        {/* ── Images ── */}
-        <div className="relative flex items-end shrink-0 scale-50 sm:scale-75 xl:scale-100 origin-left">
+        {/* ── Right: Image card ── */}
+        <div className="relative flex-shrink-0 w-full max-w-sm lg:max-w-md">
 
-          {/* Big frame — arch shape */}
+          {/* Main image */}
           <div
-            className="relative overflow-hidden"
+            className="relative w-full rounded-3xl overflow-hidden"
             style={{
-            width: "clamp(200px, 30vw, 321px)",
-            height: "clamp(270px, 41vw, 439px)",
-            borderTopLeftRadius: "300px",
-            borderTopRightRadius: "300px",
-            background: "#ECE5DF",
-            outline: "8px solid #F2C855",
+              aspectRatio: "4/5",
+              border: "1px solid #E8ECF4",
+              boxShadow: "0 16px 48px rgba(11,31,75,0.10)",
             }}
           >
             <img
               src="/assets/about/about-kid-2.png"
-              alt="Student"
+              alt="Student learning"
               className="absolute inset-0 w-full h-full object-cover"
             />
           </div>
 
-          {/* Small frame — rotated circle */}
+          {/* Floating stat card */}
           <div
-            className="absolute bottom-0 right-0 translate-x-1/3 overflow-hidden"
+            className="absolute -bottom-5 -left-5 flex items-center gap-3 px-4 py-3 rounded-2xl"
             style={{
-            width: "clamp(140px, 21vw, 232px)",
-            height: "clamp(195px, 29vw, 318px)",
-            borderRadius: "200px",
-            background: "#8BD8E4",
-            outline: "8px solid #00C9B7",
-            transform: "rotate(16deg) translateX(40%)",
+              background: "white",
+              border: "1px solid #E8ECF4",
+              boxShadow: "0 8px 24px rgba(11,31,75,0.10)",
             }}
           >
-            <img
-              src="/assets/about/about-kid-1.png"
-              alt="Student"
-              className="absolute inset-0 w-full h-full object-cover"
-              style={{ transform: "rotate(-3deg)" }}
-            />
+            <div
+              className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
+              style={{ background: "rgba(255,107,44,0.12)" }}
+            >
+              <TrendingUp size={18} style={{ color: "#FF6B2C" }} />
+            </div>
+            <div>
+              <p className="text-[13px] font-bold text-[#1C2333]">50,000+ Students</p>
+              <p className="text-[11px] text-[#6B7280]">Learning with SkillSnap</p>
+            </div>
           </div>
-        </div>
-        {/* ── Text ── */}
-        <div className="flex-1 flex flex-col gap-4 min-w-0 lg:ml-[100px] xl:ml-[150px] 2xl:ml-[200px]">
-          <h2
-        className="text-[#262626] font-bold text-3xl sm:text-4xl lg:text-[48px]"
-        style={{ lineHeight: "1.2", fontFamily: "Poppins, sans-serif" }}
-        >
-            Built to Remove Confusion from Learning
-          </h2>
-          <p
-        className="text-[#474967] font-normal text-base sm:text-lg"
-        style={{ lineHeight: "27px", fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-        >
-            SkillSnap is a structured learning platform designed to help students study with clarity and consistency.
-            <br />
-            Instead of random content and scattered preparation, we provide a clear path — what to study, when to study, and how to improve.
-          </p>
-        </div>
 
+        </div>
       </div>
     </section>
   );

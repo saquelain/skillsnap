@@ -1,10 +1,9 @@
+// components/shared/ContactSection.tsx
 "use client";
 
 import { useState, useRef, useEffect } from "react";
 import { Phone, User, ChevronDown, CheckCircle } from "lucide-react";
 import { submitContactForm } from "@/lib/api";
-
-// ── Data ─────────────────────────────────────────────────────────────────────
 
 const classes = ["Class 6", "Class 7", "Class 8", "Class 9", "Class 10"];
 const boards  = ["CBSE", "ICSE", "State Board"];
@@ -14,8 +13,6 @@ const trustPoints = [
   "Talk to a real academic mentor",
   "Get a personalised learning plan",
 ];
-
-// ── Dropdown ─────────────────────────────────────────────────────────────────
 
 function Dropdown({
   placeholder,
@@ -94,8 +91,6 @@ function Dropdown({
   );
 }
 
-// ── Main Component ────────────────────────────────────────────────────────────
-
 export default function ContactSection() {
   const [name,          setName]          = useState("");
   const [phone,         setPhone]         = useState("");
@@ -134,7 +129,7 @@ export default function ContactSection() {
       className="w-full py-16 sm:py-20 px-4 sm:px-6 lg:px-10 relative overflow-hidden"
       style={{ background: "#F8F9FC" }}
     >
-      {/* Subtle background accents */}
+      {/* Background accents */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
@@ -154,7 +149,8 @@ export default function ContactSection() {
             Book a Free Demo Today
           </h2>
           <p className="text-[#6B7280] text-sm sm:text-base max-w-md mx-auto">
-            Tell us about your child and we'll set up a personalised session with one of our academic mentors.
+            Tell us about your child and we'll set up a personalised session
+            with one of our academic mentors.
           </p>
 
           {/* Trust points */}
@@ -172,7 +168,11 @@ export default function ContactSection() {
         {success ? (
           <div
             className="flex flex-col items-center justify-center gap-4 py-16 px-8 rounded-3xl text-center"
-            style={{ background: "white", border: "1px solid #E8ECF4", boxShadow: "0 4px 24px rgba(0,0,0,0.06)" }}
+            style={{
+              background: "white",
+              border: "1px solid #E8ECF4",
+              boxShadow: "0 4px 24px rgba(0,0,0,0.06)",
+            }}
           >
             <div
               className="w-16 h-16 rounded-full flex items-center justify-center"
@@ -209,11 +209,7 @@ export default function ContactSection() {
                 placeholder="Your Name"
                 required
                 className="w-full pl-10 pr-4 py-3.5 rounded-xl text-[14px] outline-none transition-all"
-                style={{
-                  border: "1.5px solid #E8ECF4",
-                  color: "#1C2333",
-                  background: "white",
-                }}
+                style={{ border: "1.5px solid #E8ECF4", color: "#1C2333", background: "white" }}
                 onFocus={(e) => {
                   e.target.style.borderColor = "#1A3A8F";
                   e.target.style.boxShadow = "0 0 0 3px rgba(26,58,143,0.08)";
@@ -239,11 +235,7 @@ export default function ContactSection() {
                 placeholder="Phone Number"
                 required
                 className="w-full pl-10 pr-4 py-3.5 rounded-xl text-[14px] outline-none transition-all"
-                style={{
-                  border: "1.5px solid #E8ECF4",
-                  color: "#1C2333",
-                  background: "white",
-                }}
+                style={{ border: "1.5px solid #E8ECF4", color: "#1C2333", background: "white" }}
                 onFocus={(e) => {
                   e.target.style.borderColor = "#1A3A8F";
                   e.target.style.boxShadow = "0 0 0 3px rgba(26,58,143,0.08)";
@@ -255,7 +247,7 @@ export default function ContactSection() {
               />
             </div>
 
-            {/* Class + Board — side by side on sm+ */}
+            {/* Class + Board */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <Dropdown
                 placeholder="Select Class"
@@ -281,7 +273,8 @@ export default function ContactSection() {
                 style={{ accentColor: "#1A3A8F" }}
               />
               <span className="text-[12px] text-[#6B7280] leading-relaxed">
-                I authorise SkillSnap & its representatives to contact me via Email/SMS/WhatsApp/Call. This will override DND/NDNC.
+                I authorise SkillSnap & its representatives to contact me via
+                Email/SMS/WhatsApp/Call. This will override DND/NDNC.
               </span>
             </label>
 
@@ -299,7 +292,6 @@ export default function ContactSection() {
                 background: isSubmitting || !name || !phone ? "#D1D5DB" : "#1A3A8F",
                 boxShadow: isSubmitting || !name || !phone ? "none" : "0 4px 16px rgba(26,58,143,0.30)",
                 cursor: isSubmitting || !name || !phone ? "not-allowed" : "pointer",
-                transform: "translateY(0)",
               }}
               onMouseEnter={(e) => {
                 if (!isSubmitting && name && phone)
@@ -313,13 +305,12 @@ export default function ContactSection() {
             </button>
           </form>
         )}
-
       </div>
 
       <style>{`
         @keyframes ssDropIn {
           from { opacity: 0; transform: translateY(-6px); }
-          to   { opacity: 1; transform: translateY(0);    }
+          to   { opacity: 1; transform: translateY(0); }
         }
       `}</style>
     </section>
