@@ -82,7 +82,7 @@ const courseItems = [
   { label: "CBSE Class 8",  href: "/courses/cbse-class-8",  icon: BookOpen       },
   { label: "CBSE Class 9",  href: "/courses/cbse-class-9",  icon: BookOpen       },
   { label: "CBSE Class 10", href: "/courses/cbse-class-10", icon: BookOpen       },
-  { label: "Coding Course", href: "/coding-course",           icon: MessageSquare  },
+  { label: "Coding Course", href: "/coding",           icon: MessageSquare  },
 ];
 
 const moreItems = [

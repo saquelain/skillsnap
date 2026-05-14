@@ -104,7 +104,7 @@ const subjectLinks = [
   { label: "Biology",          href: "/biology"          },
   // { label: "Science",        href: "/science"        },
   // { label: "Social Science", href: "/social-science" },
-  { label: "Coding",         href: "/coding-course"   },
+  { label: "Coding",         href: "/coding"   },
 ];
 
 const resourceLinks = [
