@@ -1,133 +1,209 @@
+// components/contact/ContactSection.tsx
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
+import { MapPin, Mail, Phone, MessageCircle, User, ChevronDown, CheckCircle } from "lucide-react";
 import { submitContactForm } from "@/lib/api";
 
-const LocationIcon = () => (
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M19.998 10C19.998 14.993 14.459 20.193 12.599 21.799C12.4258 21.9293 12.2148 21.9998 11.998 21.9998C11.7812 21.9998 11.5703 21.9293 11.397 21.799C9.53705 20.193 3.99805 14.993 3.99805 10C3.99805 7.87827 4.8409 5.84344 6.34119 4.34315C7.84148 2.84285 9.87631 2 11.998 2C14.1198 2 16.1546 2.84285 17.6549 4.34315C19.1552 5.84344 19.998 7.87827 19.998 10Z" stroke="#FE6006" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-    <path d="M12 13C13.6569 13 15 11.6569 15 10C15 8.34315 13.6569 7 12 7C10.3431 7 9 8.34315 9 10C9 11.6569 10.3431 13 12 13Z" stroke="#FE6006" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-  </svg>
-);
+const classes = ["Class 6", "Class 7", "Class 8", "Class 9", "Class 10"];
+const boards  = ["CBSE", "ICSE", "State Board"];
 
-const EmailIcon = () => (
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M20 4H4C2.89543 4 2 4.89543 2 6V18C2 19.1046 2.89543 20 4 20H20C21.1046 20 22 19.1046 22 18V6C22 4.89543 21.1046 4 20 4Z" stroke="#FE6006" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-    <path d="M22 7L13.03 12.7C12.7213 12.8934 12.3643 12.996 12 12.996C11.6357 12.996 11.2787 12.8934 10.97 12.7L2 7" stroke="#FE6006" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-  </svg>
-);
+// ── Dropdown ─────────────────────────────────────────────────────────────────
 
-const PhoneIcon = () => (
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M22.0014 16.92V19.92C22.0025 20.1985 21.9455 20.4741 21.8339 20.7293C21.7223 20.9845 21.5587 21.2136 21.3535 21.4018C21.1483 21.5901 20.906 21.7335 20.6421 21.8227C20.3783 21.9119 20.0988 21.945 19.8214 21.92C16.7442 21.5856 13.7884 20.5341 11.1914 18.85C8.77523 17.3146 6.72673 15.2661 5.1914 12.85C3.50138 10.2412 2.44964 7.27097 2.1214 4.17997C2.09641 3.90344 2.12927 3.62474 2.2179 3.3616C2.30652 3.09846 2.44897 2.85666 2.63616 2.6516C2.82336 2.44653 3.0512 2.28268 3.30519 2.1705C3.55917 2.05831 3.83374 2.00024 4.1114 1.99997H7.1114C7.5967 1.9952 8.06719 2.16705 8.43516 2.48351C8.80313 2.79996 9.04348 3.23942 9.1114 3.71997C9.23802 4.68004 9.47285 5.6227 9.8114 6.52997C9.94594 6.8879 9.97506 7.27689 9.8953 7.65086C9.81555 8.02482 9.63026 8.36809 9.3614 8.63998L8.0914 9.90997C9.51495 12.4135 11.5879 14.4864 14.0914 15.91L15.3614 14.64C15.6333 14.3711 15.9766 14.1858 16.3505 14.1061C16.7245 14.0263 17.1135 14.0554 17.4714 14.19C18.3787 14.5285 19.3213 14.7634 20.2814 14.89C20.7672 14.9585 21.2108 15.2032 21.5279 15.5775C21.8451 15.9518 22.0136 16.4296 22.0014 16.92Z" stroke="#FE6006" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-  </svg>
-);
-
-const WhatsappIcon = () => (
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M7.9 20C9.80858 20.9791 12.0041 21.2443 14.0909 20.7478C16.1777 20.2514 18.0186 19.0259 19.2818 17.2922C20.545 15.5586 21.1474 13.4308 20.9806 11.2922C20.8137 9.15366 19.8886 7.14502 18.3718 5.62824C16.855 4.11146 14.8464 3.1863 12.7078 3.01946C10.5693 2.85263 8.44147 3.45509 6.70782 4.71829C4.97417 5.98149 3.74869 7.82236 3.25222 9.90916C2.75575 11.996 3.02094 14.1915 4 16.1L2 22L7.9 20Z" stroke="#FE6006" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-  </svg>
-);
-
-const ChevronDown = () => (
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M6 9L12 15L18 9" stroke="#072E83" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-  </svg>
-);
-
-function AddressCard({ icon, iconBg, label, value, subValue }: {
-  icon: React.ReactNode;
-  iconBg: string;
-  label: string;
+function Dropdown({
+  placeholder,
+  options,
+  value,
+  onChange,
+}: {
+  placeholder: string;
+  options: string[];
   value: string;
-  subValue?: string;
+  onChange: (v: string) => void;
 }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handler = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("mousedown", handler);
+    return () => document.removeEventListener("mousedown", handler);
+  }, []);
+
   return (
-    <div className="flex items-start gap-4 p-4 bg-[#F2F2F7] rounded-2xl">
-      <div className="p-2.5 rounded-lg shrink-0" style={{ backgroundColor: iconBg }}>
-        {icon}
-      </div>
-      <div className="flex flex-col gap-1">
-        <span className="text-[#FF4600] text-xl font-medium leading-[30px]" style={{ fontFamily: "Poppins, sans-serif" }}>
-          {label}
-        </span>
-        <span className="text-[#343654] text-lg font-normal leading-[27px] whitespace-pre-line break-all" style={{ fontFamily: "Poppins, sans-serif" }}>
-          {value}
-        </span>
-        {subValue && (
-          <span className="text-[#9899B3] text-sm font-normal leading-[21px]" style={{ fontFamily: "Poppins, sans-serif" }}>
-            {subValue}
-          </span>
-        )}
-      </div>
+    <div className="relative" ref={ref}>
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        className="w-full flex items-center justify-between px-4 py-3.5 rounded-xl text-[14px] transition-all border-none cursor-pointer text-left"
+        style={{
+          background: "white",
+          border: open ? "1.5px solid #1A3A8F" : "1.5px solid #E8ECF4",
+          color: value ? "#1C2333" : "#9CA3AF",
+          boxShadow: open ? "0 0 0 3px rgba(26,58,143,0.08)" : "none",
+        }}
+      >
+        {value || placeholder}
+        <ChevronDown
+          size={15}
+          style={{
+            color: "#9CA3AF",
+            transform: open ? "rotate(180deg)" : "rotate(0deg)",
+            transition: "transform 0.2s",
+          }}
+        />
+      </button>
+
+      {open && (
+        <div
+          className="absolute top-[calc(100%+6px)] left-0 right-0 z-20 rounded-xl overflow-hidden"
+          style={{
+            background: "white",
+            border: "1.5px solid #E8ECF4",
+            boxShadow: "0 8px 24px rgba(0,0,0,0.10)",
+            animation: "ssDropIn 0.14s ease",
+          }}
+        >
+          {options.map((opt) => (
+            <button
+              key={opt}
+              type="button"
+              onClick={() => { onChange(opt); setOpen(false); }}
+              className="w-full flex items-center px-4 py-3 text-[14px] text-left border-none cursor-pointer transition-colors"
+              style={{
+                background: value === opt ? "#EEF3FF" : "white",
+                color: value === opt ? "#1A3A8F" : "#374151",
+                fontWeight: value === opt ? 600 : 400,
+              }}
+            >
+              {opt}
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
 
+// ── Address Card ──────────────────────────────────────────────────────────────
+
+function AddressCard({
+  icon: Icon,
+  color,
+  bg,
+  label,
+  value,
+  subValue,
+  href,
+}: {
+  icon: React.ElementType;
+  color: string;
+  bg: string;
+  label: string;
+  value: string;
+  subValue?: string;
+  href?: string;
+}) {
+  const content = (
+    <div
+      className="flex items-start gap-4 p-5 rounded-2xl transition-all duration-200 hover:-translate-y-0.5 group"
+      style={{
+        background: "rgba(255,255,255,0.04)",
+        border: "1px solid rgba(255,255,255,0.08)",
+      }}
+    >
+      <div
+        className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 transition-transform duration-200 group-hover:scale-110"
+        style={{ background: bg }}
+      >
+        <Icon size={18} style={{ color }} />
+      </div>
+      <div className="flex flex-col gap-1 min-w-0">
+        <p className="text-[11px] font-bold text-[#FF6B2C] uppercase tracking-widest">
+          {label}
+        </p>
+        <p className="text-[13.5px] font-semibold text-white leading-snug break-words">
+          {value}
+        </p>
+        {subValue && (
+          <p className="text-[12px] text-[#94A3B8] mt-0.5">{subValue}</p>
+        )}
+      </div>
+    </div>
+  );
+
+  if (href) {
+    return (
+      <a href={href} style={{ textDecoration: "none" }}>
+        {content}
+      </a>
+    );
+  }
+  return content;
+}
+
+// ── Main Component ────────────────────────────────────────────────────────────
+
 export default function ContactSection() {
-  const [name, setName] = useState("");
-  const [phone, setPhone] = useState("");
+  const [name,          setName]          = useState("");
+  const [phone,         setPhone]         = useState("");
   const [selectedClass, setSelectedClass] = useState("");
   const [selectedBoard, setSelectedBoard] = useState("");
-  const [saveInfo, setSaveInfo] = useState(false);
-  const [classOpen, setClassOpen] = useState(false);
-  const [boardOpen, setBoardOpen] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle");
+  const [consent,       setConsent]       = useState(false);
+  const [isSubmitting,  setIsSubmitting]  = useState(false);
+  const [success,       setSuccess]       = useState(false);
+  const [error,         setError]         = useState("");
 
-  const classes = ["Class 6", "Class 7", "Class 8", "Class 9", "Class 10"];
-  const boards = ["CBSE", "ICSE", "State Board"];
-
-  const handleSubmit = async () => {
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
     if (!name || !phone) return;
     setIsSubmitting(true);
-    setSubmitStatus("idle");
+    setError("");
     try {
       await submitContactForm({
         name,
         phone,
         board: selectedBoard || undefined,
         source: "other",
-        consent: saveInfo,
+        consent,
       });
-      setSubmitStatus("success");
-      setName("");
-      setPhone("");
-      setSelectedClass("");
-      setSelectedBoard("");
-      setSaveInfo(false);
-    } catch {
-      setSubmitStatus("error");
+      setSuccess(true);
+    } catch (err: any) {
+      setError(err.message || "Something went wrong. Please try again.");
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  const inputClass = "w-full h-[75px] px-5 text-lg font-normal leading-[27px] rounded-lg text-[#262626] placeholder-[#9899B3] outline-none focus:outline-[#042F87] transition-all";
-  const inputStyle = { outline: "1px solid #E2E0E5", fontFamily: "Poppins, sans-serif" };
-
   return (
-    <section className="w-full py-16 sm:py-20 px-4 sm:px-6 lg:px-10">
-      <div className="max-w-7xl mx-auto flex flex-col gap-16">
+    <section className="w-full py-16 sm:py-20 px-4 sm:px-6 lg:px-10 bg-white">
+      <div className="max-w-6xl mx-auto flex flex-col gap-12">
 
         {/* ── Header ── */}
-        <div className="flex flex-col items-center text-center gap-4 max-w-2xl mx-auto">
-          <h2
-            className="text-[#262626] font-bold text-3xl sm:text-4xl lg:text-[48px]"
-            style={{ lineHeight: "57.6px", fontFamily: "Poppins, sans-serif" }}
-          >
+        <div className="flex flex-col items-center text-center gap-3">
+          <span className="inline-block text-xs sm:text-sm font-bold text-[#FF6B2C] uppercase tracking-widest">
+            Get In Touch
+          </span>
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#1C2333] leading-tight">
             The Way to Contact Us
           </h2>
-          <p
-            className="text-[#474967] font-normal text-base sm:text-lg"
-            style={{ lineHeight: "27px", fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-          >
-            Online courses offer flexible, accessible learning for personal and professional growth. They cover diverse topics, allowing you to study anytime, anywhere, at your own pace.
+          <p className="text-[#6B7280] text-sm sm:text-base max-w-xl leading-relaxed">
+            Reach out to us via any of the channels below or fill the form and
+            one of our academic mentors will get back to you within 24 hours.
           </p>
         </div>
 
         {/* ── Google Map ── */}
-        <div className="w-full rounded-[10px] overflow-hidden" style={{ height: "500px", boxShadow: "0px 4.71px 7.07px -4.71px rgba(0,0,0,0.10), 0px 11.78px 17.67px -3.53px rgba(0,0,0,0.10)" }}>
+        <div
+          className="w-full rounded-2xl overflow-hidden"
+          style={{
+            height: 400,
+            border: "1px solid #E8ECF4",
+            boxShadow: "0 4px 24px rgba(11,31,75,0.08)",
+          }}
+        >
           <iframe
             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d219.31057287141067!2d77.04010103345085!3d28.420187239936176!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d229c4a61db17%3A0x877fd1e1cd668cac!2sSpazedge!5e0!3m2!1sen!2sin!4v1775043698799!5m2!1sen!2sin"
             width="100%"
@@ -137,184 +213,227 @@ export default function ContactSection() {
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
             title="SkillSnap Learning location"
-            />
+          />
         </div>
 
         {/* ── Form + Addresses ── */}
-        <div className="flex flex-col lg:flex-row gap-16 lg:gap-20 items-start">
+        <div className="flex flex-col lg:flex-row gap-10 items-start">
 
           {/* ── Left: Form ── */}
-          <div className="flex flex-col gap-10 w-full lg:w-[450px] shrink-0">
-            <div className="flex flex-col gap-6">
+          <div
+            className="w-full lg:w-[440px] flex-shrink-0 p-6 sm:p-8 rounded-3xl"
+            style={{
+              border: "1px solid #E8ECF4",
+              boxShadow: "0 4px 24px rgba(11,31,75,0.06)",
+            }}
+          >
+            <h3 className="text-[16px] font-bold text-[#1C2333] mb-6">
+              Book a Free Demo
+            </h3>
 
-              {/* Name */}
-              <input
-                type="text"
-                placeholder="Your Name"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                className={inputClass}
-                style={inputStyle}
-              />
-
-              {/* Phone */}
-              <input
-                type="tel"
-                placeholder="Phone Number"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                className={inputClass}
-                style={inputStyle}
-              />
-
-              {/* Select Class */}
-              <div className="relative">
-                <button
-                  onClick={() => { setClassOpen(!classOpen); setBoardOpen(false); }}
-                  className="w-full h-[75px] px-5 flex items-center justify-between rounded-lg bg-white"
-                  style={inputStyle}
+            {success ? (
+              <div className="flex flex-col items-center gap-4 py-10 text-center">
+                <div
+                  className="w-14 h-14 rounded-full flex items-center justify-center"
+                  style={{ background: "#ECFDF5" }}
                 >
-                  <span className={`text-lg font-normal leading-[27px] ${selectedClass ? "text-[#262626]" : "text-[#9899B3]"}`} style={{ fontFamily: "Poppins, sans-serif" }}>
-                    {selectedClass || "Select Class"}
-                  </span>
-                  <ChevronDown />
-                </button>
-                {classOpen && (
-                  <div className="absolute top-full left-0 right-0 bg-white rounded-lg shadow-lg z-20 mt-1" style={{ outline: "1px solid #E2E0E5" }}>
-                    {classes.map((cls) => (
-                      <button
-                        key={cls}
-                        onClick={() => { setSelectedClass(cls); setClassOpen(false); }}
-                        className="w-full px-5 py-3 text-left text-base text-[#262626] hover:bg-[#F2F2F7] transition-colors"
-                        style={{ fontFamily: "Poppins, sans-serif" }}
-                      >
-                        {cls}
-                      </button>
-                    ))}
-                  </div>
-                )}
+                  <CheckCircle size={28} style={{ color: "#16A34A" }} />
+                </div>
+                <h4 className="text-[16px] font-bold text-[#1C2333]">We'll be in touch soon!</h4>
+                <p className="text-[13px] text-[#6B7280] max-w-xs">
+                  Thanks {name}! One of our academic mentors will call you within 24 hours.
+                </p>
               </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="flex flex-col gap-4">
 
-              {/* Select Board */}
-              <div className="relative">
-                <button
-                  onClick={() => { setBoardOpen(!boardOpen); setClassOpen(false); }}
-                  className="w-full h-[75px] px-5 flex items-center justify-between rounded-lg bg-white"
-                  style={inputStyle}
-                >
-                  <span className={`text-lg font-normal leading-[27px] ${selectedBoard ? "text-[#262626]" : "text-[#9899B3]"}`} style={{ fontFamily: "Poppins, sans-serif" }}>
-                    {selectedBoard || "Select Board"}
+                {/* Name */}
+                <div className="relative">
+                  <User
+                    size={15}
+                    className="absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"
+                    style={{ color: "#9CA3AF" }}
+                  />
+                  <input
+                    type="text"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Your Name"
+                    required
+                    className="w-full pl-10 pr-4 py-3.5 rounded-xl text-[14px] outline-none transition-all"
+                    style={{ border: "1.5px solid #E8ECF4", color: "#1C2333", background: "white" }}
+                    onFocus={(e) => {
+                      e.target.style.borderColor = "#1A3A8F";
+                      e.target.style.boxShadow = "0 0 0 3px rgba(26,58,143,0.08)";
+                    }}
+                    onBlur={(e) => {
+                      e.target.style.borderColor = "#E8ECF4";
+                      e.target.style.boxShadow = "none";
+                    }}
+                  />
+                </div>
+
+                {/* Phone */}
+                <div className="relative">
+                  <Phone
+                    size={15}
+                    className="absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"
+                    style={{ color: "#9CA3AF" }}
+                  />
+                  <input
+                    type="tel"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    placeholder="Phone Number"
+                    required
+                    className="w-full pl-10 pr-4 py-3.5 rounded-xl text-[14px] outline-none transition-all"
+                    style={{ border: "1.5px solid #E8ECF4", color: "#1C2333", background: "white" }}
+                    onFocus={(e) => {
+                      e.target.style.borderColor = "#1A3A8F";
+                      e.target.style.boxShadow = "0 0 0 3px rgba(26,58,143,0.08)";
+                    }}
+                    onBlur={(e) => {
+                      e.target.style.borderColor = "#E8ECF4";
+                      e.target.style.boxShadow = "none";
+                    }}
+                  />
+                </div>
+
+                {/* Class + Board */}
+                <div className="grid grid-cols-2 gap-3">
+                  <Dropdown
+                    placeholder="Select Class"
+                    options={classes}
+                    value={selectedClass}
+                    onChange={setSelectedClass}
+                  />
+                  <Dropdown
+                    placeholder="Select Board"
+                    options={boards}
+                    value={selectedBoard}
+                    onChange={setSelectedBoard}
+                  />
+                </div>
+
+                {/* Consent */}
+                <label className="flex items-start gap-3 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={consent}
+                    onChange={(e) => setConsent(e.target.checked)}
+                    className="mt-1 w-4 h-4 flex-shrink-0 cursor-pointer"
+                    style={{ accentColor: "#1A3A8F" }}
+                  />
+                  <span className="text-[12px] text-[#6B7280] leading-relaxed">
+                    I authorise SkillSnap & its representatives to contact me via
+                    Email/SMS/WhatsApp/Call. This will override DND/NDNC.
                   </span>
-                  <ChevronDown />
-                </button>
-                {boardOpen && (
-                  <div className="absolute top-full left-0 right-0 bg-white rounded-lg shadow-lg z-20 mt-1" style={{ outline: "1px solid #E2E0E5" }}>
-                    {boards.map((board) => (
-                      <button
-                        key={board}
-                        onClick={() => { setSelectedBoard(board); setBoardOpen(false); }}
-                        className="w-full px-5 py-3 text-left text-base text-[#262626] hover:bg-[#F2F2F7] transition-colors"
-                        style={{ fontFamily: "Poppins, sans-serif" }}
-                      >
-                        {board}
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              {/* Save info checkbox */}
-              <div className="flex items-center gap-3">
-                <input
-                  type="checkbox"
-                  id="saveInfo"
-                  checked={saveInfo}
-                  onChange={(e) => setSaveInfo(e.target.checked)}
-                  className="w-4 h-4 rounded border-[#666885] cursor-pointer"
-                />
-                <label htmlFor="saveInfo" className="text-[#666885] text-base font-normal leading-6 cursor-pointer" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-                  I authorise SkillSnap & its representatives to contact me with updates and notifications via Email/SMS/What&apos;sApp/Call. This will override DND/NDNC.
                 </label>
-              </div>
-            </div>
 
-            {/* Submit status */}
-            {submitStatus === "success" && (
-              <p className="text-sm text-green-600 font-medium text-center" style={{ fontFamily: "Poppins, sans-serif" }}>
-                Thank you! We will contact you soon.
-              </p>
-            )}
-            {submitStatus === "error" && (
-              <p className="text-sm text-red-500 font-medium text-center" style={{ fontFamily: "Poppins, sans-serif" }}>
-                Something went wrong. Please try again.
-              </p>
-            )}
+                {/* Error */}
+                {error && (
+                  <p className="text-[13px] text-red-500 font-medium text-center">{error}</p>
+                )}
 
-            {/* Submit button */}
-            <button
-              onClick={handleSubmit}
-              disabled={isSubmitting}
-              className="w-full py-4 px-10 bg-[#042F87] rounded-[10px] text-[#E2E0E5] text-base font-semibold leading-6 hover:bg-[#031f5a] transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
-              style={{ fontFamily: "Poppins, sans-serif" }}
-            >
-              {isSubmitting ? "Submitting..." : "Submit now"}
-            </button>
+                {/* Submit */}
+                <button
+                  type="submit"
+                  disabled={isSubmitting || !name || !phone}
+                  className="w-full py-4 rounded-xl text-[15px] font-bold text-white transition-all border-none cursor-pointer mt-1"
+                  style={{
+                    background: isSubmitting || !name || !phone ? "#D1D5DB" : "#1A3A8F",
+                    boxShadow: isSubmitting || !name || !phone ? "none" : "0 4px 16px rgba(26,58,143,0.30)",
+                    cursor: isSubmitting || !name || !phone ? "not-allowed" : "pointer",
+                  }}
+                  onMouseEnter={(e) => {
+                    if (!isSubmitting && name && phone)
+                      (e.target as HTMLButtonElement).style.transform = "translateY(-1px)";
+                  }}
+                  onMouseLeave={(e) => {
+                    (e.target as HTMLButtonElement).style.transform = "translateY(0)";
+                  }}
+                >
+                  {isSubmitting ? "Submitting..." : "Book Free Demo →"}
+                </button>
+              </form>
+            )}
           </div>
 
           {/* ── Right: Addresses ── */}
-          <div className="flex-1 flex flex-col gap-6 p-6 bg-white rounded-3xl" style={{ outline: "1px solid #E2E0E5" }}>
-            <h3 className="text-[#141420] text-[28px] font-semibold leading-[42px]" style={{ fontFamily: "Poppins, sans-serif" }}>
-              Our Addresses
-            </h3>
-
-            <div className="flex flex-col gap-6">
-              {/* Operations — full width */}
-              <AddressCard
-                icon={<LocationIcon />}
-                iconBg="rgba(254, 96, 6, 0.20)"
-                label="Operations"
-                value={"218-219, Tower-A, Spaze Edge, Sector 47\nGurugram, Haryana – 122018"}
-              />
-
-              {/* Registered + Email — 2 col */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <AddressCard
-                  icon={<LocationIcon />}
-                  iconBg="rgba(254, 96, 6, 0.20)"
-                  label="Registered Address"
-                  value={"216, Kakru, Ambala – 134003\nHaryana, India"}
-                />
-                <AddressCard
-                  icon={<EmailIcon />}
-                  iconBg="rgba(255, 70, 0, 0.20)"
-                  label="Email Us"
-                  value="info@skillsnaplearning.com"
-                  subValue="We'll get back to you in 24 hours"
-                />
-              </div>
-
-              {/* Call + Whatsapp — 2 col */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <AddressCard
-                  icon={<PhoneIcon />}
-                  iconBg="rgba(255, 70, 0, 0.20)"
-                  label="Call us"
-                  value="+91 9217374255"
-                  subValue="Mon - Sat, 9 AM to 7 PM"
-                />
-                <AddressCard
-                  icon={<WhatsappIcon />}
-                  iconBg="rgba(255, 70, 0, 0.20)"
-                  label="Whatsapp"
-                  value="+91 9311933962"
-                  subValue="Message us anytime"
-                />
-              </div>
+          <div
+            className="flex-1 flex flex-col gap-4 p-6 sm:p-8 rounded-3xl"
+            style={{ background: "#0B1F4B" }}
+          >
+            <div className="mb-2">
+              <span className="text-xs font-bold text-[#FF6B2C] uppercase tracking-widest">
+                Find Us
+              </span>
+              <h3 className="text-[18px] font-bold text-white mt-1">
+                Our Addresses
+              </h3>
             </div>
-          </div>
 
+            {/* Operations — full width */}
+            <AddressCard
+              icon={MapPin}
+              color="#60A5FA"
+              bg="rgba(96,165,250,0.12)"
+              label="Operations"
+              value="218-219, Tower-A, Spaze Edge, Sector 47, Gurugram, Haryana – 122018"
+            />
+
+            {/* Registered + Email */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <AddressCard
+                icon={MapPin}
+                color="#60A5FA"
+                bg="rgba(96,165,250,0.12)"
+                label="Registered Address"
+                value="216, Kakru, Ambala – 134003, Haryana, India"
+              />
+              <AddressCard
+                icon={Mail}
+                color="#A78BFA"
+                bg="rgba(167,139,250,0.12)"
+                label="Email Us"
+                value="info@skillsnaplearning.com"
+                subValue="We'll reply within 24 hours"
+                href="mailto:info@skillsnaplearning.com"
+              />
+            </div>
+
+            {/* Call + WhatsApp */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <AddressCard
+                icon={Phone}
+                color="#34D399"
+                bg="rgba(52,211,153,0.12)"
+                label="Call Us"
+                value="+91 9217374255"
+                subValue="Mon – Sat, 9 AM to 7 PM"
+                href="tel:+919217374255"
+              />
+              <AddressCard
+                icon={MessageCircle}
+                color="#FBBF24"
+                bg="rgba(251,191,36,0.12)"
+                label="WhatsApp"
+                value="+91 9311933962"
+                subValue="Message us anytime"
+                href="https://wa.me/919311933962"
+              />
+            </div>
+
+          </div>
         </div>
       </div>
+
+      <style>{`
+        @keyframes ssDropIn {
+          from { opacity: 0; transform: translateY(-6px); }
+          to   { opacity: 1; transform: translateY(0); }
+        }
+      `}</style>
     </section>
   );
 }
