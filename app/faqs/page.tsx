@@ -1,4 +1,4 @@
-
+// app/faqs/page.tsx
 import FAQHeader from "@/components/faq/FAQHeader";
 import FAQSection from "@/components/faq/FAQSection";
 import ContactSection from "@/components/faq/ContactSection";
@@ -7,9 +7,8 @@ import Footer from "@/components/shared/Footer";
 
 export default function FAQPage() {
   return (
-    <main className="bg-[#f8fafc]">
+    <main className="bg-white">
       <Navbar />
-
       <FAQHeader />
       <FAQSection />
       <ContactSection />
