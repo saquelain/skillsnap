@@ -73,6 +73,7 @@ type ClassSection = {
 const classSections: ClassSection[] = [
   { label: "CBSE Board",      slug: "cbse-board",      icon: BookOpen,     thirdCol: cbseTypes, thirdPrefix: (c, i) => `/cbse-board/${c}-${i}`      },
   { label: "NCERT Solutions", slug: "ncert-solutions", icon: BookMarked,   thirdCol: subjects,  thirdPrefix: (c, i) => `/ncert-solutions/${c}-${i}`  },
+  { label: "Academics", slug: "academics", icon: BookMarked,   thirdCol: subjects,  thirdPrefix: (c, i) => `/academics/${c}-${i}`  },
   { label: "MCQs",            slug: "mcqs",            icon: ClipboardList, thirdCol: subjects,  thirdPrefix: (c, i) => `/mcqs/${c}-${i}`             },
   { label: "Worksheets",      slug: "worksheet",       icon: ScrollText,   thirdCol: subjects,  thirdPrefix: (c, i) => `/worksheet/${c}-${i}`        },
 ];
