@@ -25,7 +25,7 @@ export async function generateMetadata({
   try {
     const { question } = await getQAQuestionBySlug(slug);
     return {
-      title: `${question.questionText} | SkillSnap Learning`,
+      title: `${question.questionText}`,
       description: `Practice this MCQ question on ${question.subject?.name} for Class ${question.classLevel}.`,
       alternates: {
         canonical: `https://www.skillsnaplearning.com/question-answer/${slug}`,
