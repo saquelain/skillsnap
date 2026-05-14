@@ -19,6 +19,7 @@ import {
   Menu,
   X,
   Phone,
+  Sparkles,
 } from "lucide-react";
 
 // ── Data ────────────────────────────────────────────────────────────────────
@@ -178,8 +179,9 @@ function ResourcesPanel({ onClose }: { onClose: () => void }) {
   const [classIdx, setClassIdx]     = useState(0);
   const [engIdx, setEngIdx]         = useState(0);
 
-  const isEnglish   = sectionIdx === 4;
-  const activeSection = classSections[sectionIdx];
+  const isEnglish    = sectionIdx === 4;
+  const isFunFacts   = sectionIdx === 5;
+  const activeSection = isFunFacts ? null : classSections[sectionIdx];
   const activeClass   = classes[classIdx];
 
   return (
@@ -216,93 +218,104 @@ function ResourcesPanel({ onClose }: { onClose: () => void }) {
           onHover={() => { setSectionIdx(4); setEngIdx(0); }}
           href="/english"
         />
+        <ColItem
+          label="Fun & Facts"
+          Icon={Sparkles}
+          active={sectionIdx === 5}
+          onHover={() => { setSectionIdx(5); }}
+          href="/fun-facts"
+        />
       </div>
+      {!isFunFacts && (
+        <>
 
-      <ColDivider />
+        <ColDivider />
 
-      {/* Col 2 */}
-      <div style={{ width: 170, padding: "10px 6px", flexShrink: 0 }}>
-        {!isEnglish ? (
-          <>
-            <p className="px-3 py-1.5 text-[10.5px] font-bold uppercase tracking-[0.7px]" style={{ color: MUTED }}>
-              Class
-            </p>
-            {classes.map((cls, i) => (
-              <ColItem
-                key={cls.slug}
-                label={cls.label}
-                active={classIdx === i}
-                onHover={() => setClassIdx(i)}
-                href={activeSection ? `/${activeSection.slug}/${cls.slug}` : "#"}
-              />
-            ))}
-          </>
-        ) : (
-          <>
-            <p className="px-3 py-1.5 text-[10.5px] font-bold uppercase tracking-[0.7px]" style={{ color: MUTED }}>
-              Category
-            </p>
-            {englishCategories.map((cat, i) => (
-              <ColItem
-                key={cat.slug}
-                label={cat.label}
-                Icon={cat.icon}
-                active={engIdx === i}
-                onHover={() => setEngIdx(i)}
-                href={`/english/${cat.slug}`}
-              />
-            ))}
-          </>
-        )}
-      </div>
+        {/* Col 2 */}
+        <div style={{ width: 170, padding: "10px 6px", flexShrink: 0 }}>
+          {!isEnglish && !isFunFacts ? (
+            <>
+              <p className="px-3 py-1.5 text-[10.5px] font-bold uppercase tracking-[0.7px]" style={{ color: MUTED }}>
+                Class
+              </p>
+              {classes.map((cls, i) => (
+                <ColItem
+                  key={cls.slug}
+                  label={cls.label}
+                  active={classIdx === i}
+                  onHover={() => setClassIdx(i)}
+                  href={activeSection ? `/${activeSection.slug}/${cls.slug}` : "#"}
+                />
+              ))}
+            </>
+          ) : isEnglish ? (
+            <>
+              <p className="px-3 py-1.5 text-[10.5px] font-bold uppercase tracking-[0.7px]" style={{ color: MUTED }}>
+                Category
+              </p>
+              {englishCategories.map((cat, i) => (
+                <ColItem
+                  key={cat.slug}
+                  label={cat.label}
+                  Icon={cat.icon}
+                  active={engIdx === i}
+                  onHover={() => setEngIdx(i)}
+                  href={`/english/${cat.slug}`}
+                />
+              ))}
+            </>
+          ) : null}
+        </div>
 
-      <ColDivider />
+        <ColDivider />
 
-      {/* Col 3 */}
-      <div style={{ width: 185, padding: "10px 6px", flexShrink: 0 }}>
-        {!isEnglish && activeSection ? (
-          <>
-            <p className="px-3 py-1.5 text-[10.5px] font-bold uppercase tracking-[0.7px]" style={{ color: MUTED }}>
-              Type
-            </p>
-            {activeSection.thirdCol.map((item) => (
+        {/* Col 3 */}
+        <div style={{ width: 185, padding: "10px 6px", flexShrink: 0 }}>
+          {!isEnglish && activeSection ? (
+            <>
+              <p className="px-3 py-1.5 text-[10.5px] font-bold uppercase tracking-[0.7px]" style={{ color: MUTED }}>
+                Type
+              </p>
+              {activeSection.thirdCol.map((item) => (
+                <LeafLink
+                  key={item.slug}
+                  label={item.label}
+                  href={activeSection.thirdPrefix(activeClass.slug, item.slug)}
+                  Icon={item.icon}
+                  onClose={onClose}
+                />
+              ))}
+            </>
+          ) : isEnglish && engIdx === 2 ? (
+            <>
+              <p className="px-3 py-1.5 text-[10.5px] font-bold uppercase tracking-[0.7px]" style={{ color: MUTED }}>
+                Grammar Topics
+              </p>
+              {grammarTopics.map((t) => (
+                <LeafLink
+                  key={t.slug}
+                  label={t.label}
+                  href={`/english/grammar/${t.slug}`}
+                  onClose={onClose}
+                />
+              ))}
+            </>
+          ) : isEnglish ? (
+            <>
+              <p className="px-3 py-1.5 text-[10.5px] font-bold uppercase tracking-[0.7px]" style={{ color: MUTED }}>
+                Resources
+              </p>
               <LeafLink
-                key={item.slug}
-                label={item.label}
-                href={activeSection.thirdPrefix(activeClass.slug, item.slug)}
-                Icon={item.icon}
+                label={`View All ${englishCategories[engIdx]?.label}`}
+                href={`/english/${englishCategories[engIdx]?.slug}`}
+                Icon={englishCategories[engIdx]?.icon}
                 onClose={onClose}
               />
-            ))}
-          </>
-        ) : isEnglish && engIdx === 2 ? (
-          <>
-            <p className="px-3 py-1.5 text-[10.5px] font-bold uppercase tracking-[0.7px]" style={{ color: MUTED }}>
-              Grammar Topics
-            </p>
-            {grammarTopics.map((t) => (
-              <LeafLink
-                key={t.slug}
-                label={t.label}
-                href={`/english/grammar/${t.slug}`}
-                onClose={onClose}
-              />
-            ))}
-          </>
-        ) : isEnglish ? (
-          <>
-            <p className="px-3 py-1.5 text-[10.5px] font-bold uppercase tracking-[0.7px]" style={{ color: MUTED }}>
-              Resources
-            </p>
-            <LeafLink
-              label={`View All ${englishCategories[engIdx]?.label}`}
-              href={`/english/${englishCategories[engIdx]?.slug}`}
-              Icon={englishCategories[engIdx]?.icon}
-              onClose={onClose}
-            />
-          </>
-        ) : null}
-      </div>
+            </>
+          ) : null}
+        </div>
+        </>
+      )}
     </div>
   );
 }
@@ -570,6 +583,15 @@ export default function Navbar({ activePage, showEnrollButton, showMobileMenu, c
                   ))}
                 </MobileAccordion>
               </MobileAccordion>
+
+              <Link
+                href="/fun-facts"
+                onClick={() => setMenuOpen(false)}
+                className="px-4 py-3 rounded-xl text-[15px] font-semibold hover:bg-[#F5F5F7]"
+                style={{ color: TEXT, textDecoration: "none" }}
+              >
+                Fun & Facts
+              </Link>
 
               <Link
                 href="/blog"
