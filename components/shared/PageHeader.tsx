@@ -1,6 +1,5 @@
+// components/shared/PageHeader.tsx
 "use client";
-
-import { motion } from "framer-motion";
 
 type PageHeaderProps = {
   title: string;
@@ -9,25 +8,32 @@ type PageHeaderProps = {
 
 export default function PageHeader({ title, subtitle }: PageHeaderProps) {
   return (
-    <div className="bg-[#FE60061A] min-h-[220px] flex flex-col justify-center text-center px-4 shadow-sm">
-      <div className="max-w-3xl mx-auto space-y-4">
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-          className="text-2xl lg:text-4xl font-bold text-orange-600 leading-tight"
-        >
+    <section
+      className="w-full py-16 sm:py-20 px-4 sm:px-6 lg:px-10 relative overflow-hidden"
+      style={{ background: "#0B1F4B" }}
+    >
+      {/* Background accents */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          backgroundImage: `radial-gradient(circle at 15% 50%, rgba(26,58,143,0.7) 0%, transparent 50%),
+                            radial-gradient(circle at 85% 50%, rgba(255,107,44,0.08) 0%, transparent 50%)`,
+        }}
+      />
+
+      <div className="max-w-4xl mx-auto relative z-10 flex flex-col items-center text-center gap-5">
+
+        {/* Title */}
+        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight">
           {title}
-        </motion.h1>
-        <motion.p
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
-          className="text-base text-gray-700"
-        >
+        </h1>
+
+        {/* Subtitle */}
+        <p className="text-[#94A3B8] text-base sm:text-lg max-w-2xl leading-relaxed">
           {subtitle}
-        </motion.p>
+        </p>
+
       </div>
-    </div>
+    </section>
   );
 }
