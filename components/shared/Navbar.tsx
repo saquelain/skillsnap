@@ -20,6 +20,9 @@ import {
   X,
   Phone,
   Sparkles,
+  Atom,
+  TestTube2,
+  Leaf,
 } from "lucide-react";
 
 // ── Data ────────────────────────────────────────────────────────────────────
@@ -44,6 +47,13 @@ const subjects = [
   { label: "Science",        slug: "science",        icon: FlaskConical },
   { label: "Social Science", slug: "social-science", icon: Globe        },
   { label: "English",        slug: "english",        icon: BookOpen     },
+];
+
+const academicsSubjects = [
+  { label: "Physics",   slug: "physics",   icon: Atom },
+  { label: "Chemistry", slug: "chemistry", icon: TestTube2 },
+  { label: "Biology",   slug: "biology",   icon: Leaf },
+  { label: "Maths",     slug: "maths",     icon: Calculator   },
 ];
 
 const englishCategories = [
@@ -73,7 +83,7 @@ type ClassSection = {
 const classSections: ClassSection[] = [
   { label: "CBSE Board",      slug: "cbse-board",      icon: BookOpen,     thirdCol: cbseTypes, thirdPrefix: (c, i) => `/cbse-board/${c}-${i}`      },
   { label: "NCERT Solutions", slug: "ncert-solutions", icon: BookMarked,   thirdCol: subjects,  thirdPrefix: (c, i) => `/ncert-solutions/${c}-${i}`  },
-  { label: "Academics", slug: "academics", icon: BookMarked,   thirdCol: subjects,  thirdPrefix: (c, i) => `/academics/${c}-${i}`  },
+  { label: "Academics", slug: "academics", icon: BookMarked,   thirdCol: academicsSubjects,  thirdPrefix: (c, i) => `/academics/${c}-${i}`  },
   { label: "MCQs",            slug: "mcqs",            icon: ClipboardList, thirdCol: subjects,  thirdPrefix: (c, i) => `/mcqs/${c}-${i}`             },
   { label: "Worksheets",      slug: "worksheet",       icon: ScrollText,   thirdCol: subjects,  thirdPrefix: (c, i) => `/worksheet/${c}-${i}`        },
 ];
