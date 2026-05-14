@@ -1,84 +1,136 @@
+// components/why/StrugglingSection.tsx
+"use client";
+
 import React from "react";
-import { CheckCircle2, XCircle } from "lucide-react";
+import { XCircle, CheckCircle2, Zap, BarChart3, BookOpen, Target, Sparkles, TrendingUp, Brain } from "lucide-react";
 
-const StrugglingSection = ({ challenges, solutions }: { challenges: { icon: React.ReactNode; text: string }[]; solutions: { icon: React.ReactNode; text: string }[] }) => {
+const challenges = [
+  { icon: Zap,      color: "#F87171", bg: "rgba(248,113,113,0.12)", text: "Lack of engagement in studies" },
+  { icon: BarChart3, color: "#F87171", bg: "rgba(248,113,113,0.12)", text: "No clear progress tracking" },
+  { icon: BookOpen,  color: "#F87171", bg: "rgba(248,113,113,0.12)", text: "Overwhelming study materials" },
+  { icon: Target,    color: "#F87171", bg: "rgba(248,113,113,0.12)", text: "No personalized learning path" },
+];
+
+const solutions = [
+  { icon: Sparkles,   color: "#60A5FA", bg: "rgba(96,165,250,0.12)",  text: "Interactive and fun learning modules" },
+  { icon: TrendingUp, color: "#60A5FA", bg: "rgba(96,165,250,0.12)",  text: "Real-time performance insights" },
+  { icon: BookOpen,   color: "#60A5FA", bg: "rgba(96,165,250,0.12)",  text: "Structured and simplified content" },
+  { icon: Brain,      color: "#60A5FA", bg: "rgba(96,165,250,0.12)",  text: "Smart, adaptive learning paths" },
+];
+
+export default function StrugglingSection() {
   return (
-    <section className="py-24 px-6 max-w-6xl mx-auto relative">
-      {/* subtle background */}
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-orange-50/30 to-transparent pointer-events-none" />
+    <section className="w-full py-16 sm:py-20 px-4 sm:px-6 lg:px-10 bg-white">
+      <div className="max-w-6xl mx-auto flex flex-col gap-12">
 
-      {/* heading */}
-      <div className="text-center mb-16 relative">
-        <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
-          Struggling with Traditional Learning?
-        </h2>
-        <p className="text-gray-400 text-sm mt-3">
-          We've Fixed That.
-        </p>
-      </div>
-
-      {/* cards */}
-      <div className="grid md:grid-cols-2 gap-10 relative">
-        
-        {/* Challenges */}
-        <div className="group bg-[#fcf7f7] p-8 rounded-3xl border border-red-50 transition-all duration-300 hover:shadow-2xl hover:shadow-red-100/40 hover:-translate-y-1">
-          
-          <div className="flex items-center gap-3 mb-8">
-            <div className="bg-red-100 p-2 rounded-lg text-red-500 transition-transform duration-300 group-hover:scale-110">
-              <XCircle size={20} />
-            </div>
-            <h3 className="font-bold text-lg">Common Challenges</h3>
-          </div>
-
-          <ul className="space-y-6">
-            {challenges.map((item, i) => (
-              <li
-                key={i}
-                className="flex items-center gap-4 text-[13px] text-gray-600 font-medium transition-all duration-200 hover:translate-x-1"
-              >
-                <div className="bg-white p-1.5 rounded-md shadow-sm border border-red-50 transition hover:shadow-md">
-                  {item.icon}
-                </div>
-                <span className="transition-colors hover:text-red-500">
-                  {item.text}
-                </span>
-              </li>
-            ))}
-          </ul>
+        {/* Header */}
+        <div className="flex flex-col items-center text-center gap-3">
+          <span className="inline-block text-xs sm:text-sm font-bold text-[#FF6B2C] uppercase tracking-widest">
+            The Problem
+          </span>
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#1C2333] leading-tight">
+            Struggling with Traditional Learning?
+          </h2>
+          <p className="text-[#6B7280] text-sm sm:text-base max-w-xl leading-relaxed">
+            Most students face the same roadblocks — SkillSnap is built to fix every one of them.
+          </p>
         </div>
 
-        {/* Solutions */}
-        <div className="group bg-[#f5f7ff] p-8 rounded-3xl border border-indigo-50 transition-all duration-300 hover:shadow-2xl hover:shadow-indigo-100/40 hover:-translate-y-1">
-          
-          <div className="flex items-center gap-3 mb-8">
-            <div className="bg-indigo-600 p-2 rounded-lg text-white shadow-lg shadow-indigo-100 transition-transform duration-300 group-hover:scale-110">
-              <CheckCircle2 size={20} />
+        {/* Two columns */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+          {/* Challenges */}
+          <div
+            className="flex flex-col gap-5 p-6 sm:p-8 rounded-3xl"
+            style={{
+              border: "1px solid rgba(248,113,113,0.20)",
+              background: "rgba(248,113,113,0.03)",
+            }}
+          >
+            <div className="flex items-center gap-3 pb-4"
+              style={{ borderBottom: "1px solid rgba(248,113,113,0.12)" }}
+            >
+              <div
+                className="w-9 h-9 rounded-xl flex items-center justify-center"
+                style={{ background: "rgba(248,113,113,0.12)" }}
+              >
+                <XCircle size={18} style={{ color: "#F87171" }} />
+              </div>
+              <h3 className="text-[15px] font-bold text-[#1C2333]">Common Challenges</h3>
             </div>
-            <h3 className="font-bold text-lg text-indigo-900">
-              Our Solutions
-            </h3>
+
+            <div className="flex flex-col gap-3">
+              {challenges.map((item, i) => {
+                const Icon = item.icon;
+                return (
+                  <div
+                    key={i}
+                    className="flex items-center gap-4 p-4 rounded-2xl transition-all duration-200 hover:-translate-x-1"
+                    style={{
+                      background: "white",
+                      border: "1px solid #E8ECF4",
+                    }}
+                  >
+                    <div
+                      className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
+                      style={{ background: item.bg }}
+                    >
+                      <Icon size={15} style={{ color: item.color }} />
+                    </div>
+                    <span className="text-[13px] font-medium text-[#4B5563]">{item.text}</span>
+                  </div>
+                );
+              })}
+            </div>
           </div>
 
-          <ul className="space-y-6">
-            {solutions.map((item, i) => (
-              <li
-                key={i}
-                className="flex items-center gap-4 text-[13px] text-gray-600 font-medium transition-all duration-200 hover:translate-x-1"
+          {/* Solutions */}
+          <div
+            className="flex flex-col gap-5 p-6 sm:p-8 rounded-3xl"
+            style={{
+              border: "1px solid rgba(96,165,250,0.20)",
+              background: "rgba(96,165,250,0.03)",
+            }}
+          >
+            <div className="flex items-center gap-3 pb-4"
+              style={{ borderBottom: "1px solid rgba(96,165,250,0.12)" }}
+            >
+              <div
+                className="w-9 h-9 rounded-xl flex items-center justify-center"
+                style={{ background: "rgba(96,165,250,0.12)" }}
               >
-                <div className="bg-white p-1.5 rounded-md shadow-sm border border-indigo-50 transition hover:shadow-md">
-                  {item.icon}
-                </div>
-                <span className="transition-colors hover:text-indigo-600">
-                  {item.text}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
+                <CheckCircle2 size={18} style={{ color: "#60A5FA" }} />
+              </div>
+              <h3 className="text-[15px] font-bold text-[#1C2333]">SkillSnap Solutions</h3>
+            </div>
 
+            <div className="flex flex-col gap-3">
+              {solutions.map((item, i) => {
+                const Icon = item.icon;
+                return (
+                  <div
+                    key={i}
+                    className="flex items-center gap-4 p-4 rounded-2xl transition-all duration-200 hover:translate-x-1"
+                    style={{
+                      background: "white",
+                      border: "1px solid #E8ECF4",
+                    }}
+                  >
+                    <div
+                      className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
+                      style={{ background: item.bg }}
+                    >
+                      <Icon size={15} style={{ color: item.color }} />
+                    </div>
+                    <span className="text-[13px] font-medium text-[#4B5563]">{item.text}</span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+        </div>
       </div>
     </section>
   );
-};
-
-export default StrugglingSection;
+}

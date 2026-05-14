@@ -1,3 +1,4 @@
+// app/careers/page.tsx
 import WhyJoinSection from "@/components/careers/WhyJoinSection";
 import ExperienceSection from "@/components/careers/ExperienceSection";
 import BenefitsSection from "@/components/careers/BenefitsSection";
@@ -6,7 +7,6 @@ import HiringProcessSection from "@/components/careers/HiringProcessSection";
 import CTASection from "@/components/careers/CTASection";
 import Navbar from "@/components/shared/Navbar";
 import PageHeader from "@/components/shared/PageHeader";
-import ContactSection from "@/components/shared/ContactSection";
 import Footer from "@/components/shared/Footer";
 
 const CareersPage = () => {
@@ -51,40 +51,30 @@ const CareersPage = () => {
       title: "Frontend Developer",
       type: "Full-time",
       location: "In-office / Gurugram",
-      desc: "Build responsive, performance interfaces that bring our learning platform to life.",
+      desc: "Build responsive, performant interfaces that bring our learning platform to life.",
     },
   ];
+
   const hiringSteps = [
-    { id: "01", title: "Apply Online", subtitle: "Submit your application" },
-    {
-      id: "02",
-      title: "Quick Screening Call",
-      subtitle: "Brief intro conversation",
-    },
-    {
-      id: "03",
-      title: "Skill Assessment",
-      subtitle: "Show us what you can do",
-    },
-    { id: "04", title: "Final Discussion", subtitle: "Meet the team" },
+    { id: "01", title: "Apply Online",        subtitle: "Submit your application and portfolio" },
+    { id: "02", title: "Quick Screening Call", subtitle: "A brief intro conversation with our team" },
+    { id: "03", title: "Skill Assessment",     subtitle: "Show us what you can do with a real task" },
+    { id: "04", title: "Final Discussion",     subtitle: "Meet the team and discuss the role" },
   ];
 
   return (
-    <div>
+    <div className="min-h-screen bg-white font-poppins text-gray-800">
       <Navbar />
       <PageHeader
         title="Careers at SkillSnap"
-        subtitle="Join a team that's building the future of learning."
+        subtitle="Join a team that's building the future of learning — one student at a time."
       />
-
       <WhyJoinSection />
       <ExperienceSection />
       <BenefitsSection />
       <OpenPositionsSection jobs={openPositions} />
       <HiringProcessSection hiringSteps={hiringSteps} />
       <CTASection />
-
-      <ContactSection />
       <Footer />
     </div>
   );
