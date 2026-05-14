@@ -30,7 +30,7 @@ export default function BlogTableOfContents({ items }: { items: TocItem[] }) {
 
   return (
     <aside
-      className="hidden xl:block flex-shrink-0 sticky self-start overflow-y-auto"
+      className="hidden 2xl:block flex-shrink-0 sticky self-start overflow-y-auto"
       style={{
         width: 168,
         top: "6rem",

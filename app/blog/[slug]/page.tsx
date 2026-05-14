@@ -120,7 +120,7 @@ export default async function BlogDetailPage({
       />
 
       <section className="w-full bg-white pt-8 pb-4 sm:pt-12 sm:pb-4 px-4 sm:px-6 lg:px-10">
-        <div className="max-w-7xl mx-auto flex flex-row gap-8 lg:gap-10 items-start">
+        <div className="max-w-7xl mx-auto flex flex-col xl:flex-row gap-8 xl:gap-10 items-start">
 
           {/* TOC — Left, hidden below xl */}
           <BlogTableOfContents items={toc} />

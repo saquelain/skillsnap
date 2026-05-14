@@ -17,7 +17,7 @@ export default function BlogPostSidebar({ relatedPosts = [] }: BlogPostSidebarPr
   const posts = relatedPosts.slice(0, 6);
 
   return (
-    <aside className="w-full lg:w-[300px] xl:w-[320px] shrink-0 lg:sticky lg:top-10 self-start flex flex-col gap-8">
+    <aside className="w-full xl:w-[300px] shrink-0 xl:sticky xl:top-10 self-start flex flex-col gap-8">
       {posts.length > 0 && (
         <div className="flex flex-col gap-0">
           <h3 className="text-[#042F87] text-xl font-bold pb-3"
