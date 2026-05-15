@@ -140,9 +140,20 @@ export default async function QAQuestionDetailPage({
             {
               "@context": "https://schema.org",
               "@type": "QAPage",
-              "name": `${question.questionText} | SkillSnap Learning`,
-              "description": `Practice this MCQ question on ${subjectName} for Class ${question.classLevel}.`,
-              "url": `https://www.skillsnaplearning.com/question-answer/${slug}`
+              "mainEntity": {
+                "@type": "Question",
+                "name": question.questionText,
+                "text": question.questionText,
+                "answerCount": question.questionType === "descriptive"
+                  ? (question.explanation ? 1 : 0)
+                  : 1,
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": question.questionType === "descriptive"
+                    ? (question.explanation || "")
+                    : (question.options?.[question.correctAnswer] || "")
+                }
+              }
             },
             {
               "@context": "https://schema.org",
