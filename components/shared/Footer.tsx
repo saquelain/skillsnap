@@ -196,7 +196,6 @@ const socials = [
 
 // ── Design Tokens ────────────────────────────────────────────────────────────
 const BLUE      = "#1A3A8F";
-const DARK      = "#0D1B3E";
 const DARK2     = "#111827";
 const MUTED_TXT = "#9CA3AF";
 const BORDER_C  = "rgba(255,255,255,0.08)";
@@ -205,12 +204,34 @@ const BORDER_C  = "rgba(255,255,255,0.08)";
 export default function Footer() {
   return (
     <footer style={{ background: DARK2, color: "#E5E7EB", fontFamily: "'Geist', 'Inter', system-ui, sans-serif" }}>
-
+      <style>{`
+        @media (max-width: 768px) {
+          .footer-top-grid {
+            grid-template-columns: 1fr !important;
+            gap: 32px !important;
+          }
+          .footer-study-grid {
+            grid-template-columns: repeat(2, 1fr) !important;
+            gap: 0 24px !important;
+          }
+        }
+        @media (max-width: 480px) {
+          .footer-study-grid {
+            grid-template-columns: repeat(2, 1fr) !important;
+            gap: 0 16px !important;
+          }
+        }
+        @media (max-width: 768px) {
+          .footer-body {
+            padding: 40px 20px 32px !important;
+          }
+        }
+      `}</style>
       {/* ── Top CTA Band ── */}
       <div
         style={{
           background: `linear-gradient(135deg, ${BLUE} 0%, #2D5BE3 50%, #1e4fd8 100%)`,
-          padding: "48px 40px",
+          padding: "20px clamp(16px, 4vw, 40px)",
           position: "relative",
           overflow: "hidden",
         }}
@@ -269,10 +290,12 @@ export default function Footer() {
       </div>
 
       {/* ── Main Footer Body ── */}
-      <div style={{ maxWidth: 1280, margin: "0 auto", padding: "64px 40px 48px" }}>
+      <div style={{ maxWidth: 1280, margin: "0 auto", padding: "64px 40px 48px" }} className="footer-body">
 
         {/* Top row: brand + quick links + courses */}
-        <div style={{ display: "grid", gridTemplateColumns: "320px 1fr 1fr", gap: 48, marginBottom: 56, paddingBottom: 48, borderBottom: `1px solid ${BORDER_C}` }}>
+        <div style={{ display: "grid", gridTemplateColumns: "320px 1fr 1fr", gap: 48, marginBottom: 56, paddingBottom: 48, borderBottom: `1px solid ${BORDER_C}` }}
+          className="footer-top-grid"
+        >
 
           {/* Brand col */}
           <div>
@@ -285,7 +308,7 @@ export default function Footer() {
             <div style={{ display: "flex", flexDirection: "column", gap: 10, marginBottom: 28 }}>
               {[
                 { icon: Phone, text: "+91 98765 43210"          },
-                { icon: Mail,  text: "hello@skillsnap.in"       },
+                { icon: Mail,  text: "info@skillsnaplearning.com"       },
                 { icon: MapPin, text: "Gurgaon, Haryana, India" },
               ].map(({ icon: Icon, text }) => (
                 <div key={text} style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 13.5, color: MUTED_TXT }}>
@@ -393,7 +416,9 @@ export default function Footer() {
           gridTemplateColumns: "repeat(4, 1fr)",
           gap: "0 40px",
           marginBottom: 56,
-        }}>
+        }}
+          className="footer-study-grid"
+        >
           {footerSections.map((section) => (
             <div key={section.heading} style={{ marginBottom: 36 }}>
               {/* Heading */}
