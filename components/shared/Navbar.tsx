@@ -371,16 +371,14 @@ function SimplePanel({ items, onClose }: { items: { label: string; href: string;
       {items.map((item) => {
         const Icon = item.icon;
         return (
-          <Link
+          <span
             key={item.href}
-            href={item.href}
-            onClick={onClose}
-            className="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-[13px] font-medium transition-colors hover:bg-[#F0F4FF] hover:text-[#1A3A8F]"
-            style={{ color: TEXT, textDecoration: "none" }}
+            className="flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-[13px] font-medium"
+            style={{ color: TEXT }}
           >
             {Icon && <Icon size={13} style={{ color: MUTED }} />}
             {item.label}
-          </Link>
+          </span>
         );
       })}
     </div>
@@ -566,21 +564,19 @@ export default function Navbar({ activePage, showEnrollButton, showMobileMenu, c
               >
                 Home
               </Link>
-
+              
               <MobileAccordion label="Explore Programs">
                 {courseItems.map((item) => {
                   const Icon = item.icon;
                   return (
-                    <Link
+                    <span
                       key={item.href}
-                      href={item.href}
-                      onClick={() => setMenuOpen(false)}
-                      className="flex items-center gap-2 px-4 py-2.5 rounded-lg text-[13.5px] font-medium hover:bg-[#F0F4FF] hover:text-[#1A3A8F]"
-                      style={{ color: MUTED, textDecoration: "none" }}
+                      className="flex items-center gap-2 px-4 py-2.5 rounded-lg text-[13.5px] font-medium"
+                      style={{ color: MUTED }}
                     >
                       <Icon size={13} style={{ color: MUTED }} />
                       {item.label}
-                    </Link>
+                    </span>
                   );
                 })}
               </MobileAccordion>
