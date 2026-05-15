@@ -61,6 +61,7 @@ const englishCategories = [
   { label: "Speech",  slug: "speech",  icon: Mic       },
   { label: "Grammar", slug: "grammar", icon: PenTool   },
   { label: "Vocabulary", slug: "vocabulary", icon: FileText },
+  { label: "Quotes", slug: "quotes", icon: MessageSquare },
 ];
 
 const grammarTopics = [
