@@ -84,7 +84,7 @@ type ClassSection = {
 const classSections: ClassSection[] = [
   { label: "CBSE Board",      slug: "cbse-board",      icon: BookOpen,     thirdCol: cbseTypes, thirdPrefix: (c, i) => `/cbse-board/${c}-${i}`      },
   { label: "NCERT Solutions", slug: "ncert-solutions", icon: BookMarked,   thirdCol: subjects,  thirdPrefix: (c, i) => `/ncert-solutions/${c}-${i}`  },
-  { label: "Academics", slug: "academics", icon: BookMarked,   thirdCol: academicsSubjects,  thirdPrefix: (c, i) => `/academics/${c}-${i}`  },
+  { label: "Academics", slug: "academics", icon: BookMarked,   thirdCol: academicsSubjects,  thirdPrefix: (c, i) => `/${c}-${i}`  },
   { label: "MCQs",            slug: "mcqs",            icon: ClipboardList, thirdCol: subjects,  thirdPrefix: (c, i) => `/mcqs/${c}-${i}`             },
   { label: "Worksheets",      slug: "worksheet",       icon: ScrollText,   thirdCol: subjects,  thirdPrefix: (c, i) => `/worksheet/${c}-${i}`        },
 ];
@@ -221,7 +221,7 @@ function ResourcesPanel({ onClose }: { onClose: () => void }) {
             Icon={s.icon}
             active={!isEnglish && sectionIdx === i}
             onHover={() => { setSectionIdx(i); setClassIdx(0); }}
-            href={`/${s.slug}`}
+            href={s.slug === "academics" ? undefined : `/${s.slug}`}
           />
         ))}
         <ColItem
@@ -255,7 +255,7 @@ function ResourcesPanel({ onClose }: { onClose: () => void }) {
                 <LeafLink
                   key={subj.slug}
                   label={subj.label}
-                  href={`/academics/${subj.slug}`}
+                  href={`/${subj.slug}`}
                   Icon={subj.icon}
                   onClose={onClose}
                 />
@@ -592,7 +592,7 @@ export default function Navbar({ activePage, showEnrollButton, showMobileMenu, c
                       academicsSubjects.map((subj) => (
                         <Link
                           key={subj.slug}
-                          href={`/academics/${subj.slug}`}
+                          href={`/${subj.slug}`}
                           onClick={() => setMenuOpen(false)}
                           className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-[13px] hover:bg-[#F0F4FF]"
                           style={{ color: MUTED, textDecoration: "none" }}
