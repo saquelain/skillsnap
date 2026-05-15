@@ -381,14 +381,14 @@ export default function Footer() {
             </h4>
             <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
               {courseLinks.map((l) => (
-                <Link key={l.href} href={l.href} style={{
+                <span key={l.href} style={{
                   display: "flex", alignItems: "center", gap: 6,
-                  fontSize: 14, color: "#D1D5DB", textDecoration: "none",
+                  fontSize: 14, color: "#D1D5DB",
                   padding: "6px 0",
                 }}>
                   <ChevronRight size={12} style={{ color: "#4B5563" }} />
                   {l.label}
-                </Link>
+                </span>
               ))}
             </div>
           </div>
