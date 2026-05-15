@@ -14,6 +14,7 @@ const classes = ["6", "7", "8", "9", "10"];
 const footerSections = [
   {
     heading: "CBSE Board",
+    href: "/cbse-board",
     color: "#3B6FE8",
     bg: "#EEF3FF",
     icon: BookOpen,
@@ -24,6 +25,7 @@ const footerSections = [
   },
   {
     heading: "NCERT Solutions",
+    href: "/ncert-solutions",
     color: "#0E9F6E",
     bg: "#ECFDF5",
     icon: BookMarked,
@@ -46,6 +48,7 @@ const footerSections = [
   },
   {
     heading: "MCQs",
+    href: "/mcqs",
     color: "#D97706",
     bg: "#FFFBEB",
     icon: ClipboardList,
@@ -55,6 +58,7 @@ const footerSections = [
   },
   {
     heading: "Worksheets",
+    href: "/worksheet",
     color: "#E11D48",
     bg: "#FFF1F2",
     icon: ScrollText,
@@ -65,6 +69,7 @@ const footerSections = [
   },
   {
     heading: "English",
+    href: "/english",
     color: "#0284C7",
     bg: "#F0F9FF",
     icon: BookOpen,
@@ -78,6 +83,7 @@ const footerSections = [
   },
   {
     heading: "Fun & Facts",
+    href: "/fun-facts",
     color: "#DB2777",
     bg: "#FDF2F8",
     icon: Sparkles,
@@ -422,17 +428,23 @@ export default function Footer() {
           {footerSections.map((section) => (
             <div key={section.heading} style={{ marginBottom: 36 }}>
               {/* Heading */}
-              <h4 style={{
-                fontSize: 12,
-                fontWeight: 700,
-                letterSpacing: "0.09em",
-                textTransform: "uppercase",
-                color: section.color,
-                marginBottom: 14,
-                margin: "0 0 14px",
-              }}>
-                {section.heading}
-              </h4>
+              {section.href ? (
+                <Link href={section.href} style={{
+                  fontSize: 12, fontWeight: 700, letterSpacing: "0.09em",
+                  textTransform: "uppercase", color: section.color,
+                  margin: "0 0 14px", display: "block", textDecoration: "none",
+                }}>
+                  {section.heading}
+                </Link>
+              ) : (
+                <h4 style={{
+                  fontSize: 12, fontWeight: 700, letterSpacing: "0.09em",
+                  textTransform: "uppercase", color: section.color,
+                  margin: "0 0 14px",
+                }}>
+                  {section.heading}
+                </h4>
+              )}
 
               {/* Links */}
               <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
