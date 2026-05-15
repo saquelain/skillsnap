@@ -89,7 +89,7 @@ const footerSections = [
 
 const quickLinks = [
   { label: "Home",          href: "/"               },
-  { label: "Courses",       href: "/courses"        },
+  // { label: "Courses",       href: "/courses"        },
   { label: "Blog",          href: "/blog"           },
   { label: "Q&A Practice",  href: "/question-answer" },
   { label: "About Us",      href: "/about"          },
