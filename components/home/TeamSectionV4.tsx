@@ -53,7 +53,7 @@ export default function TeamSectionV4({ title = "Meet Our Super Learning Heroes"
               style={{ width: 280, height: 380, scrollSnapAlign: "start", boxShadow: "0 8px 32px rgba(0,0,0,0.12)" }}>
 
               {/* Full bleed photo */}
-              <img src={member.image} alt={member.name} className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105" />
+              <img src={member.image} alt={member.name} loading="lazy" decoding="async" className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105" />
 
               {/* Gradient overlay */}
               <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.3) 50%, transparent 100%)" }} />

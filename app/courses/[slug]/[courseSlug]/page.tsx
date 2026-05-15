@@ -68,7 +68,7 @@ export default async function CourseDetailPage({
                   if (block.type === "paragraph") return <p key={i} className="text-[#474967] text-base leading-7">{block.text}</p>;
                   if (block.type === "heading") return <h2 key={i} className="text-[#262626] text-2xl font-bold leading-snug mt-4">{block.text}</h2>;
                   if (block.type === "quote") return <blockquote key={i} className="border-l-4 border-[#FE6006] pl-4 text-[#474967] italic leading-7">{block.text}</blockquote>;
-                  if (block.type === "image") return <img key={i} src={block.src} alt={block.alt ?? ""} className="w-full rounded-2xl object-cover" />;
+                  if (block.type === "image") return <img key={i} src={block.src} loading="lazy" decoding="async" alt={block.alt ?? ""} className="w-full rounded-2xl object-cover" />;
                   if (block.type === "bullets") return (
                     <ul key={i} className="flex flex-col gap-2 pl-2">
                       {block.items.map((item: string, j: number) => (

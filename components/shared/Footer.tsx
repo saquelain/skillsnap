@@ -306,7 +306,7 @@ export default function Footer() {
           {/* Brand col */}
           <div>
             <Link href="/" style={{ textDecoration: "none" }}>
-              <img src="/skillsnap-logo.svg" alt="SkillSnap Learning" style={{ height: 40, marginBottom: 20 }} />
+              <img src="/skillsnap-logo.svg" alt="SkillSnap Learning" loading="lazy" decoding="async" style={{ height: 40, marginBottom: 20 }} />
             </Link>
             <p style={{ fontSize: 14, lineHeight: 1.75, color: MUTED_TXT, marginBottom: 28, maxWidth: 270 }}>
               India's trusted CBSE learning platform for Classes 6–10. Expert teachers, structured content, and real results.

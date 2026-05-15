@@ -153,7 +153,6 @@ export default function JobDetailsPage() {
                 src={contactimage}
                 alt={job.title}
                 className="w-full h-[400px] object-cover"
-                priority
               />
             </div>
 
@@ -278,7 +277,7 @@ export default function JobDetailsPage() {
                       rel="noopener noreferrer"
                       className="bg-gray-50 hover:bg-gray-100 rounded-lg p-2 flex items-center justify-center transition"
                     >
-                      <img src={icon.src} alt={icon.alt} className="w-5 h-5" />
+                      <img src={icon.src} alt={icon.alt} loading="lazy" decoding="async" className="w-5 h-5" />
                     </a>
                   ))}
                 </div>

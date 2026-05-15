@@ -53,7 +53,7 @@ export default function TeamSectionV2({ title = "Meet Our Super Learning Heroes"
               style={{ width: 260, scrollSnapAlign: "start", background: "#1E293B", border: "1px solid #334155" }}>
               {/* Photo with colored ring */}
               <div className="relative h-56 overflow-hidden">
-                <img src={member.image} alt={member.name} className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105" />
+                <img src={member.image} alt={member.name} loading="lazy" decoding="async" className="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105" />
                 <div className="absolute inset-0" style={{ background: "linear-gradient(to top, #1E293B 0%, transparent 60%)" }} />
                 {/* Ring accent */}
                 <div className="absolute top-3 right-3 w-8 h-8 rounded-full border-2 flex items-center justify-center" style={{ borderColor: member.color }}>

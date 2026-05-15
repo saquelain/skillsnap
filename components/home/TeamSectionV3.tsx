@@ -52,7 +52,7 @@ export default function TeamSectionV3({ title = "Meet Our Super Learning Heroes"
             <div key={i} className="flex-shrink-0 group cursor-pointer" style={{ width: 240, scrollSnapAlign: "start" }}>
               {/* Photo */}
               <div className="relative rounded-2xl overflow-hidden mb-4" style={{ height: 280 }}>
-                <img src={member.image} alt={member.name} className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105" />
+                <img src={member.image} alt={member.name} loading="lazy" decoding="async" className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105" />
                 {/* Colored bottom accent */}
                 <div className="absolute bottom-0 left-0 right-0 h-1" style={{ background: member.color }} />
               </div>

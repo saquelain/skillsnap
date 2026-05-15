@@ -15,12 +15,12 @@ export default function BlogPostHero({ title, category, tags }: BlogPostHeroProp
 
         {/* Bottom-left star */}
         <div className="absolute left-0 top-1/2 -translate-y-1/2">
-          <img src="/assets/icons/stars.svg" alt="" className="w-10 h-10" />
+          <img src="/assets/icons/stars.svg" alt="" loading="lazy" decoding="async" className="w-10 h-10" />
         </div>
 
         {/* Top-right star */}
         <div className="absolute right-0 top-4">
-          <img src="/assets/icons/star.svg" alt="" className="w-5 h-5" />
+          <img src="/assets/icons/star.svg" alt="" loading="lazy" decoding="async" className="w-5 h-5" />
         </div>
 
         {/* Title */}

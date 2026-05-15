@@ -53,7 +53,7 @@ export default function TeamSectionV1({ title = "Meet Our Super Learning Heroes"
               <div className="flex items-stretch h-full">
                 {/* Photo */}
                 <div className="w-40 flex-shrink-0 relative overflow-hidden">
-                  <img src={member.image} alt={member.name} className="w-full h-full object-cover object-top" />
+                  <img src={member.image} alt={member.name} loading="lazy" decoding="async" className="w-full h-full object-cover object-top" />
                   <div className="absolute inset-0" style={{ background: `linear-gradient(to right, transparent 70%, ${member.gradient.includes('purple') ? '#faf5ff' : member.gradient.includes('blue') ? '#eff6ff' : member.gradient.includes('emerald') ? '#ecfdf5' : member.gradient.includes('orange') ? '#fff7ed' : '#ecfeff'})` }} />
                 </div>
                 {/* Content */}
