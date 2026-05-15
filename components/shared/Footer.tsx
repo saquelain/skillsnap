@@ -40,10 +40,10 @@ const footerSections = [
     bg: "#F5F3FF",
     icon: Atom,
     links: [
-      { label: "Physics",   href: "/academics/physics",   icon: Atom      },
-      { label: "Chemistry", href: "/academics/chemistry", icon: TestTube2 },
-      { label: "Biology",   href: "/academics/biology",   icon: Leaf      },
-      { label: "Maths",     href: "/academics/maths",     icon: Calculator },
+      { label: "Physics",   href: "/physics",   icon: Atom      },
+      { label: "Chemistry", href: "/chemistry", icon: TestTube2 },
+      { label: "Biology",   href: "/biology",   icon: Leaf      },
+      { label: "Maths",     href: "/maths",     icon: Calculator },
     ],
   },
   {
