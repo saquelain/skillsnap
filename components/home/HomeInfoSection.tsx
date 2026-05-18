@@ -6,7 +6,7 @@ export default function HomeInfoSection() {
   const [homeInfo, setHomeInfo] = useState<{ title: string; content: string } | null>(null);
 
   useEffect(() => {
-    fetch(`${process.env.NEXT_PUBLIC_API_URL}/resource-pages/by-slug?slug=home-info`)
+    fetch(`${process.env.NEXT_PUBLIC_API_URL}/resource-pages/by-slug-internal?slug=home-info`)
       .then(res => res.json())
       .then(data => {
         const page = data?.data?.page ?? data?.data;
