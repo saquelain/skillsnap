@@ -147,11 +147,29 @@ export default async function QAQuestionDetailPage({
                 "answerCount": question.questionType === "descriptive"
                   ? (question.explanation ? 1 : 0)
                   : 1,
+                "author": {
+                  "@type": "Organization",
+                  "name": "SkillSnap Learning",
+                  "url": "https://www.skillsnaplearning.com"
+                },
+                "datePublished": question.createdAt
+                  ? new Date(question.createdAt).toISOString().split("T")[0]
+                  : "2024-01-01",
                 "acceptedAnswer": {
                   "@type": "Answer",
                   "text": question.questionType === "descriptive"
                     ? (question.explanation || "")
-                    : (question.options?.[question.correctAnswer] || "")
+                    : (question.options?.[question.correctAnswer] || ""),
+                  "author": {
+                    "@type": "Organization",
+                    "name": "SkillSnap Learning",
+                    "url": "https://www.skillsnaplearning.com"
+                  },
+                  "datePublished": question.createdAt
+                    ? new Date(question.createdAt).toISOString().split("T")[0]
+                    : "2024-01-01",
+                  "url": `https://www.skillsnaplearning.com/question-answer/${slug}`,
+                  "upvoteCount": 0
                 }
               }
             },
