@@ -127,9 +127,13 @@ export default function FAQSection({
                   >
                     {/* Divider */}
                     <div className="h-px mb-4" style={{ background: "#E8ECF4" }} />
-                    <p className="text-[13px] sm:text-[14px] text-[#4B5563] leading-relaxed">
-                      {item.answer}
-                    </p>
+                    <div
+                      className="prose prose-sm max-w-none text-[13px] sm:text-[14px] text-[#4B5563] leading-relaxed
+                        [&_p]:my-2 [&_a]:text-blue-600 [&_a]:underline
+                        [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:my-1
+                        [&_strong]:font-semibold [&_h3]:font-semibold [&_h4]:font-semibold"
+                      dangerouslySetInnerHTML={{ __html: item.answer }}
+                    />
                   </div>
                 )}
               </div>
