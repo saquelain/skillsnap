@@ -9,6 +9,7 @@ import Link from "next/link";
 import { User, Calendar, Clock, ChevronRight } from "lucide-react";
 import FAQSection from "@/components/shared/FAQSection";
 import { extractToc, injectHeadingIds } from "@/lib/toc";
+import { enhancePdfEmbeds } from "@/lib/pdfEmbed";
 import BlogTableOfContents from "@/components/blog/BlogTableOfContents";
 import type { Metadata } from "next";
 import BlogStructuredData from "@/components/blog/BlogStructuredData";
@@ -71,7 +72,7 @@ export default async function BlogDetailPage({
     : "";
 
   const toc = extractToc(blog.content || "");
-  const contentWithIds = injectHeadingIds(blog.content || "");
+  const contentWithIds = enhancePdfEmbeds(injectHeadingIds(blog.content || ""));
 
   const titlePreview =
     blog.title.length > 55 ? blog.title.slice(0, 55) + "…" : blog.title;
@@ -126,7 +127,7 @@ export default async function BlogDetailPage({
           <BlogTableOfContents items={toc} />
 
           {/* Main content */}
-          <div className="flex-1 min-w-0 flex flex-col gap-5">
+          <div className="w-full min-w-0 xl:flex-1 flex flex-col gap-5">
 
             {/* Breadcrumb */}
             <nav
