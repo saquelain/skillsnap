@@ -5,31 +5,10 @@ import BlogListingSection from "@/components/blog/BlogListingSection";
 import { getBlogsGrouped, getCategories } from "@/lib/api";
 
 export default async function BlogPage() {
-  // #region agent log
-  fetch('http://127.0.0.1:7289/ingest/c6eedd87-797f-4212-9c80-37b16e0a6024',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'b2d545'},body:JSON.stringify({sessionId:'b2d545',location:'app/blog/page.tsx:BlogPage',message:'BlogPage start',data:{apiUrlDefined:process.env.NEXT_PUBLIC_API_URL!=null},timestamp:Date.now(),hypothesisId:'A'})}).catch(()=>{});
-  try{require('fs').appendFileSync('/Users/saquelain/projects/ss3/.cursor/debug-b2d545.log',JSON.stringify({sessionId:'b2d545',location:'app/blog/page.tsx:BlogPage',message:'BlogPage start',data:{apiUrlDefined:process.env.NEXT_PUBLIC_API_URL!=null},timestamp:Date.now(),hypothesisId:'A'})+'\n');}catch{}
-  // #endregion
-  const started = Date.now();
   const [categories, grouped] = await Promise.all([
-    getCategories().catch((error) => {
-      // #region agent log
-      fetch('http://127.0.0.1:7289/ingest/c6eedd87-797f-4212-9c80-37b16e0a6024',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'b2d545'},body:JSON.stringify({sessionId:'b2d545',location:'app/blog/page.tsx:getCategories',message:'getCategories rejected',data:{name:error?.name,message:String(error?.message||error).slice(0,180),elapsedMs:Date.now()-started},timestamp:Date.now(),hypothesisId:'B'})}).catch(()=>{});
-      try{require('fs').appendFileSync('/Users/saquelain/projects/ss3/.cursor/debug-b2d545.log',JSON.stringify({sessionId:'b2d545',location:'app/blog/page.tsx:getCategories',message:'getCategories rejected',data:{name:error?.name,message:String(error?.message||error).slice(0,180),elapsedMs:Date.now()-started},timestamp:Date.now(),hypothesisId:'B'})+'\n');}catch{}
-      // #endregion
-      return [];
-    }),
-    getBlogsGrouped().catch((error) => {
-      // #region agent log
-      fetch('http://127.0.0.1:7289/ingest/c6eedd87-797f-4212-9c80-37b16e0a6024',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'b2d545'},body:JSON.stringify({sessionId:'b2d545',location:'app/blog/page.tsx:getBlogsGrouped',message:'getBlogsGrouped rejected',data:{name:error?.name,message:String(error?.message||error).slice(0,180),elapsedMs:Date.now()-started},timestamp:Date.now(),hypothesisId:'B'})}).catch(()=>{});
-      try{require('fs').appendFileSync('/Users/saquelain/projects/ss3/.cursor/debug-b2d545.log',JSON.stringify({sessionId:'b2d545',location:'app/blog/page.tsx:getBlogsGrouped',message:'getBlogsGrouped rejected',data:{name:error?.name,message:String(error?.message||error).slice(0,180),elapsedMs:Date.now()-started},timestamp:Date.now(),hypothesisId:'B'})+'\n');}catch{}
-      // #endregion
-      return [];
-    }),
+    getCategories().catch(() => []),
+    getBlogsGrouped().catch(() => []),
   ]);
-  // #region agent log
-  fetch('http://127.0.0.1:7289/ingest/c6eedd87-797f-4212-9c80-37b16e0a6024',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'b2d545'},body:JSON.stringify({sessionId:'b2d545',location:'app/blog/page.tsx:BlogPage',message:'BlogPage data ready',data:{elapsedMs:Date.now()-started,categories:Array.isArray(categories)?categories.length:typeof categories,groups:Array.isArray(grouped)?grouped.length:typeof grouped},timestamp:Date.now(),hypothesisId:'C'})}).catch(()=>{});
-  try{require('fs').appendFileSync('/Users/saquelain/projects/ss3/.cursor/debug-b2d545.log',JSON.stringify({sessionId:'b2d545',location:'app/blog/page.tsx:BlogPage',message:'BlogPage data ready',data:{elapsedMs:Date.now()-started,categories:Array.isArray(categories)?categories.length:typeof categories,groups:Array.isArray(grouped)?grouped.length:typeof grouped},timestamp:Date.now(),hypothesisId:'C'})+'\n');}catch{}
-  // #endregion
 
   return (
     <>

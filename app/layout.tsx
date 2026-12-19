@@ -1,37 +1,57 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Montserrat, Poppins } from "next/font/google";
+import localFont from "next/font/local";
 // import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google';
 import "./globals.css";
 import LeadCapturePopup from "@/components/shared/LeadCapturePopup";
 
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const poppins = Poppins({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-poppins',
+// Poppins is self-hosted so builds don't depend on downloading from Google Fonts.
+const poppins = localFont({
+  src: [
+    { path: './fonts/poppins-latin-400.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/poppins-latin-500.woff2', weight: '500', style: 'normal' },
+    { path: './fonts/poppins-latin-600.woff2', weight: '600', style: 'normal' },
+    { path: './fonts/poppins-latin-700.woff2', weight: '700', style: 'normal' },
+    { path: './fonts/poppins-latin-800.woff2', weight: '800', style: 'normal' },
+  ],
   display: 'swap',
   preload: true,
   fallback: ['system-ui', 'arial'],
 });
 
-const montserrat = Montserrat({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-montserrat',
+// Extra subsets (latin-ext includes the ₹ sign), only downloaded when a page uses them.
+const poppinsLatinExt = localFont({
+  src: [
+    { path: './fonts/poppins-latin-ext-400.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/poppins-latin-ext-500.woff2', weight: '500', style: 'normal' },
+    { path: './fonts/poppins-latin-ext-600.woff2', weight: '600', style: 'normal' },
+    { path: './fonts/poppins-latin-ext-700.woff2', weight: '700', style: 'normal' },
+    { path: './fonts/poppins-latin-ext-800.woff2', weight: '800', style: 'normal' },
+  ],
   display: 'swap',
-  preload: true,
-  fallback: ['system-ui', 'arial'],
+  preload: false,
+  adjustFontFallback: false,
+  declarations: [{ prop: 'unicode-range', value: 'U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF' }],
 });
+
+const poppinsDevanagari = localFont({
+  src: [
+    { path: './fonts/poppins-devanagari-400.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/poppins-devanagari-500.woff2', weight: '500', style: 'normal' },
+    { path: './fonts/poppins-devanagari-600.woff2', weight: '600', style: 'normal' },
+    { path: './fonts/poppins-devanagari-700.woff2', weight: '700', style: 'normal' },
+    { path: './fonts/poppins-devanagari-800.woff2', weight: '800', style: 'normal' },
+  ],
+  display: 'swap',
+  preload: false,
+  adjustFontFallback: false,
+  declarations: [{ prop: 'unicode-range', value: 'U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A' }],
+});
+
+// The range-limited subsets go first so the system fallbacks in `poppins` don't win.
+const fontFamily = [poppinsLatinExt, poppinsDevanagari, poppins]
+  .map((font) => font.style.fontFamily)
+  .join(', ');
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.skillsnaplearning.com'),
@@ -146,7 +166,7 @@ export default function RootLayout({
         <meta name="theme-color" content="#0c1e3d" />
 
       </head>
-      <body className={poppins.className}>
+      <body style={{ fontFamily }}>
         {/* Google Tag Manager (noscript) */}
         <noscript>
           <iframe

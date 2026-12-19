@@ -1,8 +1,6 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Diagnostic only: fail a hung prerender in 15s instead of 60s while tracing /blog.
-  staticPageGenerationTimeout: 15,
   images: {
     remotePatterns: [
       {
